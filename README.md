@@ -10,6 +10,7 @@ The project index below is generated from registered project manifests.
 
 <!-- PROJECT INDEX START -->
 - [ACOUSTICA](acoustica/README.md) — 0.8.0-dev · [Spec](acoustica/SPEC.md) · [Roadmap](acoustica/ROADMAP.md) · [Status](acoustica/STATUS.md)
+- [ENGINE PLAYGROUND](engine-playground/README.md) — 0.1.0-dev · [Spec](engine-playground/SPEC.md) · [Roadmap](engine-playground/ROADMAP.md) · [Status](engine-playground/STATUS.md)
 <!-- PROJECT INDEX END -->
 
 ## Development
