@@ -1,5 +1,5 @@
 import * as T from './vendor/three.module.min.js';
-import {plateGradient} from './creative-response.mjs';
+// Plate motion is calculated from the raw PCM in a dedicated solver worker.
 const TAU=Math.PI*2,clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const fract=x=>x-Math.floor(x),rnd=i=>fract(Math.sin(i*127.1+91.73)*43758.5453);
 const quadVertex='void main(){gl_Position=vec4(position.xy,0.,1.);}';
@@ -42,7 +42,7 @@ export class CreativeRenderer{
  material(color,metalness=.65,roughness=.29){return new T.MeshStandardMaterial({color,metalness,roughness});}
  buildPlate(sandbox){
   const base=new T.Mesh(new T.BoxGeometry(2.72,2.72,.10),this.material(0x292b2d,.84,.37));base.position.z=-.08;this.group.add(base);
-  const face=new T.Mesh(new T.BoxGeometry(2.65,2.65,.018),this.material(sandbox?0x4b4336:0x171819,.7,.46));face.position.z=-.018;this.group.add(face);
+  const face=new T.Mesh(sandbox?new T.BoxGeometry(2.65,2.65,.018):new T.PlaneGeometry(2.65,2.65,64,64),this.material(sandbox?0x4b4336:0x343b40,.72,.36));face.position.z=-.009;this.group.add(face);this.plateFace=face;
   const geo=new T.BufferGeometry(),count=14000,pos=new Float32Array(count*3),color=new Float32Array(count*3);
   for(let i=0;i<count;i++){let x=(rnd(i*3+1)*2-1)*1.3,y=(rnd(i*3+2)*2-1)*1.3,z=rnd(i*3+3);this.grains.push({x,y,vx:0,vy:0,z});pos[i*3]=x;pos[i*3+1]=y;pos[i*3+2]=.008+z*.012;color.set([.55+z*.4,.49+z*.37,.38+z*.31],i*3);}
   geo.setAttribute('position',new T.BufferAttribute(pos,3).setUsage(T.DynamicDrawUsage));geo.setAttribute('color',new T.BufferAttribute(color,3));this.sand=new T.Points(geo,new T.PointsMaterial({size:.013,vertexColors:true,sizeAttenuation:true}));this.group.add(this.sand);
@@ -66,17 +66,36 @@ export class CreativeRenderer{
  touch(x,y,pressed){this.u.uTouch.value.set(x,y);if(pressed){this.touchAge=0;this.press=1;}else if(!pressed){this.press=0;}}
  setWave(l,r){this.waveL=l.slice(-1024);this.waveR=r?r.slice(-1024):null;}
  plateStep(dt,f){
-  const id=this.id,arr=this.sand.geometry.attributes.position.array,tx=this.u.uTouch.value.x*2,ty=this.u.uTouch.value.y*2,mode=f.plateMode;
-  if(id===0&&mode&&(this.n!==mode.n||this.m!==mode.m||!this.plateGrid)){
-   this.n=mode.n;this.m=mode.m;let N=129,data=new Float32Array(N*N*2);for(let y=0;y<N;y++)for(let x=0;x<N;x++){let [gx,gy]=plateGradient(this.n,this.m,x/(N-1),y/(N-1));data[(y*N+x)*2]=gx;data[(y*N+x)*2+1]=gy;}this.plateGrid={N,data};
+  const id=this.id,arr=this.sand.geometry.attributes.position.array,tx=this.u.uTouch.value.x*2,ty=this.u.uTouch.value.y*2,field=f.plateField;
+  const N=field?.N||65,energy=field?.energy,height=field?.height,peak=field?.max||0;
+  // Explicit visual magnification: spatial shape from physical displacement, fixed gain.
+  const gain=4200,active=peak>1e-20;
+  const read=(grid,x,y)=>{
+   if(!grid)return 0;
+   const xx=clamp((x/1.325+1)*.5)*(N-1),yy=clamp((y/1.325+1)*.5)*(N-1),i=Math.min(N-2,Math.floor(xx)),j=Math.min(N-2,Math.floor(yy)),u=xx-i,v=yy-j,k=j*N+i;
+   return (grid[k]*(1-u)+grid[k+1]*u)*(1-v)+(grid[k+N]*(1-u)+grid[k+N+1]*u)*v;
+  };
+  if(id===0){
+   const pos=this.plateFace.geometry.attributes.position;
+   for(let i=0;i<pos.count;i++){let x=pos.getX(i),y=pos.getY(i);pos.setZ(i,clamp(read(height,x,y)*gain,-.20,.20));}
+   pos.needsUpdate=true;this.plateFace.geometry.computeVertexNormals();
   }
-  let target=f.rawLevel>0?Math.max(f.level*.72,f.bass):0;this.plateEnergy+=(target-this.plateEnergy)*(1-Math.exp(-dt/.075));if(!target&&this.plateEnergy<.000001)this.plateEnergy=0;
-  const grid=this.plateGrid,rate=grid&&id===0?9*this.plateEnergy:0,damp=Math.exp(-dt*6);
-  for(let i=0;i<this.grains.length;i++){let p=this.grains[i];
-   if(rate>0){let N=grid.N,xx=clamp((p.x/1.3+1)*.5)*(N-1),yy=clamp((p.y/1.3+1)*.5)*(N-1),x=Math.min(N-2,Math.floor(xx)),y=Math.min(N-2,Math.floor(yy)),u=xx-x,v=yy-y,o=(y*N+x)*2;for(let j=0;j<2;j++){let a=grid.data[o+j]*(1-u)+grid.data[o+2+j]*u,b=grid.data[o+2*N+j]*(1-u)+grid.data[o+2*N+2+j]*u,g=a*(1-v)+b*v;if(j===0)p.vx+=g*dt*rate;else p.vy+=g*dt*rate;}}
+  let damp=Math.exp(-dt*5);
+  for(let i=0;i<this.grains.length;i++){
+   let p=this.grains[i];
+   if(id===0&&active){
+    // Granular transport remains a stated phenomenological model, not contact-resolved DEM.
+    const eps=.045,e=read(energy,p.x,p.y),g=1/(peak+1e-30),dx=(read(energy,p.x+eps,p.y)-read(energy,p.x-eps,p.y))*g/(eps*2),dy=(read(energy,p.x,p.y+eps)-read(energy,p.x,p.y-eps))*g/(eps*2);
+    const drive=clamp(Math.sqrt(peak)*18,0,1);
+    p.vx-=dx*dt*drive*3;p.vy-=dy*dt*drive*3;
+    // Agitation proportional to local computed vibration; deterministic grain diffusion.
+    const shake=Math.sqrt(Math.max(0,e*g))*drive*3;
+    p.vx+=Math.sin(i*12.9898+this.modeTime*47)*shake*dt;p.vy+=Math.cos(i*78.233+this.modeTime*53)*shake*dt;
+   }
    if(this.press){let dx=p.x-tx,dy=p.y-ty,dist=Math.hypot(dx,dy)+.01;if(dist<.42){let q=(.42-dist)*dt*40;p.vx+=dx/dist*q;p.vy+=dy/dist*q;}}
    if(id===55&&f.rawLevel>0){p.vx+=Math.sin(i*3+this.modeTime*22)*(f.hit*22+f.bass*4)*dt;p.vy+=Math.cos(i*7+this.modeTime*20)*(f.hit*22+f.bass*4)*dt;}
-   p.vx*=damp;p.vy*=damp;p.x=clamp(p.x+p.vx*dt,-1.3,1.3);p.y=clamp(p.y+p.vy*dt,-1.3,1.3);arr[i*3]=p.x;arr[i*3+1]=p.y;arr[i*3+2]=.012+p.z*.01;
+   p.vx*=damp;p.vy*=damp;p.x=clamp(p.x+p.vx*dt,-1.3,1.3);p.y=clamp(p.y+p.vy*dt,-1.3,1.3);
+   arr[i*3]=p.x;arr[i*3+1]=p.y;arr[i*3+2]=.012+p.z*.01+(id===0?clamp(read(height,p.x,p.y)*gain,-.20,.20):0);
   }this.sand.geometry.attributes.position.needsUpdate=true;
  }
  mechanicsStep(dt,f){

@@ -1,3 +1,9 @@
+# Direct PCM plate correction
+
+Removed dominant-frequency gating from creative plate. Dedicated worker integrates simultaneous linear elastic modes of a 0.32 m square, 1 mm thick simply supported steel plate with point forcing and specified damping, using exact per-mode zero-order-hold time propagation for PCM samples. Independent virtual stereo drives avoid cancellation. Fixed display displacement magnification (4200x, capped for rendering); shown RMS in modeled micrometers. Grain transport is phenomenological, not contact-resolved discrete element physics. Finite mode truncation, fixed hypothetical plate properties and forcing scale are explicit modeling assumptions; no claim of exact physical reproduction. Worker queues are bounded; gaps reset model. Synthetic numerical fixtures passed in JS runtime: {"fundamentalHz":47.01173650898031,"secondHz":305.57628730837206,"modes":144,"silence":0,"linearRatio":2,"peak1":47.01173650898031,"peak2":305.57628730837206,"mixed1":0.0002955160661656941,"mixed2":0.000001730806900600523,"stereoRatio":1,"fieldMax":0.008160746926063956}. Actual music response, performance and browser CI remain unverified.
+
+---
+
 # Startup flash hotfix — 0.6.1
 
 The default HTML previously painted the old laboratory before the asynchronous app module mounted the creative overlay. A critical inline black prepaint cover now masks the legacy workspace from initial HTML parsing until the selected workspace has mounted. The intro draws its first frame synchronously at handoff. Direct `?lab=1` and intentional scientific navigation still work. Startup module failure keeps the cover and exposes explicit recovery links. Added delayed-module, direct-route and failure-path browser regression tests; execution pending CI. No audio or scene changes.

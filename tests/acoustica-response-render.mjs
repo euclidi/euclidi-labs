@@ -6,7 +6,7 @@ try {
  await page.goto('http://127.0.0.1:8123/acoustica/?lab=1');
  const result=await page.evaluate(async()=>{
   const {CreativeRenderer}=await import('./creative-renderer.js');
-  const {MotionResponse,MODES}=await import('./creative-response.mjs');
+  const {MotionResponse}=await import('./creative-response.mjs');const {DrivenPlate,plateField}=await import('./driven-plate.mjs');
   const {FastFeatures}=await import('./fast-features.mjs');
   const c=document.createElement('canvas'),o=document.createElement('canvas');c.style.width='256px';c.style.height='192px';o.style.width='256px';o.style.height='192px';document.body.append(c,o);
   const engine=new CreativeRenderer(c,o);engine.resize(256,192,1);
@@ -14,8 +14,9 @@ try {
   let signal;
   for(let i=0;i<rate*.4;i+=240){const l=Float32Array.from({length:240},(_,j)=>.48*Math.sin((i+j)*2*Math.PI*55/rate)+.08*Math.sin((i+j)*2*Math.PI*880/rate));extractor.feed(l,l,i,f=>{mapper.feed(f);signal=mapper.sample(true);});}
   const tone=Float32Array.from({length:1024},(_,i)=>.48*Math.sin(i*2*Math.PI*55/rate)+.08*Math.sin(i*2*Math.PI*880/rate)),silent=new Float32Array(1024);
+  const driven=new DrivenPlate(rate,2);for(let i=0;i<rate*.5;i+=480){let l=Float32Array.from({length:480},(_,j)=>.48*Math.sin((i+j)*2*Math.PI*driven.modes[0].hz/rate)+.08*Math.sin((i+j)*2*Math.PI*880/rate));driven.feed(l,l);}const field=plateField(driven.snapshot());
   const quiet={level:0,rawLevel:0,bass:0,hit:0,texture:0,bands:Array(8).fill(0),spectrum:Array(96).fill(0),plateMode:null,response:'Adaptive'};
-  const loud={...signal,hit:.8,spectrum:Array.from({length:96},(_,i)=>i<28?.86:i<58?.22:.07),plateMode:MODES[0],response:'Adaptive'};
+  const loud={...signal,hit:.8,spectrum:Array.from({length:96},(_,i)=>i<28?.86:i<58?.22:.07),plateField:field,response:'Adaptive'};
   const config={motion:'Natural'},sample=document.createElement('canvas');sample.width=256;sample.height=192;let g=sample.getContext('2d',{willReadFrequently:true}),out=[];
   function pixels(id,f,wave){engine.reset(id);engine.setWave(wave,wave);for(let j=0;j<12;j++)engine.render(1/60,f,config);g.drawImage(id>=40&&id<50?o:c,0,0,256,192);return g.getImageData(0,0,256,192).data;}
   for(const id of [0,1,2,6,10,11,17,20,21,23,28,30,31,38,40,42,44,46,48,50,52,55,56,59]){
