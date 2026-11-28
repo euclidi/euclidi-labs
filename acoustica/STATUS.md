@@ -1,3 +1,9 @@
+# Family-specific form follow-up
+
+Added eight waveform trace treatments, eight particle geometry/point-style treatments, eight field forms for compatible acoustic, material, world and abstract music scenes, and four camera presentations for physical objects. All original scene paths remain intact. Form previews use the same renderer; named packs select a compatible form. Signal/particle/field forms are creative views, not distinct physical solvers. No claims of all combination screenshots or mobile testing.
+
+---
+
 # 0.8.0-dev — style family expansion
 
 All 90 creative scenes retain original rendering and support 24 named presets, seven additional composition layouts, twelve additional postprocess finishes, sixteen additional color treatments and eight total motion choices. Eleven spectrum scene entry points gain sixteen dedicated geometric bar render paths. These are composable treatments, not 2160 independently designed scenes. Glass/chrome finishes are image-space stylizations, not material replacements. Preview grid uses actual renderer with reference audio; style settings persist, optional shuffle style packs, scientific measurement untouched. Source audit and configuration checks passed locally; shader execution/visual contrast tests added to CI, not yet confirmed. Fixed previous music audit startup ReferenceError by guarding window global. User aesthetic verification remains pending.

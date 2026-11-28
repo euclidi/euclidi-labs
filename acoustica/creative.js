@@ -1,7 +1,7 @@
 
 import {scenes,collections,palettes,musicIds} from './creative-catalog.mjs';
 import {ShuffleClock,chooseNext,intervals} from './playback.mjs';
-import {layouts,finishes,colors,motions,bars,packs,isBar,normalizeStyle,applyPack,signature,defaults} from './visual-styles.mjs';
+import {layouts,finishes,colors,motions,bars,packs,isBar,normalizeStyle,applyPack,signature,defaults,formOptions} from './visual-styles.mjs';
 import {FastFeatures} from './fast-features.mjs';
 import {MotionResponse,PlateTracker} from './creative-response.mjs';
 const $=id=>document.getElementById(id),clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),rnd=i=>{const r=Math.sin(i*127.1+91.7)*43758.5453;return r-Math.floor(r)};
@@ -62,13 +62,13 @@ export function mountCreative(){
    const grid=document.createElement('div');grid.className='ce-grid';panel.append(grid);function fill(){grid.replaceChildren();const q=search.value.trim().toLowerCase(),list=q?scenes.filter(s=>s.name.toLowerCase().includes(q)):collection===favGroup?scenes.filter(s=>favorites.has(s.id)):scenes.filter(s=>s.collection===collection),tiles=[];for(const s of list){const b=mk('',()=>setScene(s.id),s.id===current),c=document.createElement('canvas');c.width=480;c.height=270;c.dataset.preview='loading';const span=document.createElement('span');span.textContent=s.name+(favorites.has(s.id)?' · ★':'');b.setAttribute('aria-label',s.name);b.append(c,span);grid.append(b);tiles.push([s.id,c]);}if(!list.length){let p=document.createElement('p');p.textContent=q?'No matching visualizers.':'Save a favorite from Style.';grid.append(p);}queuePreviews(tiles);}search.oninput=fill;fill();
   }else if(panelType==='style'){
    const group=(name,items,fn,value)=>{const d=document.createElement('div');d.className='ce-optiongroup';const h=document.createElement('h3');h.textContent=name;d.append(h);const row=document.createElement('div');row.className='ce-options';items.forEach((x,i)=>row.append(mk(x,()=>{fn(x,i);buildPanel();},value===x)));d.append(row);panel.append(d);};
-   const tabs=['Packs',...(isBar(current)?['Bar shape']:[]),'Layout','Finish','Color','Motion'];
+   const forms=formOptions(current),tabs=['Packs',...(isBar(current)?['Bar shape']:forms?['Form']:[]),'Layout','Finish','Color','Motion'];
    if(!tabs.includes(styleTab))styleTab='Packs';
    const nav=document.createElement('div');nav.className='ce-style-tabs';for(const tab of tabs)nav.append(mk(tab,()=>{styleTab=tab;buildPanel();},tab===styleTab));panel.append(nav);
    const grid=document.createElement('div');grid.className='ce-grid ce-style-grid';const tiles=[];
-   const lists={'Bar shape':bars,Layout:layouts,Finish:finishes,Color:colors,Motion:motions};
-   const prop={'Bar shape':'bar',Layout:'layout',Finish:'finish',Color:'color',Motion:'motion'}[styleTab];
-   const choices=styleTab==='Packs'?packs.map((p,i)=>({name:p.name,style:normalizeStyle({...p,bar:isBar(current)?p.bar:0}),apply:()=>applyPack(config,i,current)})):lists[styleTab].map((name,i)=>({name,style:{[prop]:prop==='motion'?name:i},apply:()=>config[prop]=prop==='motion'?name:i}));
+   const lists={'Bar shape':bars,Form:forms,Layout:layouts,Finish:finishes,Color:colors,Motion:motions};
+   const prop={'Bar shape':'bar',Form:'form',Layout:'layout',Finish:'finish',Color:'color',Motion:'motion'}[styleTab];
+   const choices=styleTab==='Packs'?packs.map((p,i)=>({name:p.name,style:applyPack({},i,current),apply:()=>applyPack(config,i,current)})):lists[styleTab].map((name,i)=>({name,style:{[prop]:prop==='motion'?name:i},apply:()=>config[prop]=prop==='motion'?name:i}));
    for(const choice of choices){const cfg={...config,...choice.style},selected=signature(cfg,current)===signature(config,current);const card=mk('',()=>{choice.apply();remember();buildPanel();},selected),cv=document.createElement('canvas');cv.width=480;cv.height=270;cv.dataset.preview='loading';card.setAttribute('aria-label',choice.name);const caption=document.createElement('span');caption.textContent=choice.name;card.append(cv,caption);grid.append(card);tiles.push([current,cv,choice.style]);}panel.append(grid);queuePreviews(tiles);
    const note=document.createElement('p');note.textContent='Actual scene previews with reference audio. Combine any layout, finish and color, or use a ready-made pack.';panel.append(note);
    if(styleTab==='Color'&&config.color===16)group('Custom material tint',palettes.map(x=>x[0]),(_,i)=>{config.palette=i;if(engine)engine.palette=palettes[i].slice(1);},palettes[config.palette][0]);
