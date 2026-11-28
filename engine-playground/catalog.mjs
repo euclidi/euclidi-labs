@@ -7,6 +7,11 @@ export const catalog=[
       {
         "engine": "three",
         "mode": "lighting"
+      },
+      {
+        "engine": "playcanvas",
+        "mode": "lighting",
+        "adapter": "playcanvas"
       }
     ],
     "reference": null
@@ -23,6 +28,11 @@ export const catalog=[
       {
         "engine": "babylon",
         "mode": "materials"
+      },
+      {
+        "engine": "playcanvas",
+        "mode": "materials",
+        "adapter": "playcanvas"
       }
     ],
     "reference": null
@@ -813,5 +823,5 @@ export const catalog=[
     "reference": "https://threejs.org/examples/#webgl_lod"
   }
 ];
-export const engines=[["three","Three.js","Local"],["babylon","Babylon.js","Local"],["three-rapier","Three.js + Rapier WASM","Local hybrid"],["pixi","PixiJS","Local"],["phaser","Phaser 3","Local; Phaser 4 pending"],["audio","Web Audio","Local"],["playcanvas","PlayCanvas","Upstream gallery","https://playcanvas.github.io/"],["godot","Godot","Web export pending","https://godotengine.org/asset-library/asset"],["bevy","Bevy","Upstream gallery","https://bevy.org/examples/"],["unity","Unity","Web export pending","https://learn.unity.com/"],["unreal","Unreal Engine","Native / streaming host required","https://www.unrealengine.com/"],["jolt","Jolt","Integration pending","https://github.com/jrouwe/JoltPhysics.js"],["havok","Havok","Integration pending","https://github.com/BabylonJS/havok"],["box2d","Box2D","Integration pending","https://box2d.org/"],["wasm","Rust / C++ WASM","Custom modules pending"],["webgpu","WebGPU","GPU adapter pending","https://webgpu.github.io/webgpu-samples/"]];
+export const engines=[["three","Three.js","Local"],["babylon","Babylon.js","Local"],["three-rapier","Three.js + Rapier WASM","Local hybrid"],["pixi","PixiJS","Local"],["phaser","Phaser 3","Local; Phaser 4 pending"],["audio","Web Audio","Local"],["playcanvas","PlayCanvas 2.24.3","Local; runtime unverified","https://playcanvas.github.io/"],["godot","Godot","Web export pending","https://godotengine.org/asset-library/asset"],["bevy","Bevy","Upstream gallery","https://bevy.org/examples/"],["unity","Unity","Web export pending","https://learn.unity.com/"],["unreal","Unreal Engine","Native / streaming host required","https://www.unrealengine.com/"],["jolt","Jolt","Integration pending","https://github.com/jrouwe/JoltPhysics.js"],["havok","Havok","Integration pending","https://github.com/BabylonJS/havok"],["box2d","Box2D","Integration pending","https://box2d.org/"],["wasm","Rust / C++ WASM","Custom modules pending"],["webgpu","WebGPU","GPU adapter pending","https://webgpu.github.io/webgpu-samples/"]];
 export const styles=["1-bit","8-bit","16-bit","LCD","Raycast","PS1","PS2","Retro CGI","Illustrated","Cel-shaded","Voxel","Claymation","Diorama","Stylized 3D","Photorealistic"];
