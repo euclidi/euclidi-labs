@@ -1,0 +1,9 @@
+{
+  "id": 3,
+  "title": "ENGINE PLAYGROUND",
+  "category": "Research",
+  "version": "0.1.0-dev",
+  "description": "Multi-engine experiment library: genuine local runtimes, shared assets, comparison tools and a transparent 72-concept registry.",
+  "color": "#303030",
+  "ink": "#dedede"
+}

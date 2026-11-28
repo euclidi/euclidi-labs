@@ -1,0 +1,3 @@
+# Remaining work (not implemented)
+
+Complete 57 remaining concepts and independent native engine exports; implement all 15 full style treatments, six authored reusable environments, synchronized camera/input and benchmark workloads, 3D HRTF audio, full compose mode, controller, GPU instrumentation, offline dependency bundling, Svelte/Vite build, workers, IndexedDB and Model Archive transfer. Improve and audit asset harmony and fidelity in every local exhibit; replace prototype platformer assets. Add real physics engines Jolt, Havok and Box2D, custom C++/Rust WASM modules, PlayCanvas and WebGPU. Unreal requires external infrastructure. Preserve all original requirements; no new approval gate for completion.

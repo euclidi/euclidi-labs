@@ -1,0 +1,587 @@
+export const catalog=[
+  {
+    "id": "rendering-1",
+    "group": "Rendering",
+    "title": "Dynamic lighting",
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "lighting"
+      }
+    ],
+    "reference": null
+  },
+  {
+    "id": "rendering-2",
+    "group": "Rendering",
+    "title": "Material gallery",
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "materials"
+      },
+      {
+        "engine": "babylon",
+        "mode": "materials"
+      }
+    ],
+    "reference": null
+  },
+  {
+    "id": "rendering-3",
+    "group": "Rendering",
+    "title": "Real-time reflections",
+    "variants": [],
+    "reference": "https://threejs.org/examples/#webgl_materials_cubemap_dynamic"
+  },
+  {
+    "id": "rendering-4",
+    "group": "Rendering",
+    "title": "Volumetric effects",
+    "variants": [],
+    "reference": "https://threejs.org/examples/#webgl_volume_cloud"
+  },
+  {
+    "id": "rendering-5",
+    "group": "Rendering",
+    "title": "Weather",
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "weather"
+      }
+    ],
+    "reference": null
+  },
+  {
+    "id": "rendering-6",
+    "group": "Rendering",
+    "title": "Water rendering",
+    "variants": [],
+    "reference": "https://threejs.org/examples/#webgl_shaders_ocean"
+  },
+  {
+    "id": "rendering-7",
+    "group": "Rendering",
+    "title": "Particles",
+    "variants": [
+      {
+        "engine": "pixi",
+        "mode": "particles"
+      }
+    ],
+    "reference": null
+  },
+  {
+    "id": "rendering-8",
+    "group": "Rendering",
+    "title": "Post-processing",
+    "variants": [],
+    "reference": "https://threejs.org/examples/#webgl_postprocessing"
+  },
+  {
+    "id": "physics-1",
+    "group": "Physics",
+    "title": "Rigid bodies",
+    "variants": [
+      {
+        "engine": "three-rapier",
+        "mode": "rigid"
+      }
+    ],
+    "reference": null
+  },
+  {
+    "id": "physics-2",
+    "group": "Physics",
+    "title": "Soft bodies",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "physics-3",
+    "group": "Physics",
+    "title": "Cloth",
+    "variants": [],
+    "reference": "https://threejs.org/examples/#webgl_animation_cloth"
+  },
+  {
+    "id": "physics-4",
+    "group": "Physics",
+    "title": "Ropes and chains",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "physics-5",
+    "group": "Physics",
+    "title": "Fluid simulation",
+    "variants": [],
+    "reference": "https://threejs.org/examples/#webgl_compute_particles"
+  },
+  {
+    "id": "physics-6",
+    "group": "Physics",
+    "title": "Fracture",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "physics-7",
+    "group": "Physics",
+    "title": "Buoyancy",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "physics-8",
+    "group": "Physics",
+    "title": "Mechanical constraints",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "animation-1",
+    "group": "Animation",
+    "title": "Skeletal animation",
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "animation"
+      }
+    ],
+    "reference": null
+  },
+  {
+    "id": "animation-2",
+    "group": "Animation",
+    "title": "Inverse kinematics",
+    "variants": [],
+    "reference": "https://threejs.org/examples/#webgl_animation_skinning_ik"
+  },
+  {
+    "id": "animation-3",
+    "group": "Animation",
+    "title": "Procedural walking",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "animation-4",
+    "group": "Animation",
+    "title": "Ragdolls",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "animation-5",
+    "group": "Animation",
+    "title": "Motion blending",
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "blend"
+      }
+    ],
+    "reference": null
+  },
+  {
+    "id": "animation-6",
+    "group": "Animation",
+    "title": "Facial expressions",
+    "variants": [],
+    "reference": "https://threejs.org/examples/#webgl_animation_skinning_morph"
+  },
+  {
+    "id": "animation-7",
+    "group": "Animation",
+    "title": "Creature locomotion",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "animation-8",
+    "group": "Animation",
+    "title": "Physical animation",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "autonomy-1",
+    "group": "Autonomy",
+    "title": "Crowd navigation",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "autonomy-2",
+    "group": "Autonomy",
+    "title": "Traffic",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "autonomy-3",
+    "group": "Autonomy",
+    "title": "Flocking",
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "flock"
+      }
+    ],
+    "reference": null
+  },
+  {
+    "id": "autonomy-4",
+    "group": "Autonomy",
+    "title": "Predator and prey",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "autonomy-5",
+    "group": "Autonomy",
+    "title": "Behavior trees",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "autonomy-6",
+    "group": "Autonomy",
+    "title": "Social simulation",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "autonomy-7",
+    "group": "Autonomy",
+    "title": "Resource economy",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "autonomy-8",
+    "group": "Autonomy",
+    "title": "Ecosystems",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "world-generation-1",
+    "group": "World generation",
+    "title": "Terrain",
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "terrain"
+      }
+    ],
+    "reference": null
+  },
+  {
+    "id": "world-generation-2",
+    "group": "World generation",
+    "title": "Caves",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "world-generation-3",
+    "group": "World generation",
+    "title": "Buildings",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "world-generation-4",
+    "group": "World generation",
+    "title": "Voxel worlds",
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "voxel"
+      }
+    ],
+    "reference": null
+  },
+  {
+    "id": "world-generation-5",
+    "group": "World generation",
+    "title": "Vegetation",
+    "variants": [],
+    "reference": "https://threejs.org/examples/#webgl_instancing_scatter"
+  },
+  {
+    "id": "world-generation-6",
+    "group": "World generation",
+    "title": "Dungeons",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "world-generation-7",
+    "group": "World generation",
+    "title": "Infinite worlds",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "world-generation-8",
+    "group": "World generation",
+    "title": "Procedural interiors",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "gameplay-1",
+    "group": "Gameplay",
+    "title": "Platforming",
+    "variants": [
+      {
+        "engine": "phaser",
+        "mode": "platform"
+      }
+    ],
+    "reference": null
+  },
+  {
+    "id": "gameplay-2",
+    "group": "Gameplay",
+    "title": "Melee combat",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "gameplay-3",
+    "group": "Gameplay",
+    "title": "Racing",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "gameplay-4",
+    "group": "Gameplay",
+    "title": "Stealth",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "gameplay-5",
+    "group": "Gameplay",
+    "title": "Farming",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "gameplay-6",
+    "group": "Gameplay",
+    "title": "Fishing",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "gameplay-7",
+    "group": "Gameplay",
+    "title": "Construction",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "gameplay-8",
+    "group": "Gameplay",
+    "title": "Puzzle mechanics",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "interaction-1",
+    "group": "Interaction",
+    "title": "Grabbing",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "interaction-2",
+    "group": "Interaction",
+    "title": "Climbing",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "interaction-3",
+    "group": "Interaction",
+    "title": "Inventory",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "interaction-4",
+    "group": "Interaction",
+    "title": "Crafting",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "interaction-5",
+    "group": "Interaction",
+    "title": "Doors and mechanisms",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "interaction-6",
+    "group": "Interaction",
+    "title": "Vehicle operation",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "interaction-7",
+    "group": "Interaction",
+    "title": "Object inspection",
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "inspection"
+      }
+    ],
+    "reference": null
+  },
+  {
+    "id": "interaction-8",
+    "group": "Interaction",
+    "title": "Environmental destruction",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "audio-1",
+    "group": "Audio",
+    "title": "Spatial audio",
+    "variants": [
+      {
+        "engine": "audio",
+        "mode": "spatial"
+      }
+    ],
+    "reference": null
+  },
+  {
+    "id": "audio-2",
+    "group": "Audio",
+    "title": "Acoustic occlusion",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "audio-3",
+    "group": "Audio",
+    "title": "Procedural footsteps",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "audio-4",
+    "group": "Audio",
+    "title": "Material impacts",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "audio-5",
+    "group": "Audio",
+    "title": "Reverberation",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "audio-6",
+    "group": "Audio",
+    "title": "Environmental audio",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "audio-7",
+    "group": "Audio",
+    "title": "Procedural instruments",
+    "variants": [
+      {
+        "engine": "audio",
+        "mode": "instrument"
+      }
+    ],
+    "reference": null
+  },
+  {
+    "id": "audio-8",
+    "group": "Audio",
+    "title": "Reactive soundscapes",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "advanced-computing-1",
+    "group": "Advanced computing",
+    "title": "Entity-component systems",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "advanced-computing-2",
+    "group": "Advanced computing",
+    "title": "GPU particles",
+    "variants": [],
+    "reference": "https://threejs.org/examples/#webgl_gpgpu_birds"
+  },
+  {
+    "id": "advanced-computing-3",
+    "group": "Advanced computing",
+    "title": "Parallel simulation",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "advanced-computing-4",
+    "group": "Advanced computing",
+    "title": "Large-scale crowds",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "advanced-computing-5",
+    "group": "Advanced computing",
+    "title": "Numerical integration",
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "integrate"
+      }
+    ],
+    "reference": null
+  },
+  {
+    "id": "advanced-computing-6",
+    "group": "Advanced computing",
+    "title": "Collision optimization",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "advanced-computing-7",
+    "group": "Advanced computing",
+    "title": "Pathfinding",
+    "variants": [],
+    "reference": null
+  },
+  {
+    "id": "advanced-computing-8",
+    "group": "Advanced computing",
+    "title": "Level of detail",
+    "variants": [],
+    "reference": "https://threejs.org/examples/#webgl_lod"
+  }
+];
+export const engines=[["three","Three.js","Local"],["babylon","Babylon.js","Local"],["three-rapier","Three.js + Rapier WASM","Local hybrid"],["pixi","PixiJS","Local"],["phaser","Phaser 3","Local; Phaser 4 pending"],["audio","Web Audio","Local"],["playcanvas","PlayCanvas","Upstream gallery","https://playcanvas.github.io/"],["godot","Godot","Web export pending","https://godotengine.org/asset-library/asset"],["bevy","Bevy","Upstream gallery","https://bevy.org/examples/"],["unity","Unity","Web export pending","https://learn.unity.com/"],["unreal","Unreal Engine","Native / streaming host required","https://www.unrealengine.com/"],["jolt","Jolt","Integration pending","https://github.com/jrouwe/JoltPhysics.js"],["havok","Havok","Integration pending","https://github.com/BabylonJS/havok"],["box2d","Box2D","Integration pending","https://box2d.org/"],["wasm","Rust / C++ WASM","Custom modules pending"],["webgpu","WebGPU","GPU adapter pending","https://webgpu.github.io/webgpu-samples/"]];
+export const styles=["1-bit","8-bit","16-bit","LCD","Raycast","PS1","PS2","Retro CGI","Illustrated","Cel-shaded","Voxel","Claymation","Diorama","Stylized 3D","Photorealistic"];
