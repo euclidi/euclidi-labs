@@ -25,3 +25,14 @@ JavaScript syntax check after removing static import declarations, control ID re
 3. Import an FBX plus its textures or a BVH. Inspect the diagnostics and clips.
 4. Add two objects, transform them, switch scenes and test box physics.
 5. Export a ZIP backup, restore it and check original files. Do not delete your only copy.
+
+## 0.2 quality-of-life revision
+
+- Responsive viewport-first workspace, collapsible desktop sidebars, mobile tabs and fullscreen focus fallback; keyboard shortcuts and visible help.
+- Asset list/grid, format and motion filters, sort, import progress, duplicate count, last-opened asset, saved preferences and detailed file diagnostics. Bundle fingerprints now include dependent file contents; legacy hashes may not match until reimported.
+- glTF compressed assets: Draco, Meshopt and KTX2 loaders configured through pinned Three.js dependencies.
+- Camera presets, grid and orbit toggles, on-object transform gizmos, grounding and reset, duplicate objects, background/exposure/shadow/floor controls and resource cleanup.
+- Clip search, autoplay preference, playback scope, per-object speed/direction, frame-step FPS, first/last frame, persistent edited clips, clip JSON export and reset to original animations.
+- GLB export via Three.js exporter, including clips when exportable. Unsupported materials, animation bindings and geometry can still fail to export.
+
+Static source syntax and control references were checked; no real browser, file fixture, mobile rendering, or GPU tests were available. GitHub Pages public route could not be accessed by the verification tool. Deployment is not confirmed. The advanced IK, layered animation, offline and other limitations above remain. The new UI is an incremental extension of the existing implementation, not a replacement.
