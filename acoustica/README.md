@@ -1,6 +1,10 @@
 # ACOUSTICA — Euclidi Labs
 
-Development build 0.2.0 (2026-11-27). This is an incomplete implementation of approved Revision 2.1, not a validated public release. The complete scope is preserved in [SPEC.md](SPEC.md); see [STATUS.md](STATUS.md) and [ROADMAP.md](ROADMAP.md).
+Development build 0.6.0 (2026-11-28). Revision 3.0 creative studio, with previous scientific functionality preserved. This is not a completed or physically validated implementation. The complete scope is preserved in [SPEC.md](SPEC.md); see [STATUS.md](STATUS.md) and [ROADMAP.md](ROADMAP.md).
+
+## Creative studio
+
+The default route opens the creative experience. Use Connect sound, Explore (six collections), Discover, Style, and Instruments to access the original laboratory or previous 23 visualizers. Touch/drag supported scenes; pinch or wheel to zoom. Hide controls for the full black stage; tap the stage or ellipsis to restore. Favorites are stored locally. Use `?lab=1` for direct laboratory access. Creative scenes are approximate artistic studies; precise measurements are in Instruments. No sound input is requested automatically.
 
 ## Launch
 

@@ -1,3 +1,14 @@
+# Revision 3.0 outstanding work
+
+The approved Revision 3.0 experience is cumulative. Development 0.6 is an implementation of all 60 scene entry points and the creative shell, not final fidelity or physical completeness.
+
+- Add approved Rapier/WASM, TypeScript/Vite, optional WebGPU compute and remaining scientific dependencies; unavailable package network prevented acquisition in this session. Current mechanics use custom reduced-order 2D motion and contacts, and existing Three.js r170 WebGL2.
+- Replace approximate shader fields, simple geometry and illustrative thumbnail art with materially richer PBR/HDR assets, physically appropriate simulation solvers and verified fidelity. All 60 titles have distinct routes/behaviors, but some (especially matter, spatial worlds, acoustic levitation, flame heights and propagation) are illustrative, not validated simulations. Add more meaningful scene-specific interactions and visual variant thumbnails. Opening disperses title and fades into plate rather than physically sharing each particle.
+- Validate actual audio-to-photon latency, dubstep/bass modulation, mixed loud and quiet sounds, capture hardware, browser GPU and mobile performance. The fast filter bank is approximate overlapping frequency response, not a precision FFT or source separation. Precision path and all earlier instruments remain available; complete the approved 20 ms multiresolution spectral layer. Validate 30-minute capture and actual hardware.
+- Complete previous scientific roadmap, including discrete contact-aware grains, calibrated measurements and model validation. No claims of physical accuracy or final graphical quality.
+
+---
+
 # Remaining approved scope — 0.2.0-dev
 
 Current release is a tested development build, not a completed scientific instrument. The approved Revision 2.1 specification remains authoritative.

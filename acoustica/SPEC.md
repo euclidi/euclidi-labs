@@ -1,3 +1,15 @@
+# ACOUSTICA — approved Revision 3.0 (2026-11-28)
+
+Approved by the owner: 60 distinct creative experiences (six collections of ten, exact approved titles in creative-catalog.mjs), preserve previous visualizer modes and all Revision 2.1 acquisition, measurement, simulation and export functionality. The creative layer opens with title particle dispersal into a granular resonance plate, mostly black stage, hidden dock, collections, favorites, random discovery, direct manipulation, optional scientific instruments, scene-specific meaningful visual controls without technical sliders, responsive desktop/mobile, reduced motion, local processing. Visual style adaptive hybrid: physical materials, dense particles, cinematic composition and lighting. Use authentic, licensed reusable components where feasible. Preserve original instruments and six labs separately.
+
+## Audio architecture
+Raw stereo is independent from artistic mapping. Sample-clocked immediate response target 5 ms and transient target 10 ms; overlapping multiresolution detail target 20 ms; precise low-frequency refresh target 125 ms. These are update targets, not total latency guarantees. Detect continuous bass modulation, attacks, fine texture, silence, overlapping sounds and quiet tones. Do not gate rapid response on a long FFT. Preserve scientific raw/processed routing and dBFS vs SPL distinction. No fabricated activity; visual motion and physical models may continue independently of sound. Keep capture permissions and local helper, file/remote/generator paths.
+
+## Stack and acceptance
+Approved Three.js/WebGL2 with optional WebGPU acceleration, C++20/WASM scientific core, AudioWorklet and DSP workers, Rapier/WASM for rigid-body physics, TypeScript/Vite, locally pinned assets, static GitHub Pages. Preserve cumulative acceptance targets in Revision 2.1 below. Build complete approved scope to maximum feasible extent, automated tests and audit, commit and deploy before owner hands-on testing. Report explicitly incomplete dependencies, approximate studies, unverified performance and actual device sensitivity. Do not substitute artistic simulation for calibrated measurement.
+
+---
+
 # ACOUSTICA — approved specification Revision 2.1
 
 Approved 2026-11-27. Scope: full acoustic measurement and simulation laboratory. Revisions 1.0 (hybrid instruments and five labs), 2.0 (modular signal architecture, extended instruments, adaptive fidelity, sixth ripple tank), and 2.1 (explicit local phone mic, remote phone-to-PC mic and computer audio) remain cumulative. No requirement is removed by a partial development build.

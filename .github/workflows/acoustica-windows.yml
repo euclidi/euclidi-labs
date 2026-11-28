@@ -20,7 +20,7 @@ jobs:
           dotnet publish acoustica/windows/ACOUSTICA.csproj -c Release -r win-x64 --self-contained true -o package
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           New-Item -ItemType Directory -Force package/wwwroot/vendor | Out-Null
-          foreach ($f in @('index.html','style.css','app.js','capture.js','dsp.js','physics.js','core.wasm','apparatus.js','sw.js')) { Copy-Item "acoustica/$f" "package/wwwroot/$f" }
+          foreach ($f in @('index.html','style.css','app.js','capture.js','dsp.js','physics.js','core.wasm','apparatus.js','sw.js','studio.js','studio-dsp.js','creative.css','creative.js','creative-renderer.js','creative-catalog.mjs','fast-features.mjs')) { Copy-Item "acoustica/$f" "package/wwwroot/$f" }
           Copy-Item acoustica/vendor/three.module.min.js package/wwwroot/vendor/
           Copy-Item acoustica/vendor/THREE-LICENSE.txt package/wwwroot/vendor/
           Copy-Item acoustica/windows/README.md package/README.md

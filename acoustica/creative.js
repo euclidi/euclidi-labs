@@ -51,7 +51,7 @@ export function mountCreative(){
     const b=mk(name,()=>{const source=$('source');source.value=v;source.dispatchEvent(new Event('change'));if(v==='native'||v==='phone'){showLab('listen');if(v==='native')$('start').click();return;}setPanel('');$('start').click();});const small=document.createElement('small');small.textContent=detail;b.append(small);list.append(b);
    }list.append(mk('Stop audio',()=>{$('stop').click();setPanel('');}),mk('Input setup and devices',()=>showLab('listen')));panel.append(list);
   }else{
-   const p=document.createElement('p');p.textContent='Open the unchanged measurement workspace for exact spectrum, waveform, stereo, calibration, recording and six physical experiments. Creative worlds are artistic models, not certified instruments.';panel.append(p);const list=document.createElement('div');list.className='ce-source-list';list.append(mk('Scientific instruments',()=>showLab('instruments')),mk('Acoustic experiments and source setup',()=>showLab('listen')),mk('Original 23 visualizers',()=>showLab('legacy')));panel.append(list);
+   const p=document.createElement('p');p.textContent='Open the dedicated measurement workspace for exact spectrum, waveform, stereo, calibration, recording and six physical experiments. Creative worlds are artistic models, not certified instruments.';panel.append(p);const list=document.createElement('div');list.className='ce-source-list';list.append(mk('Scientific instruments',()=>showLab('instruments')),mk('Acoustic experiments and source setup',()=>showLab('listen')),mk('Original 23 visualizers',()=>showLab('legacy')));panel.append(list);
   }
  }
  function opening(){
