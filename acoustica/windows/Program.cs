@@ -18,7 +18,10 @@ app.Use(async (ctx, next) => {
 });
 app.UseWebSockets();
 app.UseDefaultFiles();
+var mime = new Microsoft.AspNetCore.StaticFiles.FileExtensionContentTypeProvider();
+mime.Mappings[".mjs"] = "text/javascript";
 app.UseStaticFiles(new StaticFileOptions {
+    ContentTypeProvider = mime,
     OnPrepareResponse = x => x.Context.Response.Headers["Cache-Control"] = "no-cache"
 });
 int active = 0;

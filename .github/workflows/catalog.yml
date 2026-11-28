@@ -17,7 +17,10 @@ jobs:
           python3 tools/catalog.py --stage /tmp/labs-site
       - name: Browser smoke tests
         run: |
-          npm install --no-save --no-package-lock playwright@1.51.1
+          npm install --no-save --no-package-lock playwright@1.51.1 @dimforge/rapier3d-compat@0.17.3 vite@6.3.6 typescript@5.8.3
+          npx tsc --noEmit --target ES2022 --module ESNext --moduleResolution bundler --skipLibCheck acoustica/rapier-runtime.ts
+          node acoustica/stage-deps.mjs /tmp/labs-site/acoustica/vendor
+          node acoustica/test-rapier.mjs /tmp/labs-site/acoustica/vendor/rapier-runtime.mjs
           npx playwright install --with-deps chromium
           python3 -m http.server 8123 --directory /tmp/labs-site > /tmp/labs-http.log 2>&1 &
           node tests/catalog-smoke.mjs
@@ -28,13 +31,17 @@ jobs:
           node acoustica/test-physics.mjs
           node acoustica/test-stream.mjs
           node acoustica/test-models.mjs
+          node acoustica/test-studio.mjs
+          node acoustica/test-fast-features.mjs
+          node acoustica/test-creative-spectrum.mjs
           node tests/acoustica-smoke.mjs
-      - if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+          node tests/acoustica-creative-smoke.mjs
+      - if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[deploy acoustica]')))
         uses: actions/upload-pages-artifact@v3
         with:
           path: /tmp/labs-site
   deploy:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[deploy acoustica]')))
     needs: validate
     runs-on: ubuntu-24.04
     permissions:

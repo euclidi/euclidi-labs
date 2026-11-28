@@ -1,3 +1,14 @@
+# Revision 3.0 outstanding work
+
+The approved Revision 3.0 experience is cumulative. Development 0.6 is an implementation of all 60 scene entry points and the creative shell, not final fidelity or physical completeness.
+
+- Validate CI-built Rapier/WASM adapter, TypeScript/Vite module and seven rigid-body scenes; extend to additional mechanism and contact-aware granular studies. The rest of the app is JavaScript. Complete optional WebGPU compute and remaining scientific dependencies. Direct source-only launches may fall back to custom reduced-order mechanics when the Rapier bundle has not been built.
+- Replace approximate shader fields, simple geometry and illustrative thumbnail art with materially richer PBR/HDR assets, physically appropriate simulation solvers and verified fidelity. All 60 titles have distinct routes/behaviors, but some (especially matter, spatial worlds, acoustic levitation, flame heights and propagation) are illustrative, not validated simulations. Add more meaningful scene-specific interactions and visual variant thumbnails. Opening disperses title and fades into plate rather than physically sharing each particle.
+- Validate actual audio-to-photon latency, dubstep/bass modulation, mixed loud and quiet sounds, capture hardware, browser GPU and mobile performance. The fast filter bank is approximate overlapping frequency response, not a precision FFT or source separation. Precision path and all earlier instruments remain available; validate the new independent 20 ms-target 1024/4096 FFT and long low-frequency lanes under real input and sustained workloads. Validate 30-minute capture and actual hardware.
+- Complete previous scientific roadmap, including discrete contact-aware grains, calibrated measurements and model validation. No claims of physical accuracy or final graphical quality.
+
+---
+
 # Remaining approved scope — 0.2.0-dev
 
 Current release is a tested development build, not a completed scientific instrument. The approved Revision 2.1 specification remains authoritative.
