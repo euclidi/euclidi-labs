@@ -1,3 +1,9 @@
+# Startup flash hotfix — 0.6.1
+
+The default HTML previously painted the old laboratory before the asynchronous app module mounted the creative overlay. A critical inline black prepaint cover now masks the legacy workspace from initial HTML parsing until the selected workspace has mounted. The intro draws its first frame synchronously at handoff. Direct `?lab=1` and intentional scientific navigation still work. Startup module failure keeps the cover and exposes explicit recovery links. Added delayed-module, direct-route and failure-path browser regression tests; execution pending CI. No audio or scene changes.
+
+---
+
 # 0.6.1 — corrective development build
 
 Owner reported weak scene response, unstable resonance shapes, fast opening and poor HUD. New creative-only relative envelope mapping, retained transient peaks and larger deformation/force coefficients across families. Stable FFT peak tracking uses sustained evidence, not periodic broad-band switching; model modes are nominal, not measured physical resonances. Intro 4.85 seconds nominal, skip; edge-aligned workspace and actual PCM source meter. Numerical fixture passes: {"highMean":0.999999999989827,"lowMean":0.19593486416404512,"steadySwitches":1,"shortHeld":true,"changed":true,"silence":true}. Raw scientific paths retained. Added rendered silence vs driven-signal comparisons for 24 representative scenes, six numerical visual contrast gates, intro hold and narrow viewport checks (CI execution pending). Actual capture fidelity, browser visual quality and music-to-photon latency remain unverified. No claim that all individual scenes are polished or physically accurate.

@@ -64,7 +64,7 @@ export function mountCreative(){
   let elapsed=0,previous=performance.now();const token=++openingRun;
   function step(now){if(token!==openingRun||!opened)return;elapsed+=Math.min(.05,Math.max(0,(now-previous)/1000));previous=now;let t=elapsed,v=clamp((t-1.85)/2.35),u=v*v*(3-2*v);g.fillStyle='#000';g.fillRect(0,0,w,h);if(t<1.85){g.font='300 '+size+'px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#eee';g.fillText('A C O U S T I C A',w/2,h*.45,w*.9);}else{g.fillStyle='rgba(230,235,240,'+(1-u)+')';for(const [x,y,vx,vy] of pts)g.fillRect(x+vx*u*u,y+vy*u*u,1.5,1.5);}
    intro.style.opacity=String(1-clamp((t-3.7)/1.15));if(t<4.85)requestAnimationFrame(step);else intro.hidden=true;
-  }requestAnimationFrame(step);
+  }step(previous);
  }
  intro.onclick=()=>{openingRun++;intro.hidden=true;};$('ce-skip').onclick=e=>{e.stopPropagation();openingRun++;intro.hidden=true;};
  btn.onclick=open;$('ce-prev').onclick=()=>setScene(current-1);$('ce-next').onclick=()=>setScene(current+1);$('ce-explore').onclick=()=>{if(panelType==='explore')setPanel('');else{collection=scenes[current].collection;setPanel('explore');}};$('ce-style').onclick=()=>setPanel(panelType==='style'?'':'style');$('ce-discover').onclick=()=>setScene(current+1+Math.floor(Math.random()*(scenes.length-1)));$('ce-science').onclick=()=>setPanel(panelType==='science'?'':'science');$('ce-input').onclick=()=>setPanel(panelType==='input'?'':'input');$('ce-fail-back').onclick=()=>showLab('listen');

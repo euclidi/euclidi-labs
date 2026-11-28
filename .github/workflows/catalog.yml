@@ -38,6 +38,7 @@ jobs:
           node tests/acoustica-smoke.mjs
           node tests/acoustica-creative-smoke.mjs
           node tests/acoustica-response-render.mjs
+          node tests/acoustica-startup-smoke.mjs
       - if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[deploy acoustica]')))
         uses: actions/upload-pages-artifact@v3
         with:

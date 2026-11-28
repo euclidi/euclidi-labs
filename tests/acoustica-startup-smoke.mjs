@@ -1,0 +1,33 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+try{
+ const page=await browser.newPage({viewport:{width:900,height:640},reducedMotion:'no-preference'});
+ let unblock;const hold=new Promise(r=>unblock=r);
+ await page.route('**/acoustica/app.js',async route=>{await hold;await route.continue()});
+ await page.goto('http://127.0.0.1:8123/acoustica/',{waitUntil:'commit'});
+ await page.locator('#acousticaBoot').waitFor({state:'visible'});
+ assert.equal(await page.locator('header').evaluate(e=>getComputedStyle(e).visibility),'hidden');
+ assert.equal(await page.locator('main').evaluate(e=>getComputedStyle(e).visibility),'hidden');
+ assert.equal(await page.evaluate(()=>document.elementFromPoint(15,15)?.id),'acousticaBoot');
+ unblock();
+ await page.locator('#ce-opening').waitFor({state:'visible'});
+ assert.equal(await page.locator('#acousticaBoot').count(),0);
+ assert.equal(await page.locator('#ce-opening').evaluate(e=>getComputedStyle(e).visibility),'visible');
+ await page.locator('#ce-skip').click();
+ await page.waitForFunction(()=>window.__acousticaCreative?.ready,{},{timeout:30000});
+ await page.locator('#ce-science').click();
+ await page.getByRole('button',{name:'Scientific instruments',exact:true}).click();
+ assert.equal(await page.locator('#creativeExperience').isVisible(),false);
+ assert.equal(await page.locator('header').isVisible(),true);
+ const direct=await browser.newPage({reducedMotion:'reduce'});
+ await direct.goto('http://127.0.0.1:8123/acoustica/?lab=1');
+ assert.equal(await direct.locator('header').isVisible(),true);
+ assert.equal(await direct.locator('#creativeExperience').isVisible(),false);
+ const failed=await browser.newPage();
+ await failed.route('**/acoustica/app.js',route=>route.abort());
+ await failed.goto('http://127.0.0.1:8123/acoustica/');
+ await failed.locator('#acousticaBootError').waitFor({state:'visible'});
+ assert.equal(await failed.locator('header').isVisible(),false);
+ console.log('PASS: first-paint cover during delayed module load, intro handoff, deliberate scientific navigation, direct lab URL and startup failure recovery');
+}finally{await browser.close();}

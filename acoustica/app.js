@@ -173,3 +173,5 @@ syncExperience();
 
 // Allow direct scientific entry for tests, accessibility and returning users.
 if(new URLSearchParams(location.search).get('lab')!=='1')creative.open();
+// Release the initial opaque cover only after the selected workspace has mounted.
+document.documentElement.removeAttribute('data-acoustica-boot');document.getElementById('acousticaBoot')?.remove();
