@@ -1,3 +1,9 @@
+# Numerical recheck
+
+Existing plate resonance, amplitude linearity, stereo and ringdown fixtures passed in isolated JS after coherent field change. 16 kHz velocity RMS maximum 0.0008116 m/s versus fundamental 0.1545 m/s at equal digital amplitude; modeled modal band ends at 6769.7 Hz. Added rendered equal-energy frequency comparison at fixed time and beat input, inversion pixel test and adjusted fullscreen test for hidden controls. Rendering evidence still requires CI.
+
+---
+
 # Response / display correction
 
 Corrected dust edge trapping (reflective retaining rim, finite absolute vibration mobility), and replaced incoherent summed modal energy with sampled coherent spatial velocity energy. Grain transport is still a phenomenological approximation; finite modes and steel plate parameters are not measured hardware. Added creative spectral contrast mapping and per-band spectral flux, higher resolution 512-sample waveform texture, spatial frequency-dependent deformation in music effects and particle family; brightness and black/white/inverted output modes. Fullscreen uses actual inner viewport dimensions and hides controls on entry, reveal restores controls. Fixed catalog mismatch by preserving the manually added Model Archive card outside the generated region. Equal-level low/high spectral fixtures passed; final browser and Android hardware tests pending. No claim of full visual overhaul or exact physical reproduction.
