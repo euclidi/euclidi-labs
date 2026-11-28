@@ -1,3 +1,9 @@
+# Audible tone generator
+
+Renamed reference tone control to Tone generator; Play tone starts the actual Web Audio oscillator and enables its speaker route by default, with live frequency, waveform and amplitude changes. Generator output uses the existing 0.25 monitor gain cap; no automatic playback on page entry. Stop tone does not stop unrelated capture. Source selection opens tone controls. Added output-gain and oscillator-frequency checks to browser test; physical speaker verification remains pending.
+
+---
+
 # Integrated tools and frequency controls
 
 Dedicated Frequency menu exposes logarithmic reference-tone frequency sweep, precise Hz, presets, waveform/amplitude and optional audible monitoring, plus an independent live visual frequency focus. Focus only weights band-driven visuals; raw PCM, waveform and plate drive remain unchanged. Tools now mount existing scientific components inside the creative interface, with unified navigation, settings and return without capture restart; legacy source markup is retained for compatibility and direct diagnostic route, not presented as the normal lab page. Added browser regression test for actual tone sweep, integrated experiments and return; pending CI and device verification.
