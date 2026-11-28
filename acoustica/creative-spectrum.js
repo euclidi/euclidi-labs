@@ -12,6 +12,7 @@ function hann(n){return Float64Array.from({length:n},(_,i)=>.5-.5*Math.cos(2*Mat
 function bandEnergy(spec,lo,hi){let a=0,df=spec.df;for(let k=Math.max(1,Math.floor(lo/df-.5));k<=Math.min(spec.power.length-1,Math.ceil(hi/df+.5));k++){let weight=Math.max(0,Math.min(hi,(k+.5)*df)-Math.max(lo,(k-.5)*df))/df;a+=spec.power[k]*weight;}return a;}
 function analyzeStereo(l,r,w,rate){let a=fftPower(l,w,rate);if(r){let b=fftPower(r,w,rate);for(let i=0;i<a.power.length;i++){a.power[i]=(a.power[i]+b.power[i])/2;a.amplitude[i]=Math.hypot(a.amplitude[i],b.amplitude[i])*Math.SQRT1_2;}}return a;}
 
+function peakOf(s,min,max){let a=s.amplitude,k=-1,p=0;for(let i=Math.max(1,Math.ceil(min/s.df));i<=Math.min(a.length-2,Math.floor(max/s.df));i++){if(a[i]>p&&a[i]>=a[i-1]&&a[i]>=a[i+1]){k=i;p=a[i]}}if(k<0||p<1e-9)return null;let l=Math.log(Math.max(a[k-1],1e-20)),c=Math.log(p),r=Math.log(Math.max(a[k+1],1e-20)),d=l-2*c+r,x=d<0?Math.max(-.5,Math.min(.5,.5*(l-r)/d)):0;return {hz:(k+x)*s.df,amp:Math.exp(c-.25*(l-r)*x)}}
 let lane='fast',gen=-1,rate=48000,channels=1,capacity=4096,L=new Float64Array(capacity),R=new Float64Array(capacity),ptr=0,count=0,last=0,expected=null,windows=new Map(),drop=0;
 const db=p=>p>0?10*Math.log10(p):-Infinity;
 function reset(m){lane=m.lane;capacity=lane==='precision'?65536:4096;gen=m.gen;rate=m.rate;channels=m.channels;L=new Float64Array(capacity);R=new Float64Array(capacity);ptr=count=last=drop=0;expected=null;windows=new Map();}
@@ -30,5 +31,6 @@ onmessage=({data:m})=>{
  for(let i=0;i<=96;i++)edges[i]=20*Math.pow(top/20,i/96);
  for(let i=0;i<96;i++){let lo=edges[i],hi=edges[i+1],p=0;if(!precise||lo<300){hi=precise?Math.min(300,hi):hi;if(hi>lo)p=b&&lo>=2500?bandEnergy(b,lo,hi):b&&hi>2500?bandEnergy(a,lo,2500)+bandEnergy(b,2500,hi):bandEnergy(a,lo,hi);}bands[i]=db(p);}
  const narrow=precise?Float32Array.from(a.amplitude.subarray(0,Math.ceil(300/a.df)+1),x=>db(x*x)):null;
- postMessage({type:'spectrum',gen,lane,rate,frame:expected,window:precise?65536:count>=4096?4096:1024,df:a.df,drop,bands,edges,narrow},[bands.buffer,edges.buffer,...(narrow?[narrow.buffer]:[])]);
+ const peak=peakOf(a,precise?24:Math.max(24,a.df),precise?300:Math.min(15000,rate/2));
+ postMessage({type:'spectrum',gen,lane,rate,frame:expected,peak,window:precise?65536:count>=4096?4096:1024,df:a.df,drop,bands,edges,narrow},[bands.buffer,edges.buffer,...(narrow?[narrow.buffer]:[])]);
 };

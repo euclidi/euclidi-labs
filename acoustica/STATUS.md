@@ -1,3 +1,9 @@
+# 0.6.1 — corrective development build
+
+Owner reported weak scene response, unstable resonance shapes, fast opening and poor HUD. New creative-only relative envelope mapping, retained transient peaks and larger deformation/force coefficients across families. Stable FFT peak tracking uses sustained evidence, not periodic broad-band switching; model modes are nominal, not measured physical resonances. Intro 4.85 seconds nominal, skip; edge-aligned workspace and actual PCM source meter. Numerical fixture passes: {"highMean":0.999999999989827,"lowMean":0.19593486416404512,"steadySwitches":1,"shortHeld":true,"changed":true,"silence":true}. Raw scientific paths retained. Added rendered silence vs driven-signal comparisons for 24 representative scenes, six numerical visual contrast gates, intro hold and narrow viewport checks (CI execution pending). Actual capture fidelity, browser visual quality and music-to-photon latency remain unverified. No claim that all individual scenes are polished or physically accurate.
+
+---
+
 # Revision 3.0 — 0.6.0-dev — 2026-11-28
 
 Development implementation: new default black creative stage, particle-dispersal opening, resonance plate, collections and favorites, visual style presets, discovery and scene navigation, hideable dock, gestures, source selection and laboratory links. All 60 approved titles have selectable renderer paths. Original 23 visualizers, six labs, measurement and acquisition code remain; creative mode suppresses invisible instrument plotting and old studio worker. Scientific source/recording pipeline remains separate. The native helper packaging now includes the previously omitted studio files and new creative modules.
