@@ -1,0 +1,9 @@
+{
+  "id": 4,
+  "title": "SKIN STUDIO",
+  "category": "Tools",
+  "version": "0.1.0-dev",
+  "description": "Minecraft skin painting, character customization, 3D poses, motion previews and local project library.",
+  "color": "#303030",
+  "ink": "#dedede"
+}
