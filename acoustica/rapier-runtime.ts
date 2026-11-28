@@ -2,7 +2,7 @@
 import RAPIER from '@dimforge/rapier3d-compat';
 import type {RigidBody,World} from '@dimforge/rapier3d-compat';
 type BodyConfig={x:number;y:number;r:number;homeX:number;homeY:number};
-type Feature={bands:number[];level:number;hit:number};
+type Feature={bands:number[];level:number;hit:number;bass?:number};
 type Pose={x:number;y:number;z:number;qx:number;qy:number;qz:number;qw:number};
 const zero={x:0,y:0,z:0};
 const stepSize=1/120;
@@ -52,11 +52,11 @@ export class RigidScene{
     if(!body.isDynamic())continue;
     body.resetForces(false);
     let ax=0,ay=0;
-    if(this.mode===50){ax=Math.sin(this.time*(5+i*.45))*f.bands[i%8]*11;if(pressed&&d<.45)ax+=dx>0?18:-18;}
+    if(this.mode===50){ax=Math.sin(this.time*(5+i*.45))*(f.bands[i%8]+(f.bass||0)*.4)*24;if(pressed&&d<.45)ax+=dx>0?18:-18;}
     else if(this.mode===51||this.mode===53){const gx=(pressed?tx:0)-p.x,gy=(pressed?ty:0)-p.y,dist=Math.hypot(gx,gy)+.14,k=this.mode===53&&i%2?-1:1;ax=gx*k*1.6/(dist*dist);ay=gy*k*1.6/(dist*dist);}
-    else if(this.mode===54){ay=Math.sin(this.time*7+i*.43)*f.bands[i%8]*4;if(pressed&&d<.6){ax-=dx/d*(.6-d)*30;ay-=dy/d*(.6-d)*30;}}
+    else if(this.mode===54){ay=Math.sin(this.time*7+i*.43)*f.bands[i%8]*12;if(pressed&&d<.6){ax-=dx/d*(.6-d)*30;ay-=dy/d*(.6-d)*30;}}
     else if(this.mode===56){if((pressed&&d<.22)||(i===0&&f.hit>.36))body.applyImpulse({x:mass*.07,y:0,z:0},true);if(pressed&&d<.22)body.applyTorqueImpulse({x:0,y:0,z:-mass*.07},true);}
-    else {ax=Math.sin(i*14+this.time*28)*f.hit*3;ay=f.hit*6;if(pressed&&d<.65){ax-=dx/d*(.65-d)*35;ay-=dy/d*(.65-d)*35;}}
+    else {ax=Math.sin(i*14+this.time*28)*(f.hit*14+(f.bass||0)*4);ay=f.hit*20+(f.bass||0)*5;if(pressed&&d<.65){ax-=dx/d*(.65-d)*35;ay-=dy/d*(.65-d)*35;}}
     body.addForce({x:mass*ax,y:mass*ay,z:0},true);
    }
    this.world.step();

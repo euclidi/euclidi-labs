@@ -33,6 +33,7 @@ jobs:
           node acoustica/test-models.mjs
           node acoustica/test-studio.mjs
           node acoustica/test-fast-features.mjs
+          node acoustica/test-creative-response.mjs
           node acoustica/test-creative-spectrum.mjs
           node tests/acoustica-smoke.mjs
           node tests/acoustica-creative-smoke.mjs
