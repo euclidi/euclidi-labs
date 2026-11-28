@@ -1,0 +1,101 @@
+/* Mobile-first studio shell. All controls remain the original editor controls. */
+:root{--touch:44px;--dock:#1b1b1b;--bar:#242424}
+body.light{--dock:#f5f5f5;--bar:#e7e7e7}
+.drawer-head,#mobileBar,#mobileQuick,#mobilePan{display:none}
+#workspace{min-width:0;min-height:0}
+button{touch-action:manipulation}
+button:disabled{opacity:.45;cursor:default}
+@media (min-width:761px) and (min-height:541px){
+ body{height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;overflow:hidden}
+ main,body.project-hidden main{min-height:0;height:auto;overflow:hidden}
+ #left,#right{height:100%;overflow-y:auto;overscroll-behavior:contain}
+ #workspace{overflow:auto}
+ #stage{min-height:260px}
+ #texture{min-width:0}
+ body[data-mode=pose] #workspace,body[data-mode=animate] #workspace,body[data-mode=scene] #workspace{grid-template-rows:minmax(260px,1fr)}
+}
+body[data-layout=mobile]{height:100vh;height:100dvh;min-height:0;overflow:hidden;display:grid;grid-template-areas:"head" "main" "modes" "status";grid-template-rows:auto minmax(0,1fr) auto auto;font-size:13px;overscroll-behavior:none}
+body[data-layout=mobile] header{grid-area:head;padding:6px max(8px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left));padding-top:max(6px,env(safe-area-inset-top));gap:5px;min-width:0;background:var(--dock)}
+body[data-layout=mobile] header strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;letter-spacing:.7px}
+body[data-layout=mobile] header small,body[data-layout=mobile] .brand{font-size:0}
+body[data-layout=mobile] .brand img{width:30px;height:30px}
+body[data-layout=mobile] header button{font-size:11px;min-height:40px;padding:5px 8px}
+body[data-layout=mobile] #theme{min-width:40px;font-size:17px}
+body[data-layout=mobile] #modes{grid-area:modes;position:static;z-index:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:4px max(5px,env(safe-area-inset-right)) 4px max(5px,env(safe-area-inset-left));border-top:1px solid var(--line);border-bottom:0;overflow:hidden;background:var(--dock)}
+body[data-layout=mobile] #modes button{min-height:46px;padding:4px 1px;font-size:11px;letter-spacing:0;border-color:transparent;background:transparent;color:var(--muted);border-radius:3px}
+body[data-layout=mobile] #modes button[aria-pressed=true]{color:var(--text);border-color:var(--line);background:var(--bar);box-shadow:inset 0 2px 0 var(--active)}
+body[data-layout=mobile] #status{grid-area:status;display:block;min-height:0;padding:4px max(8px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));font-size:10px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--dock)}
+body[data-layout=mobile] main,body[data-layout=mobile].project-hidden main{grid-area:main;display:grid;grid-template-areas:"work";grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0;height:100%;overflow:hidden}
+body[data-layout=mobile][data-drawer=tools] main,body[data-layout=mobile][data-drawer=project] main{grid-template-areas:"work" "drawer";grid-template-rows:minmax(0,1fr) minmax(0,44%)}
+body[data-layout=mobile] #workspace{grid-area:work;order:0;display:grid;grid-template-areas:"bar" "surface" "quick";grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;min-height:0}
+body[data-layout=mobile] #mobileBar{grid-area:bar;display:flex;gap:4px;align-items:center;justify-content:space-between;padding:4px 6px;border-bottom:1px solid var(--line);background:var(--dock);min-width:0}
+body[data-layout=mobile] .view-switch,body[data-layout=mobile] .mobile-history{display:flex;align-items:center;gap:3px;min-width:0}
+body[data-layout=mobile] #mobileBar button{min-height:38px;min-width:34px;padding:5px 8px;font-size:11px;white-space:nowrap}
+body[data-layout=mobile] .mobile-history button[data-proxy]{font-size:21px;padding:0 7px}
+body[data-layout=mobile] #stage,body[data-layout=mobile] #texture{grid-area:surface;min-height:0;min-width:0;height:100%;width:100%;border:0;overflow:hidden;display:none}
+body[data-layout=mobile][data-surface=model] #stage,body[data-layout=mobile][data-surface=split] #stage{display:flex}
+body[data-layout=mobile][data-surface=uv] #texture,body[data-layout=mobile][data-surface=split] #texture{display:flex;flex-direction:column}
+body[data-layout=mobile][data-surface=split] #workspace{grid-template-areas:"bar" "model" "uv" "quick";grid-template-rows:auto minmax(0,1fr) minmax(0,1fr) auto}
+body[data-layout=mobile][data-surface=split] #stage{grid-area:model}
+body[data-layout=mobile][data-surface=split] #texture{grid-area:uv;border-top:1px solid var(--line)}
+body[data-layout=mobile] #stage{background:var(--stage)}
+body[data-layout=mobile] #viewmsg{font-size:11px;top:6px;left:8px}
+body[data-layout=mobile] .stagebar{bottom:5px;left:5px;right:5px;gap:3px;flex-wrap:nowrap;justify-content:center;pointer-events:none}
+body[data-layout=mobile] .stagebar button{min-height:36px;padding:4px 7px;font-size:10px;pointer-events:auto;white-space:nowrap;box-shadow:0 1px 5px #0005}
+body[data-layout=mobile] #texture{padding:4px 6px 6px;background:var(--bg)}
+body[data-layout=mobile] .strip{flex-wrap:nowrap;gap:4px;min-width:0}
+body[data-layout=mobile] .strip strong{font-size:9px;letter-spacing:0;margin-right:auto;white-space:nowrap}
+body[data-layout=mobile] .strip #undo,body[data-layout=mobile] .strip #redo,body[data-layout=mobile] .strip #toggleUV{display:none}
+body[data-layout=mobile] .strip label{margin:0;gap:3px;font-size:11px;white-space:nowrap}
+body[data-layout=mobile] .strip button,body[data-layout=mobile] #mobilePan{font-size:11px;min-height:34px;padding:4px 7px}
+body[data-layout=mobile] #mobilePan{display:block;align-self:flex-end;margin-top:3px}
+body[data-layout=mobile] #atlasWrap{container-type:size;flex:1 1 0;min-height:0;min-width:0;margin:3px 0 0;display:flex;align-items:center;justify-content:center;overflow:auto;overscroll-behavior:contain;background:var(--panel)}
+body[data-layout=mobile] #atlasWrap[hidden]{display:flex!important}
+body[data-layout=mobile] #atlas{width:min(100cqw,100cqh);height:auto;max-height:none;max-width:none;flex:none;aspect-ratio:1;image-rendering:pixelated}
+body[data-layout=mobile] #atlasWrap.zoomed{justify-content:flex-start;align-items:flex-start}
+body[data-layout=mobile] #atlasWrap.zoomed #atlas{width:max(100cqw,100cqh,512px)}
+body[data-layout=mobile][data-uv-pan=true] #atlas{touch-action:pan-x pan-y;cursor:grab}
+body[data-layout=mobile] #mobileQuick{grid-area:quick;display:flex;gap:6px;align-items:center;justify-content:space-between;padding:4px 6px;border-top:1px solid var(--line);background:var(--dock)}
+body[data-layout=mobile] #mobilePaintControls{display:flex;gap:5px;align-items:center;min-width:0;flex:1}
+body[data-layout=mobile] #quickTool{min-width:0;flex:1;min-height:40px;padding:6px}
+body[data-layout=mobile] #quickColor{width:44px;height:40px;min-width:44px;padding:3px;border:1px solid var(--line);border-radius:3px;background:var(--bg)}
+body[data-layout=mobile] #mobileQuick button{min-height:40px;padding:5px 9px;white-space:nowrap;font-size:12px}
+body[data-layout=mobile] #mobileTools{margin-left:auto;min-width:65px}
+body[data-layout=mobile] #left,body[data-layout=mobile] #right{display:none;grid-area:drawer;order:0;border:0;border-top:1px solid var(--line);height:100%;min-height:0;min-width:0;overflow-y:auto;overscroll-behavior:contain;padding:0 10px 10px;scrollbar-width:thin;background:var(--panel)}
+body[data-layout=mobile][data-drawer=project] #left,body[data-layout=mobile][data-drawer=tools] #right{display:block}
+body[data-layout=mobile] .drawer-head{display:flex;position:sticky;top:0;z-index:2;align-items:center;justify-content:space-between;padding:6px 0;margin-bottom:8px;background:var(--panel);border-bottom:1px solid var(--line)}
+body[data-layout=mobile] .drawer-head strong{font-size:11px;letter-spacing:1.2px}
+body[data-layout=mobile] .drawer-head button{min-height:36px;font-size:11px}
+body[data-layout=mobile] aside button,body[data-layout=mobile] aside select,body[data-layout=mobile] aside input:not([type=checkbox]):not([type=range]):not([type=color]){min-height:44px}
+body[data-layout=mobile] aside label{min-height:42px;margin:4px 0}
+body[data-layout=mobile] aside input[type=range]{width:min(58%,220px);height:34px}
+body[data-layout=mobile] aside input[type=checkbox]{width:21px;height:21px}
+body[data-layout=mobile] aside input[type=color]{height:38px;width:44px}
+body[data-layout=mobile] #tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+body[data-layout=mobile] #tools button{font-size:12px;padding:5px}
+body[data-layout=mobile] #palette button{width:36px;height:36px;min-height:36px}
+body[data-layout=mobile] .default-skins{grid-template-columns:1fr 1fr}
+body[data-layout=mobile] .default-skins button{min-height:54px}
+body[data-layout=mobile][data-focus=true]{grid-template-rows:auto minmax(0,1fr);grid-template-areas:"head" "main"}
+body[data-layout=mobile][data-focus=true] #modes,body[data-layout=mobile][data-focus=true] #status,body[data-layout=mobile][data-focus=true] #mobileQuick{display:none}
+body[data-layout=mobile][data-focus=true] #workspace{grid-template-rows:auto minmax(0,1fr);grid-template-areas:"bar" "surface"}
+body[data-layout=mobile][data-focus=true][data-surface=split] #workspace{grid-template-areas:"bar" "model" "uv";grid-template-rows:auto minmax(0,1fr) minmax(0,1fr)}
+@media (orientation:landscape) and (max-height:600px){
+ body[data-layout=mobile]{grid-template-areas:"head head" "modes main" "status status";grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+ body[data-layout=mobile] #modes{grid-template-columns:1fr;grid-template-rows:repeat(6,minmax(0,1fr));height:100%;padding:3px;gap:2px;border-top:0;border-right:1px solid var(--line)}
+ body[data-layout=mobile] #modes button{min-height:0;padding:1px;font-size:11px}
+ body[data-layout=mobile] header{padding-top:max(3px,env(safe-area-inset-top));padding-bottom:3px}
+ body[data-layout=mobile] header button{min-height:34px}
+ body[data-layout=mobile][data-drawer=tools] main,body[data-layout=mobile][data-drawer=project] main{grid-template-areas:"work drawer";grid-template-columns:minmax(0,1fr) minmax(200px,36%);grid-template-rows:minmax(0,1fr)}
+ body[data-layout=mobile] #left,body[data-layout=mobile] #right{border-top:0;border-left:1px solid var(--line);padding:0 8px 8px}
+ body[data-layout=mobile][data-surface=split] #workspace{grid-template-areas:"bar bar" "model uv" "quick quick";grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+ body[data-layout=mobile][data-surface=split] #texture{border-top:0;border-left:1px solid var(--line)}
+ body[data-layout=mobile] #mobileBar button{min-height:32px;padding:3px 5px}
+ body[data-layout=mobile] #mobileQuick button,body[data-layout=mobile] #quickTool{min-height:34px}
+ body[data-layout=mobile] #quickColor{height:34px}
+ body[data-layout=mobile] .stagebar{justify-content:flex-start;overflow-x:auto}
+ body[data-layout=mobile][data-focus=true]{grid-template-areas:"head" "main";grid-template-columns:minmax(0,1fr)}
+ body[data-layout=mobile][data-focus=true][data-surface=split] #workspace{grid-template-areas:"bar bar" "model uv";grid-template-rows:auto minmax(0,1fr)}
+}
+@media(max-width:350px){body[data-layout=mobile] #mobileBar button{padding:4px 5px;font-size:10px}body[data-layout=mobile] header strong{font-size:11px}body[data-layout=mobile] header button{padding:4px 5px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}

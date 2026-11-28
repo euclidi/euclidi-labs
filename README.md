@@ -11,7 +11,7 @@ The project index below is generated from registered project manifests.
 <!-- PROJECT INDEX START -->
 - [ACOUSTICA](acoustica/README.md) — 0.8.0-dev · [Spec](acoustica/SPEC.md) · [Roadmap](acoustica/ROADMAP.md) · [Status](acoustica/STATUS.md)
 - [ENGINE PLAYGROUND](engine-playground/README.md) — 0.2.0-dev · [Spec](engine-playground/SPEC.md) · [Roadmap](engine-playground/ROADMAP.md) · [Status](engine-playground/STATUS.md)
-- [SKIN STUDIO](skin-studio/README.md) — 0.2.1-dev · [Spec](skin-studio/SPEC.md) · [Roadmap](skin-studio/ROADMAP.md) · [Status](skin-studio/STATUS.md)
+- [SKIN STUDIO](skin-studio/README.md) — 0.3.0-dev · [Spec](skin-studio/SPEC.md) · [Roadmap](skin-studio/ROADMAP.md) · [Status](skin-studio/STATUS.md)
 <!-- PROJECT INDEX END -->
 
 ## Development

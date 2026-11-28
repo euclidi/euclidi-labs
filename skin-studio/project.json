@@ -2,8 +2,8 @@
   "id": 4,
   "title": "SKIN STUDIO",
   "category": "Tools",
-  "version": "0.2.1-dev",
-  "description": "Minecraft skin painting, built-in Steve and Alex, selection tools, wardrobe layers, poses and local projects.",
+  "version": "0.3.0-dev",
+  "description": "Touch-first Minecraft skin editor with Steve and Alex, 3D and UV painting, wardrobe, poses and saved projects.",
   "color": "#303030",
   "ink": "#dedede"
 }

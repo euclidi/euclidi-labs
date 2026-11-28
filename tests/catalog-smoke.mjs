@@ -94,3 +94,5 @@ try {
   }
   console.log('PASS: catalog search, filters, motion, icons, no mechanical link, desktop/mobile layout');
 } finally {await browser.close();}
+
+await import('./skin-studio-smoke.mjs');

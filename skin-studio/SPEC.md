@@ -3,3 +3,5 @@ Approved 2026-11-28. A browser-based Minecraft character creation workstation wi
 Approved stack: Skinview3D, Three.js, Canvas 2D, TypeScript, IndexedDB, Web Workers, JSZip and Vite. The first branch-hosted build uses native ES modules and pinned CDN imports in lieu of a compiled TypeScript/Vite bundle because the connector cannot run a local networked package build. This is a disclosed implementation limitation, not a change to the approved target. No custom cover art has been published.
 
 2026-11-28 owner addition: Steve and Alex must be available as default editable skins; use the classic and slim models respectively. Preserve saved work on return.
+
+Owner requested mobile-first layout overhaul. Preserve desktop functionality, provide viewport-contained portrait/landscape layouts and access to all original controls.

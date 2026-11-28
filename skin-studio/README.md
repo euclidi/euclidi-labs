@@ -8,3 +8,5 @@ Testing: node skin-studio/test.mjs; serve repository at port 8123 and run node t
 0.2.0 adds selection transforms, stamps and accessory overlays.
 
 0.2.1: Steve and Alex are authentic built-in default skin templates. Steve opens on first launch; saved work is restored on later visits. Click either preset to make an editable copy with the correct arm model. [Asset credits](ASSET_CREDITS.md).
+
+0.3.0: Mobile uses Model/UV/Split, bottom workspace tabs (left rail in landscape), on-demand Project and Tools drawers, quick painting controls and Focus. Use Pan UV to scroll a zoomed atlas, then Paint UV to edit. Desktop retains full inspector panels.
