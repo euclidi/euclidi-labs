@@ -42,6 +42,7 @@ jobs:
           node tests/acoustica-creative-smoke.mjs
           node tests/acoustica-response-render.mjs
           node tests/acoustica-startup-smoke.mjs
+          node tests/acoustica-mobile-fullscreen.mjs
           node tests/acoustica-music-audit.mjs
           node tests/acoustica-style-audit.mjs
       - if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[deploy acoustica]')))

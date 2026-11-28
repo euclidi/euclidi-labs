@@ -1,3 +1,9 @@
+# Mobile viewport and fullscreen hotfix
+
+Creative stage tracks visualViewport resize/scroll and orientation events, with dynamic viewport CSS fallback and safe-area insets. Dedicated fullscreen control calls the native Fullscreen API on a user gesture, preserves capture and resizes the scene on fullscreen change; failure is shown to the user. Narrow portrait dock wraps into two rows of 44px touch controls; landscape remains compact. Fixed previous particle shader uniform precision mismatch identified in CI logs. Added Pixel 7 Chromium emulation viewport and real fullscreen enter/exit tests; not yet executed on physical Android hardware. Fullscreen availability remains browser-dependent.
+
+---
+
 # Family-specific form follow-up
 
 Added eight waveform trace treatments, eight particle geometry/point-style treatments, eight field forms for compatible acoustic, material, world and abstract music scenes, and four camera presentations for physical objects. All original scene paths remain intact. Form previews use the same renderer; named packs select a compatible form. Signal/particle/field forms are creative views, not distinct physical solvers. No claims of all combination screenshots or mobile testing.
