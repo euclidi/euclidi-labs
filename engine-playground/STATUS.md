@@ -1,3 +1,15 @@
+# Status 0.3.0-dev
+
+53/72 concepts have locally authored runtime code (56 variants); 19 remain reference-only or unavailable. This version adds 10 Phaser 3 gameplay/interaction exhibits, 10 Three.js autonomy/computing exhibits, and two PlayCanvas 2.24.3 rendering variants (lighting and shared Khronos glTF materials). Favorites and local configuration save/load/delete/import are available. All prior adapters are retained. No absent engine is emulated.
+
+Coverage by category: Rendering 6/8, Physics 6/8, Animation 2/8, Autonomy 8/8, World generation 5/8, Gameplay 8/8, Interaction 4/8, Audio 8/8, Advanced computing 6/8.
+
+Checks: nine runtime/registry modules passed V8 syntax parsing after removing module declarations for parsing only. Registry assertions, adapter mode mappings, and literal DOM ID bindings passed. A deterministic 600-agent spatial-grid test against brute-force distance checks found no missed neighbors (1,584 qualifying ordered pairs, including self). This validates candidate coverage in that test, not full simulation correctness. No real browser, CDN load, device, visual or performance test was completed. Public Pages URL could not be fetched from the available web tool. Branch publication is not independently verified Pages deployment.
+
+New exhibits use procedural pixel-like sprites and 3D geometry, not final detailed art. Traffic is a simplified lane/signal model, stealth uses vision cones rather than complete raycast occlusion, behavior is a small decision tree, economy and ecosystem are toy models, and ECS is custom data-oriented JavaScript rather than an external framework. PlayCanvas dependency and shared asset loading are unverified in-browser. The engine comparison is not synchronized or a controlled benchmark. Fifteen styles remain a registry, not complete style implementations. Godot, Unity, Unreal, Bevy, Jolt, Havok, Box2D, WebGPU and custom Rust/C++ remain pending. Phaser 3, native JavaScript modules and localStorage are deviations from the approved Phaser 4, Svelte/TypeScript/Vite and IndexedDB stack. Full six-environment assets, Compose, dedicated Stress, integrated Model Archive and offline caching remain unfinished.
+
+## Previous audit retained
+
 # Status 0.2.0-dev
 
 33/72 concepts have locally authored runtime code (34 variants); 39 remain reference-only or unavailable. All eight Web Audio concepts have real synthesis or processing. New Three.js experiments include planar reflections, analytic waves, simplified buoyancy, custom Verlet/PBD cloth, rope, planar membrane and articulated constraints, procedural buildings, vegetation, dungeons, distance-based geometry detail and A* pathfinding. No engine emulation. Custom solvers are not native Rapier or volumetric fluid/soft-body solvers. Reused local Kenney texture and previously licensed fixtures; new exhibits are primarily procedural and do not yet meet comprehensive asset fidelity.
