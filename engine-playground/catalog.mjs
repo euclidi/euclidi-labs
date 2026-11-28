@@ -522,7 +522,8 @@ export const catalog=[
     "variants": [
       {
         "engine": "audio",
-        "mode": "spatial"
+        "mode": "spatial",
+        "adapter": "audio-lab"
       }
     ],
     "reference": null
@@ -531,35 +532,65 @@ export const catalog=[
     "id": "audio-2",
     "group": "Audio",
     "title": "Acoustic occlusion",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "audio",
+        "mode": "occlusion",
+        "adapter": "audio-lab"
+      }
+    ],
     "reference": null
   },
   {
     "id": "audio-3",
     "group": "Audio",
     "title": "Procedural footsteps",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "audio",
+        "mode": "footsteps",
+        "adapter": "audio-lab"
+      }
+    ],
     "reference": null
   },
   {
     "id": "audio-4",
     "group": "Audio",
     "title": "Material impacts",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "audio",
+        "mode": "impacts",
+        "adapter": "audio-lab"
+      }
+    ],
     "reference": null
   },
   {
     "id": "audio-5",
     "group": "Audio",
     "title": "Reverberation",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "audio",
+        "mode": "reverb",
+        "adapter": "audio-lab"
+      }
+    ],
     "reference": null
   },
   {
     "id": "audio-6",
     "group": "Audio",
     "title": "Environmental audio",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "audio",
+        "mode": "environment",
+        "adapter": "audio-lab"
+      }
+    ],
     "reference": null
   },
   {
@@ -569,7 +600,8 @@ export const catalog=[
     "variants": [
       {
         "engine": "audio",
-        "mode": "instrument"
+        "mode": "instrument",
+        "adapter": "audio-lab"
       }
     ],
     "reference": null
@@ -578,7 +610,13 @@ export const catalog=[
     "id": "audio-8",
     "group": "Audio",
     "title": "Reactive soundscapes",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "audio",
+        "mode": "reactive",
+        "adapter": "audio-lab"
+      }
+    ],
     "reference": null
   },
   {
