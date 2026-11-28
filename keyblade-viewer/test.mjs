@@ -1,0 +1,5 @@
+import assert from 'node:assert/strict';import {catalog,identify} from './catalog.mjs';import {parseSMD} from './smd.mjs';
+assert.equal(new Set(catalog.map(c=>c.id)).size,catalog.length);
+const files=[{path:'669_w01te00_00.png'},{path:'734_w02ex10_00.png'},{path:'754_w04aq00.png'}];
+assert.equal(identify('669out.smd','Terra',files).slot,'terra-0');assert.equal(identify('734out.smd','Terra',files).slot,null);assert.equal(identify('754out.smd','Terra',files).name,'Fairy Stars');assert.equal(identify('W15VE00.smd').name,'Lost Memory');assert.equal(identify('W12VE00.smd').name,'Light Seeker');
+const sample='version 1\ntriangles\ntexture.png\n0 0 0 0 0 0 1 0 0\n0 1 0 0 0 0 1 1 0\n0 0 1 0 0 0 1 0 1\nend';assert.equal(parseSMD(sample)[0].positions.length,9);assert.throws(()=>parseSMD('invalid'));console.log('PASS: catalog IDs, original filename mapping, static SMD triangle parsing');

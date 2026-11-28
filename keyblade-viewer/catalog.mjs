@@ -435,4 +435,20 @@ export const catalog=[
   }
 ];
 export const norm=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g,'');
-export function match(path,owner=''){const p=norm(path.replace(/\.[^.]+$/,''));const a=catalog.filter(c=>p.includes(norm(c.name))&&(owner?c.w===owner:p.includes(norm(c.w))));return a.length===1?a[0].id:null;}
+const sharedCodes={'02':'Treasure Trove','03':'Stroke of Midnight','04':'Fairy Stars','05':'Victory Line','06':'Mark of a Hero','07':'Hyperdrive','09':'Pixie Petal','10':'Ultima Weapon','11':'Sweetstack','16':'Void Gear','17':'No Name','18':'Royal Radiance'};
+const ownerCodes={TE:'Terra',VE:'Ventus',AQ:'Aqua'},specific={TE:{'01':'Earthshaker','12':'Darkgnaw','13':'Ends of the Earth','14':'Chaos Ripper','20':'Keyblade Glider','30':'Keyblade Glider'},VE:{'01':'Wayward Wind','12':'Light Seeker','14':'Frolic Flame','15':'Lost Memory','30':'Keyblade Glider'},AQ:{'01':'Rainfell','12':"Destiny's Embrace",'13':'Stormfall','14':'Brightcrest','19':"Master's Defender",'30':'Keyblade Glider'}};
+catalog.push({id:'ventus-light-seeker',w:'Ventus',name:'Light Seeker',kind:'Keyblade',edition:'Japanese PSP'});
+export function identify(path,owner='',files=[]){
+ const base=path.split('/').pop().replace(/\.[^.]+$/,''),prefix=base.match(/^(\d+)out$/i)?.[1],dir=path.slice(0,path.lastIndexOf('/')+1);
+ const related=prefix?files.filter(f=>f.path.startsWith(dir)&&f.path.split('/').pop().startsWith(prefix+'_')).map(f=>f.path):[];
+ const codes=[...new Set([path,...related].flatMap(p=>[...p.matchAll(/w(\d\d)(aq|te|ve|ex)(\d\d)?/ig)].map(m=>m[0].toUpperCase())))];
+ const ownerCode=Object.keys(ownerCodes).find(k=>ownerCodes[k]===owner);
+ for(const code of codes){const n=code.slice(1,3),k=code.slice(3,5),sub=code.slice(5),w=owner||ownerCodes[k];
+  const name=sharedCodes[n]||specific[ownerCode||k]?.[n];if(!name||!w)continue;
+  const component=k==='EX'?'keychain':sub.endsWith('1')?'variant':sub.startsWith('1')?'alternate':'blade';
+  const slot=catalog.find(c=>c.w===w&&c.name===name)?.id||null;
+  return {slot:component==='blade'?slot:null,name:name+(component==='blade'?'':' · '+component),component,code,w};
+ }
+ const p=norm(path.replace(/\.[^.]+$/,'')),matches=catalog.filter(c=>p.includes(norm(c.name))&&(!owner||c.w===owner));const narrowed=matches.filter(c=>p.includes(norm(c.w)));const candidates=narrowed.length?narrowed:matches;return {slot:candidates.length===1?candidates[0].id:null,name:base,component:'unknown',code:null,w:owner||''};
+}
+export function match(path,owner='',files=[]){return identify(path,owner,files).slot}
