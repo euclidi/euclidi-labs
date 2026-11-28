@@ -15,7 +15,7 @@ export class DrivenPlate{
    const k=force*Math.sin(n*Math.PI*x)*Math.sin(m*Math.PI*y)/(mass*w*w);
    this.modes.push({n,m,hz:w/(2*Math.PI),w,A,B,C,F,U:(1-A)*k,V:-C*k,q:0,v:0,r:0,u:0,qq:0,vv:0,rr:0,uu:0});
   }
-  this.smooth=1-Math.exp(-1/(rate*.045));
+  this.smooth=1-Math.exp(-1/(rate*.045));this.velHistory=[];this.nextSnapshot=0;
  }
  feed(l,r){
   const stereo=!!r&&this.channels===2,ms=this.modes,a=this.smooth;
@@ -28,13 +28,14 @@ export class DrivenPlate{
     if(stereo){q=m.A*m.r+m.B*m.u+m.U*y;v=m.C*m.r+m.F*m.u+m.V*y;m.r=q;m.u=v;}else{m.r=m.q;m.u=m.v;}
     m.qq+=a*(m.q*m.q-m.qq);m.vv+=a*(m.v*m.v-m.vv);m.rr+=a*(m.r*m.r-m.rr);m.uu+=a*(m.u*m.u-m.uu);
    }
+   const frame=this.frames+i;if(frame>=this.nextSnapshot){const left=Float32Array.from(ms,m=>m.v),right=stereo?Float32Array.from(ms,m=>m.u):left;this.velHistory.push({left,right});if(this.velHistory.length>24)this.velHistory.shift();this.nextSnapshot=frame+67+(Math.floor(frame/67)%7)*13;}
   }
   this.frames+=l.length;
  }
  snapshot(){
   // Independent virtual L/R drives; power averaging avoids antiphase cancellation.
   const modes=this.modes.map(m=>({n:m.n,m:m.m,hz:m.hz,q:m.q,r:m.r,velocity:Math.sqrt((m.vv+m.uu)*.5),rms:Math.sqrt((m.qq+m.rr)*.5)}));
-  return {frames:this.frames,inputRms:Math.sqrt(this.energy),modes,displacementRms:Math.hypot(...modes.map(m=>m.rms))*.5};
+  return {frames:this.frames,inputRms:Math.sqrt(this.energy),modes,velHistory:this.velHistory,maxHz:Math.max(...modes.map(m=>m.hz)),displacementRms:Math.hypot(...modes.map(m=>m.rms))*.5};
  }
 }
 export function plateField(state,N=65){
@@ -42,11 +43,12 @@ export function plateField(state,N=65){
  if(!state)return {N,height,energy,max:0};
  const ms=state.modes,scale=state.displacementRms||0;
  const sx=Array.from({length:SPEC.order+1},(_,n)=>Float32Array.from({length:N},(_,i)=>Math.sin(n*Math.PI*i/(N-1))));
- let max=0;
- for(let j=0;j<N;j++)for(let i=0;i<N;i++){
-  let q=0,e=0;
-  for(const m of ms){const s=sx[m.n][i]*sx[m.m][j];q+=m.q*s;e+=m.velocity*m.velocity*s*s;}
-  const k=j*N+i;height[k]=q;energy[k]=e;max=Math.max(max,e);
- }
- return {N,height,energy,max,scale};
+ let max=0;const order=SPEC.order,side=order+1;
+ const coeff=new Float64Array(side*side),row=new Float64Array(side*N);
+ const evaluate=(values,target,weight,square)=>{coeff.fill(0);row.fill(0);for(let k=0;k<ms.length;k++)coeff[ms[k].n*side+ms[k].m]=values[k];for(let j=0;j<N;j++)for(let n=1;n<=order;n++){let s=0;for(let m=1;m<=order;m++)s+=coeff[n*side+m]*sx[m][j];row[j*side+n]=s;}for(let j=0;j<N;j++)for(let i=0;i<N;i++){let q=0;for(let n=1;n<=order;n++)q+=row[j*side+n]*sx[n][i];target[j*N+i]+=weight*(square?q*q:q);}};
+ evaluate(ms.map(m=>m.q),height,1,false);
+ const history=state.velHistory||[];
+ for(const h of history){const weight=.5/history.length;evaluate(h.left,energy,weight,true);evaluate(h.right,energy,weight,true);}
+ for(const e of energy)max=Math.max(max,e);
+ return {N,height,energy,max,scale,maxHz:state.maxHz};
 }

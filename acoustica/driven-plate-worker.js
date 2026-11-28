@@ -6,6 +6,6 @@ self.onmessage=({data:m})=>{
  if(!solver||gen!==m.gen||solver.rate!==m.rate||solver.channels!==m.channels){solver=new DrivenPlate(m.rate,m.channels);gen=m.gen;expected=m.frame;last=0;gaps=0;}
  if(m.frame!==expected){gaps+=Math.max(0,m.frame-expected);solver=new DrivenPlate(m.rate,m.channels);last=0;}
  solver.feed(m.l,m.r);expected=m.frame+m.l.length;
- if(solver.frames-last>=m.rate/45){last=solver.frames;const s=solver.snapshot(),field=plateField(s);self.postMessage({type:'field',gen,frame:expected,gaps,frames:s.frames,inputRms:s.inputRms,displacementRms:s.displacementRms,modeCount:s.modes.length,...field},[field.height.buffer,field.energy.buffer]);}
+ if(solver.frames-last>=m.rate/30){last=solver.frames;const s=solver.snapshot(),field=plateField(s,33);self.postMessage({type:'field',gen,frame:expected,gaps,frames:s.frames,inputRms:s.inputRms,displacementRms:s.displacementRms,modeCount:s.modes.length,...field},[field.height.buffer,field.energy.buffer]);}
  else self.postMessage({type:'ack',gen});
 };

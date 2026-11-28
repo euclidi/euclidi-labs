@@ -210,3 +210,8 @@ html:has(body[data-creative="open"]),body[data-creative="open"]{overflow:hidden;
 #creativeExperience .ce-panel label{font:12px system-ui;color:#ddd;margin:10px 0}
 #creativeExperience .ce-panel .ce-check{display:flex;align-items:center;gap:8px}
 @media(max-width:540px){#creativeExperience .ce-brand{display:none}#creativeExperience .ce-top-actions{width:100%;justify-content:space-between}#creativeExperience #ce-work-content{padding:8px}#creativeExperience .ce-work-nav{padding:6px;gap:4px}#creativeExperience .ce-work-nav button{font-size:11px}#creativeExperience .ce-work-head strong{font-size:13px}}
+
+#creativeExperience:fullscreen,#creativeExperience[data-fullscreen=yes]{position:fixed!important;inset:0!important;width:var(--view-w,100dvw)!important;height:var(--view-h,100dvh)!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;}
+#creativeExperience[data-fullscreen=yes][data-ambient=yes] #ce-reveal{opacity:.22;background:#10111680;}
+#creativeExperience[data-fullscreen=yes][data-ambient=yes] #ce-reveal:focus-visible{opacity:1;}
+#creativeExperience .ce-panel .ce-style-grid{grid-template-columns:repeat(2,minmax(0,1fr))}

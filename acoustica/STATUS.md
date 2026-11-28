@@ -1,3 +1,9 @@
+# Response / display correction
+
+Corrected dust edge trapping (reflective retaining rim, finite absolute vibration mobility), and replaced incoherent summed modal energy with sampled coherent spatial velocity energy. Grain transport is still a phenomenological approximation; finite modes and steel plate parameters are not measured hardware. Added creative spectral contrast mapping and per-band spectral flux, higher resolution 512-sample waveform texture, spatial frequency-dependent deformation in music effects and particle family; brightness and black/white/inverted output modes. Fullscreen uses actual inner viewport dimensions and hides controls on entry, reveal restores controls. Fixed catalog mismatch by preserving the manually added Model Archive card outside the generated region. Equal-level low/high spectral fixtures passed; final browser and Android hardware tests pending. No claim of full visual overhaul or exact physical reproduction.
+
+---
+
 # Audible tone generator
 
 Renamed reference tone control to Tone generator; Play tone starts the actual Web Audio oscillator and enables its speaker route by default, with live frequency, waveform and amplitude changes. Generator output uses the existing 0.25 monitor gain cap; no automatic playback on page entry. Stop tone does not stop unrelated capture. Source selection opens tone controls. Added output-gain and oscillator-frequency checks to browser test; physical speaker verification remains pending.

@@ -37,6 +37,7 @@ jobs:
           node acoustica/test-driven-plate.mjs
           node acoustica/test-playback.mjs
           node acoustica/test-visual-styles.mjs
+          node acoustica/test-spectral-motion.mjs
           node acoustica/test-creative-spectrum.mjs
           node tests/acoustica-smoke.mjs
           node tests/acoustica-creative-smoke.mjs
