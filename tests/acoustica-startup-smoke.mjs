@@ -18,8 +18,8 @@ try{
  await page.waitForFunction(()=>window.__acousticaCreative?.ready,{},{timeout:30000});
  await page.locator('#ce-science').click();
  await page.getByRole('button',{name:'Scientific instruments',exact:true}).click();
- assert.equal(await page.locator('#creativeExperience').isVisible(),false);
- assert.equal(await page.locator('header').isVisible(),true);
+ assert.equal(await page.locator('#creativeExperience').isVisible(),true);assert.equal(await page.locator('#ce-workspace').isVisible(),true);
+ assert.equal(await page.locator('#ce-workspace #measurement').isVisible(),true);
  const direct=await browser.newPage({reducedMotion:'reduce'});
  await direct.goto('http://127.0.0.1:8123/acoustica/?lab=1');
  assert.equal(await direct.locator('header').isVisible(),true);

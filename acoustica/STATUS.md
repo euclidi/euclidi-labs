@@ -1,3 +1,9 @@
+# Integrated tools and frequency controls
+
+Dedicated Frequency menu exposes logarithmic reference-tone frequency sweep, precise Hz, presets, waveform/amplitude and optional audible monitoring, plus an independent live visual frequency focus. Focus only weights band-driven visuals; raw PCM, waveform and plate drive remain unchanged. Tools now mount existing scientific components inside the creative interface, with unified navigation, settings and return without capture restart; legacy source markup is retained for compatibility and direct diagnostic route, not presented as the normal lab page. Added browser regression test for actual tone sweep, integrated experiments and return; pending CI and device verification.
+
+---
+
 # Mobile viewport and fullscreen hotfix
 
 Creative stage tracks visualViewport resize/scroll and orientation events, with dynamic viewport CSS fallback and safe-area insets. Dedicated fullscreen control calls the native Fullscreen API on a user gesture, preserves capture and resizes the scene on fullscreen change; failure is shown to the user. Narrow portrait dock wraps into two rows of 44px touch controls; landscape remains compact. Fixed previous particle shader uniform precision mismatch identified in CI logs. Added Pixel 7 Chromium emulation viewport and real fullscreen enter/exit tests; not yet executed on physical Android hardware. Fullscreen availability remains browser-dependent.
