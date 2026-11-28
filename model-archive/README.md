@@ -36,3 +36,11 @@ JavaScript syntax check after removing static import declarations, control ID re
 - GLB export via Three.js exporter, including clips when exportable. Unsupported materials, animation bindings and geometry can still fail to export.
 
 Static source syntax and control references were checked; no real browser, file fixture, mobile rendering, or GPU tests were available. GitHub Pages public route could not be accessed by the verification tool. Deployment is not confirmed. The advanced IK, layered animation, offline and other limitations above remain. The new UI is an incremental extension of the existing implementation, not a replacement.
+
+## 0.3 editor and sandbox revision
+- Dedicated Pose workspace: joint markers and ray selection, searchable node hierarchy, local/world transform gizmos with XYZ axis constraints and snap, local numeric rotations/translations/scales, undo/redo, reset and copy/paste. Part display names are stored separately from original animation binding names. Named pose library includes save, update, rename, favorite, delete and JSON import/export.
+- Motion clip favorites, deletion and persistence through Save edits; originals remain intact.
+- Multi-model spawn selector, object picking, naming, visibility, duplicate/remove, frame all. Named scene library with save/restore/favorite/rename/delete and pose and behavior settings; backup includes new pose and scene collections.
+- Rapier body types (dynamic/fixed/kinematic), primitive box/sphere/capsule colliders, mass/friction/restitution and gravity. AI steering modes wander, follow, square patrol, face target, optional animation clip. AI with physics uses kinematic bodies; no navigation mesh, obstacle avoidance, articulated ragdoll or collision-aware pathfinding.
+- Numeric pose fields are local transforms; world mode applies to the viewport gizmo. Pose JSON matches hierarchy paths, so cross-rig application is not assured. Named libraries use localStorage and are subject to quota; archive backup is recommended. Legacy single-scene and single-pose data remain in storage but the new named libraries do not automatically migrate those entries.
+- Static checks only: no real browser, GPU or model fixture run; live Pages URL inaccessible to verification tool. Advanced IK and animation layers remain incomplete.
