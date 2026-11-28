@@ -1,0 +1,3 @@
+/* AssimpJS 0.0.10, MIT; browser WASM conversion. */
+const base='https://cdn.jsdelivr.net/npm/assimpjs@0.0.10/dist/';
+self.onmessage=async e=>{let list,result;try{importScripts(base+'assimpjs.js');const a=await assimpjs({locateFile:n=>base+n});list=new a.FileList();for(const f of e.data)list.AddFile(f.name,new Uint8Array(f.bytes));result=a.ConvertFileList(list,'glb2');if(!result.IsSuccess()||!result.FileCount())throw Error('Assimp conversion failed: '+result.GetErrorCode());const bytes=new Uint8Array(result.GetFile(0).GetContent()).slice().buffer;self.postMessage({bytes},[bytes]);}catch(err){self.postMessage({error:String(err.message||err)})}finally{result?.delete?.();list?.delete?.()}};
