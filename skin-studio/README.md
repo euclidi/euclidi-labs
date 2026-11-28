@@ -6,3 +6,5 @@ Dependencies: Skinview3D 3.4.2 (MIT), Three.js 0.156.1 (MIT), JSZip 3.10.1 (MIT/
 Testing: node skin-studio/test.mjs; serve repository at port 8123 and run node tests/skin-studio-smoke.mjs with Playwright installed.
 
 0.2.0 adds selection transforms, stamps and accessory overlays.
+
+0.2.1: Steve and Alex are authentic built-in default skin templates. Steve opens on first launch; saved work is restored on later visits. Click either preset to make an editable copy with the correct arm model. [Asset credits](ASSET_CREDITS.md).
