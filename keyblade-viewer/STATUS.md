@@ -3,3 +3,6 @@ Source implementation: 62 catalog slots, persistent IndexedDB assets/bundles, ZI
 
 ## 0.2.0-dev
 0.1 browser smoke passed collection, layout and OBJ persistence (run 46194923524); shared pipeline failed subsequently in Engine Playground. Pages run 46194969758 succeeded. This revision adds static SMD parser, texture-code matching, duplicate format selection, last selection, favorites, rename and dismissal. Actual archive assets remain untested; SMD rig and chain assembly unsupported. Added parser/mapping unit test and enhanced smoke. New test/deployment outcome pending independent verification.
+
+## 0.3.0-dev
+New gallery presentation, administration disclosure, inspector drawer, private Supabase client and owner-scoped SQL setup, sign-in, backup and retrieval. Project URL configured; publishable key, server migration, real login and cloud roundtrip not verified. User reports installed Supabase plugin; no Supabase actions exposed to current session. Source integrity checks only for this revision at commit time. Visual quality and real HD assets remain unverified. Cloud operations are opt-in; no files transferred by this change.

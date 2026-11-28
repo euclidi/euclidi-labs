@@ -2,8 +2,8 @@
   "id": 5,
   "title": "KEYBLADE VIEWER",
   "category": "Tools",
-  "version": "0.2.0-dev",
-  "description": "Birth by Sleep–inspired local 3D collection, model inspection and comparison. Import your own original assets.",
+  "version": "0.3.0-dev",
+  "description": "Birth by Sleep–inspired 3D gallery, model inspection and optional private cross-device asset vault.",
   "color": "#202d4c",
   "ink": "#e6d4a7"
 }

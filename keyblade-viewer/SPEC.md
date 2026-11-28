@@ -1,2 +1,5 @@
 # Approved scope (2026-11-28)
 Birth by Sleep / Final Mix, separate Terra/Ventus/Aqua variants, training, NPC and χ-blade models, gliders. PSP-inspired blue and gold menus, portrait/landscape/PC/controller, orbit/pan/zoom, front/side/reset, comparison, rendering and component controls, summon/dismiss effects, screenshot, local bulk imports, persistent archive, environments and sound. Approved Three.js/WebGL2 + Rapier architecture, genuine user-supplied assets only; public viewer contains no copyrighted game models. Maintain original geometry and textures. Catalog is a metadata registry, not proof of complete asset coverage. Original maps/audio and full glider transformations require verified assets; abstract scenes and synthetic menu tones clearly labeled. Separate named chain links may use experimental Rapier constraints; do not substitute geometry for missing models.
+
+### Cloud amendment
+Owner approved private cross-device asset vault; retain local cache and original import pipeline. User-owned authenticated storage, per-user access policies, no public copyrighted game assets. Vault is secondary to gallery. Prefer genuine HD Final Mix assets where available.
