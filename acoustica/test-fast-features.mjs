@@ -1,0 +1,5 @@
+import {FastFeatures} from './fast-features.mjs';
+import assert from 'node:assert/strict';
+const fs=48000;
+function run(fn,n=48000,stereo=false){let a=new FastFeatures(fs),frames=[];for(let i=0;i<n;i+=128){let l=Float32Array.from({length:Math.min(128,n-i)},(_,j)=>fn(i+j)),r=stereo?l.map(x=>-x):null;a.feed(l,r,i,v=>frames.push(v))}return frames}
+let silence=run(()=>0);assert.ok(silence.every(x=>x.rms===0&&x.bands.every(y=>y===0)));let low=run(i=>.2*Math.sin(i*2*Math.PI*45/fs));assert.ok(low.every((x,i)=>x.frame===(i+1)*240));assert.ok(low.at(-1).bands[0]>low.at(-1).bands[6]*20);let high=run(i=>.2*Math.sin(i*2*Math.PI*8500/fs));assert.ok(high.at(-1).bands[6]>high.at(-1).bands[0]*20);let anti=run(i=>.2*Math.sin(i*2*Math.PI*45/fs),48000,true);assert.ok(Math.abs(anti.at(-1).rms-low.at(-1).rms)<1e-8);let impulse=run(i=>i===0?1:0,4800);assert.ok(impulse[0].peak===1&&impulse[0].impact>0);let quiet=run(i=>1e-5*Math.sin(i*2*Math.PI*45/fs));assert.ok(quiet.at(-1).bands[0]>1e-6);console.log('PASS: seven rapid feature fixtures');
