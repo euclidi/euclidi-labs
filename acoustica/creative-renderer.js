@@ -1,4 +1,5 @@
 import * as T from './vendor/three.module.min.js';
+import {MUSIC_FRAGMENT} from './music-shader.mjs';
 // Plate motion is calculated from the raw PCM in a dedicated solver worker.
 const TAU=Math.PI*2,clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const fract=x=>x-Math.floor(x),rnd=i=>fract(Math.sin(i*127.1+91.73)*43758.5453);
@@ -15,6 +16,7 @@ export class CreativeRenderer{
   this.fieldScene=new T.Scene();this.ortho=new T.OrthographicCamera(-1,1,1,-1,0,1);
   this.fieldMat=new T.ShaderMaterial({vertexShader:quadVertex,fragmentShader:FIELD,uniforms:this.u,depthTest:false,depthWrite:false});
   const quad=new T.Mesh(new T.PlaneGeometry(2,2),this.fieldMat);quad.frustumCulled=false;this.fieldScene.add(quad);
+  this.audioData=new Uint8Array(128*4);this.audioTexture=new T.DataTexture(this.audioData,128,1,T.RGBAFormat,T.UnsignedByteType);this.audioTexture.minFilter=T.LinearFilter;this.audioTexture.magFilter=T.LinearFilter;this.audioTexture.needsUpdate=true;this.u.uAudio={value:this.audioTexture};this.u.uTheme={value:0};this.musicScene=new T.Scene();this.musicMat=new T.ShaderMaterial({vertexShader:quadVertex,fragmentShader:MUSIC_FRAGMENT,uniforms:this.u,depthTest:false,depthWrite:false});const musicQuad=new T.Mesh(new T.PlaneGeometry(2,2),this.musicMat);musicQuad.frustumCulled=false;this.musicScene.add(musicQuad);
   this.pointScene=new T.Scene();this.camera=new T.PerspectiveCamera(39,1,.1,100);this.camera.position.set(0,0,5.7);
   const count=42000,seed=new Float32Array(count*3);
   for(let i=0;i<count*3;i++)seed[i]=rnd(i+7);
@@ -133,10 +135,11 @@ export class CreativeRenderer{
   this.overlay.style.display=this.id>=40&&this.id<50?'block':'none';
   this.canvas.style.display=this.id>=40&&this.id<50?'none':'block';
   if(this.id>=40&&this.id<50){this.drawSignal(f,dt);return;}
+  if(this.id>=60){const sp=f.spectrum||f.bands,wl=f.level>0?this.waveL:this.zeroWave,wr=f.level>0?(this.waveR||wl):this.zeroWave;for(let i=0;i<128;i++){this.audioData[i*4]=Math.round(clamp(sp[Math.floor(i*sp.length/128)]||0)*255);this.audioData[i*4+1]=Math.round((clamp(wl[Math.floor(i*wl.length/128)]||0,-1,1)*.5+.5)*255);this.audioData[i*4+2]=Math.round((clamp(wr[Math.floor(i*wr.length/128)]||0,-1,1)*.5+.5)*255);this.audioData[i*4+3]=255;}this.audioTexture.needsUpdate=true;this.u.uTheme.value=config.theme||0;this.renderer.render(this.musicScene,this.ortho);return;}
   if(this.id===0||this.id===55){this.plateStep(dt,f);this.objCamera.position.set(Math.sin(this.yaw)*.36,Math.sin(this.pitch)*.45,5.35/this.zoom);this.objCamera.lookAt(0,0,0);this.renderer.render(this.objectScene,this.objCamera);}
   else if(this.id>=50&&this.id!==58){this.mechanicsStep(dt,f);this.objCamera.position.set(0,0,5.7/this.zoom);this.objCamera.lookAt(0,0,0);this.renderer.render(this.objectScene,this.objCamera);}
   else if(this.id===7||this.id>=10&&this.id<20){this.camera.position.z=6.3;this.renderer.render(this.pointScene,this.camera);}
   else this.renderer.render(this.fieldScene,this.ortho);
  }
- dispose(){this.clearObjects();this.pointGeo.dispose();this.pointMat.dispose();this.fieldMat.dispose();this.envTarget.dispose();this.renderer.dispose();}
+ dispose(){this.clearObjects();this.pointGeo.dispose();this.pointMat.dispose();this.fieldMat.dispose();this.musicMat.dispose();this.audioTexture.dispose();this.musicScene.traverse(o=>o.geometry?.dispose());this.fieldScene.traverse(o=>o.geometry?.dispose());this.envTarget.dispose();this.renderer.dispose();}
 }

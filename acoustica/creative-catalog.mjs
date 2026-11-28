@@ -17,3 +17,8 @@ const descriptions=[
 ];
 export const scenes=collections.flatMap((group,c)=>group.slice(1).map((name,i)=>({id:c*10+i,name,collection:c,description:descriptions[c][i],kind:c===1||c===0&&i===7?'points':c===0&&i===0?'plate':c===4?'signal':c===5&&i!==8?'mechanics':'field',interactive:c===5||c===1||c===0&&[0,2,4,9].includes(i)||c===2&&[2,9].includes(i)})));
 export const palettes=[['Silver',0.79,0.85,0.88],['Amber',0.93,0.70,0.36],['Ocean',0.36,0.70,0.91],['Orchid',0.75,0.50,0.95],['Jade',0.42,0.85,0.66],['Porcelain',0.95,0.92,0.86]];
+
+export const musicCollections=[["Spectrum club","Rainbow analyzer","Neon equalizer","Thermal spectrum","Bass tower","Mirror spectrum","Spectrum halo","LED wall","Oscilloscope neon","Stereo split","Chromatic waterfall"],["Psychedelic","Acid kaleidoscope","Liquid chroma","Prismatic tunnel","Mandelbrot bloom","Electric mandala","Laser lattice","Hypnotic spiral","Aurora silk","Fractal flowers","Chromatic vortex"],["Atmospheres","Supernova","Nebula drift","Solar flare","Ocean bioluminescence","Ember storm","Northern lights","Retro horizon","Star warp","Plasma storm","Iridescent glass"]];
+for(const group of musicCollections){const collection=collections.length;collections.push(group);for(const name of group.slice(1))scenes.push({id:scenes.length,name,collection,kind:'music',interactive:false,description:'Live music visualizer · spectrum, waveform and bass-driven motion'});}
+export const musicStart=60;
+export const musicIds=scenes.filter(s=>s.kind==='music').map(s=>s.id);
