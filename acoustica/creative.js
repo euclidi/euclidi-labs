@@ -9,12 +9,14 @@ export function mountCreative(){
  const btn=document.createElement('button');btn.id='creativeHome';btn.textContent='Creative studio';$('listenHome').before(btn);
  const panel=$('ce-panel'),dock=$('ce-dock'),gl=$('ce-gl'),overlay=$('ce-overlay'),intro=$('ce-opening'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let engine=null,loading=null,opened=false,current=0,collection=0,panelType='',hidden=false,first=true,openingRun=0,latest=null,lastAt=0,hit=0,hitAt=0,native=null,nativeGen=-1,lastFrame=0,lastGen=-1,rawL=new Float32Array(1024),rawR=null,prevPointer=null,dragDistance=0,resizePending=true,frameAvg=16,renderFrames=0,quality=1;
+ const lanes={fast:{worker:null,pending:0,data:null,at:0},precision:{worker:null,pending:0,data:null,at:0}};
+ let spectrumGeneration=-1,spectrumRate=0;
  let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem('acoustica-favorites-v3')||'[]').filter(id=>Number.isInteger(id)&&id>=0&&id<60));}catch{}
  const config={palette:0,motion:'Natural',response:'Adaptive'};
  function saveFavorites(){try{localStorage.setItem('acoustica-favorites-v3',JSON.stringify([...favorites]));}catch{}}
  function init(){if(engine||loading)return loading;$('ce-fail-text').textContent='Loading studio…';$('ce-fail').hidden=false;loading=import('./creative-renderer.js').then(({CreativeRenderer})=>{engine=new CreativeRenderer(gl,overlay);engine.reset(current);engine.palette=palettes[config.palette].slice(1);engine.setWave(rawL,rawR);engine.loadRapier();resizePending=true;$('ce-fail').hidden=true;return engine;}).catch(e=>{$('ce-fail-text').textContent='Creative rendering unavailable: '+e.message;$('ce-fail').hidden=false;loading=null;});return loading;}
  function open(){opened=true;root.hidden=false;document.body.dataset.creative='open';document.documentElement.style.overflow='hidden';if(first){first=false;opening();}init();resizePending=true;}
- function close(){opened=false;root.hidden=true;delete document.body.dataset.creative;document.documentElement.style.overflow='';openingRun++;intro.hidden=true;setPanel('');}
+ function close(){stopSpectra();opened=false;root.hidden=true;delete document.body.dataset.creative;document.documentElement.style.overflow='';openingRun++;intro.hidden=true;setPanel('');}
  function showLab(view){close();if(view==='instruments')$('instrumentHome').click();else if(view==='legacy')$('studioHome').click();else $('listenHome').click();}
  function setScene(id){current=(id+scenes.length)%scenes.length;const s=scenes[current];collection=s.collection;engine?.reset(current);$('ce-collection').textContent=collections[s.collection][0]+' / '+String(current+1).padStart(2,'0');$('ce-scene-title').textContent=s.name;$('ce-desc').textContent=s.description;setPanel('');}
  function toggleFavorite(){if(favorites.has(current))favorites.delete(current);else favorites.add(current);saveFavorites();buildPanel();}
@@ -77,8 +79,10 @@ export function mountCreative(){
  document.addEventListener('keydown',e=>{if(!opened||e.target.matches('input,textarea,select'))return;if(e.key==='Escape'){if(panelType)setPanel('');else hideControls(!hidden);}if(e.key==='ArrowRight')setScene(current+1);if(e.key==='ArrowLeft')setScene(current-1);});
  new ResizeObserver(()=>resizePending=true).observe(root);
  function receive(f,gen){if(gen!==lastGen){latest=null;hit=0;lastGen=gen;}latest=f;lastAt=performance.now();const v=clamp(Math.pow(Math.max(0,f.impact)*3,.65));if(v>hit){hit=v;hitAt=lastAt;}}
- function reset(){latest=null;lastAt=0;hit=0;lastGen=-1;native=null;nativeGen=-1;rawL.fill(0);rawR=null;engine?.setWave(rawL,null);}
- function feed(m,rate,isNative){if(!rate)return;rawL=m.samples.slice(-1024);rawR=m.channels===2&&m.right?m.right.slice(-1024):null;if(engine)engine.setWave(rawL,rawR);if(isNative){if(!native||nativeGen!==m.gen||native.rate!==rate){native=new FastFeatures(rate);nativeGen=m.gen;}native.feed(m.samples,m.right,m.frame,f=>receive(f,m.gen));}}
+ function stopSpectra(){for(const lane of Object.values(lanes)){lane.worker?.terminate();lane.worker=null;lane.pending=0;lane.data=null;lane.at=0;}spectrumGeneration=-1;spectrumRate=0;}
+ function feedSpectra(m,rate){if(!opened)return;if(spectrumGeneration!==m.gen||spectrumRate!==rate){stopSpectra();spectrumGeneration=m.gen;spectrumRate=rate;}for(const [name,lane] of Object.entries(lanes)){if(!lane.worker){try{const w=new Worker('creative-spectrum.js');lane.worker=w;w.onmessage=({data:q})=>{if(q.gen!==spectrumGeneration||lane.worker!==w)return;lane.pending=Math.max(0,lane.pending-1);if(q.type==='spectrum'){lane.data=q;lane.at=performance.now();}};w.onerror=()=>{w.terminate();if(lane.worker===w){lane.worker=null;lane.pending=0;lane.data=null;}};}catch{continue;}}if(lane.pending>=6)continue;const l=m.samples.slice(),r=m.right?.slice()||null;lane.pending++;lane.worker.postMessage({type:'samples',lane:name,gen:m.gen,rate,frame:m.frame,channels:r?2:1,l,r},[l.buffer,...(r?[r.buffer]:[])]);}}
+ function reset(){stopSpectra();latest=null;lastAt=0;hit=0;lastGen=-1;native=null;nativeGen=-1;rawL.fill(0);rawR=null;engine?.setWave(rawL,null);}
+ function feed(m,rate,isNative){if(!rate)return;feedSpectra(m,rate);rawL=m.samples.slice(-1024);rawR=m.channels===2&&m.right?m.right.slice(-1024):null;if(engine)engine.setWave(rawL,rawR);if(isNative){if(!native||nativeGen!==m.gen||native.rate!==rate){native=new FastFeatures(rate);nativeGen=m.gen;}native.feed(m.samples,m.right,m.frame,f=>receive(f,m.gen));}}
  function frame(now){
   requestAnimationFrame(frame);if(!opened||!engine||document.hidden){lastFrame=now;return;}
   const dt=clamp((now-lastFrame)/1000,.001,.05);lastFrame=now;frameAvg=frameAvg*.97+dt*1000*.03;renderFrames++;
@@ -86,11 +90,13 @@ export function mountCreative(){
   if(resizePending){resizePending=false;engine.resize(Math.max(1,root.clientWidth),Math.max(1,root.clientHeight),devicePixelRatio||1);}
   const live=now-lastAt<350&&!!latest,raw=live?latest:null;
   hit*=Math.exp(-dt*15);if(!live)hit=0;const expo=config.response==='Quiet detail'?.34:.68,scale=v=>v>0?clamp(Math.pow(v*1.55,expo)):0;const bands=Array.from({length:8},(_,i)=>scale(raw?.bands[i]||0));if(config.response==='Bass')for(let i=2;i<8;i++)bands[i]*=.12;if(config.response==='Fine detail')for(let i=0;i<4;i++)bands[i]*=.12;
-  const f={level:scale(raw?.rms||0),hit:reduced.matches?0:hit,bands,response:config.response};if(config.motion==='Burst'&&!reduced.matches)f.hit=clamp(f.hit*1.65);if(reduced.matches||config.motion==='Still')f.hit=0;
+  const fast=now-lanes.fast.at<300?lanes.fast.data:null,precision=now-lanes.precision.at<350?lanes.precision.data:null,detailFloor=config.response==='Quiet detail'?-130:-90;
+  const spectrum=Array.from({length:96},(_,i)=>{if(!raw||!raw.rms)return 0;const precise=precision&&precision.edges[i+1]<=300&&(config.response==='Quiet detail'||config.response==='Fine detail');const d=precise?precision.bands[i]:fast?.bands[i];return Number.isFinite(d)?clamp((d-detailFloor)/-detailFloor):fast?0:bands[Math.floor(i*8/96)];});
+  const f={level:scale(raw?.rms||0),hit:reduced.matches?0:hit,bands,spectrum,response:config.response};if(config.motion==='Burst'&&!reduced.matches)f.hit=clamp(f.hit*1.65);if(reduced.matches||config.motion==='Still')f.hit=0;
   try{engine.render(dt,f,config);}catch(e){$('ce-fail-text').textContent='Rendering error: '+e.message;$('ce-fail').hidden=false;engine.dispose();engine=null;return;}
   if(renderFrames%12===0){root.dataset.live=live?'yes':'no';$('ce-source-label').textContent=live?'Sound connected':'Connect sound';const state=$('state').textContent;$('ce-status').textContent=/ERROR|REQUIRED|REQUESTING|TIMEOUT|NO AUDIO/i.test(state)?state:live?'':state==='STANDBY'?'':state;}
  }
  setScene(0);requestAnimationFrame(frame);
- window.addEventListener('pagehide',()=>engine?.dispose());
- const api={open,close,feed,receive,reset,scenes,get current(){return current},get latest(){return latest},get quality(){return quality},get renderFrames(){return renderFrames},get ready(){return !!engine},get physicsEngine(){return engine?.rapierStatus||'loading'},get visible(){return opened},setScene};window.__acousticaCreative=api;return api;
+ window.addEventListener('pagehide',()=>{stopSpectra();engine?.dispose();});
+ const api={open,close,feed,receive,reset,scenes,get current(){return current},get latest(){return latest},get spectra(){return {fast:lanes.fast.data,precision:lanes.precision.data}},get quality(){return quality},get renderFrames(){return renderFrames},get ready(){return !!engine},get physicsEngine(){return engine?.rapierStatus||'loading'},get visible(){return opened},setScene};window.__acousticaCreative=api;return api;
 }
