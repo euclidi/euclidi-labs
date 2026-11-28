@@ -96,3 +96,5 @@ try {
 } finally {await browser.close();}
 
 await import('./skin-studio-smoke.mjs');
+
+await import('./keyblade-viewer-smoke.mjs');
