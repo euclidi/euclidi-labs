@@ -252,14 +252,26 @@ export const catalog=[
     "id": "autonomy-1",
     "group": "Autonomy",
     "title": "Crowd navigation",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "crowd",
+        "adapter": "autonomy"
+      }
+    ],
     "reference": null
   },
   {
     "id": "autonomy-2",
     "group": "Autonomy",
     "title": "Traffic",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "traffic",
+        "adapter": "autonomy"
+      }
+    ],
     "reference": null
   },
   {
@@ -278,35 +290,65 @@ export const catalog=[
     "id": "autonomy-4",
     "group": "Autonomy",
     "title": "Predator and prey",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "predator",
+        "adapter": "autonomy"
+      }
+    ],
     "reference": null
   },
   {
     "id": "autonomy-5",
     "group": "Autonomy",
     "title": "Behavior trees",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "behavior",
+        "adapter": "autonomy"
+      }
+    ],
     "reference": null
   },
   {
     "id": "autonomy-6",
     "group": "Autonomy",
     "title": "Social simulation",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "social",
+        "adapter": "autonomy"
+      }
+    ],
     "reference": null
   },
   {
     "id": "autonomy-7",
     "group": "Autonomy",
     "title": "Resource economy",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "economy",
+        "adapter": "autonomy"
+      }
+    ],
     "reference": null
   },
   {
     "id": "autonomy-8",
     "group": "Autonomy",
     "title": "Ecosystems",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "ecosystem",
+        "adapter": "autonomy"
+      }
+    ],
     "reference": null
   },
   {
@@ -409,49 +451,91 @@ export const catalog=[
     "id": "gameplay-2",
     "group": "Gameplay",
     "title": "Melee combat",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "phaser",
+        "mode": "melee",
+        "adapter": "gameplay"
+      }
+    ],
     "reference": null
   },
   {
     "id": "gameplay-3",
     "group": "Gameplay",
     "title": "Racing",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "phaser",
+        "mode": "racing",
+        "adapter": "gameplay"
+      }
+    ],
     "reference": null
   },
   {
     "id": "gameplay-4",
     "group": "Gameplay",
     "title": "Stealth",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "phaser",
+        "mode": "stealth",
+        "adapter": "gameplay"
+      }
+    ],
     "reference": null
   },
   {
     "id": "gameplay-5",
     "group": "Gameplay",
     "title": "Farming",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "phaser",
+        "mode": "farming",
+        "adapter": "gameplay"
+      }
+    ],
     "reference": null
   },
   {
     "id": "gameplay-6",
     "group": "Gameplay",
     "title": "Fishing",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "phaser",
+        "mode": "fishing",
+        "adapter": "gameplay"
+      }
+    ],
     "reference": null
   },
   {
     "id": "gameplay-7",
     "group": "Gameplay",
     "title": "Construction",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "phaser",
+        "mode": "construction",
+        "adapter": "gameplay"
+      }
+    ],
     "reference": null
   },
   {
     "id": "gameplay-8",
     "group": "Gameplay",
     "title": "Puzzle mechanics",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "phaser",
+        "mode": "puzzle",
+        "adapter": "gameplay"
+      }
+    ],
     "reference": null
   },
   {
@@ -465,21 +549,39 @@ export const catalog=[
     "id": "interaction-2",
     "group": "Interaction",
     "title": "Climbing",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "phaser",
+        "mode": "climbing",
+        "adapter": "gameplay"
+      }
+    ],
     "reference": null
   },
   {
     "id": "interaction-3",
     "group": "Interaction",
     "title": "Inventory",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "phaser",
+        "mode": "inventory",
+        "adapter": "gameplay"
+      }
+    ],
     "reference": null
   },
   {
     "id": "interaction-4",
     "group": "Interaction",
     "title": "Crafting",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "phaser",
+        "mode": "crafting",
+        "adapter": "gameplay"
+      }
+    ],
     "reference": null
   },
   {
@@ -623,7 +725,13 @@ export const catalog=[
     "id": "advanced-computing-1",
     "group": "Advanced computing",
     "title": "Entity-component systems",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "ecs",
+        "adapter": "autonomy"
+      }
+    ],
     "reference": null
   },
   {
@@ -644,7 +752,13 @@ export const catalog=[
     "id": "advanced-computing-4",
     "group": "Advanced computing",
     "title": "Large-scale crowds",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "large-crowd",
+        "adapter": "autonomy"
+      }
+    ],
     "reference": null
   },
   {
@@ -663,7 +777,13 @@ export const catalog=[
     "id": "advanced-computing-6",
     "group": "Advanced computing",
     "title": "Collision optimization",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "collision",
+        "adapter": "autonomy"
+      }
+    ],
     "reference": null
   },
   {
