@@ -1,3 +1,10 @@
+# Status 0.4.0-dev — matched reference games
+
+55/74 concepts have locally authored runtime code (62 variants). The original 72 concepts remain intact; Snake and an original maze chase inspired by classic pellet games are additions. Both use the same seeded JavaScript rules and pixel-oriented scene command stream across native Canvas 2D, native DOM/CSS positioned elements and raw WebGL 2 triangles, with no Three.js dependency. These are separate rendering backends, not independent game-logic implementations or separate full game engines. Maze chase has a distinct authored maze, pellets, power pickups, four pursuing enemies, score, lives, levels and tunnel wrap. Snake has growth, collisions, deterministic food and escalating speed. Both have keyboard, swipe and touch buttons, restart and pause. Comparison panes start with identical seeds but are controlled independently; CPU draw time and RAF frame rate are diagnostics, not controlled GPU benchmarks.
+
+11 direct pure-JavaScript checks executed successfully before committing arcade.mjs: deterministic food, reverse rejection, growth/scoring, wall collision, reset, reachable maze pellets, passable enemy homes, pellet scoring, maze reset, and two finite pixel-scene command checks. Persistent Node assertions added, not executed in Node here. Browser rendering, mobile layout, WebGL shader compilation, perceived visual quality, and live Pages deployment remain unverified. No claim of completed style system or all alternative backends. Original procedural pixel art, no external assets added in this iteration. No audio yet for these games.
+
+## Prior status
 # Status 0.3.0-dev
 
 53/72 concepts have locally authored runtime code (56 variants); 19 remain reference-only or unavailable. This version adds 10 Phaser 3 gameplay/interaction exhibits, 10 Three.js autonomy/computing exhibits, and two PlayCanvas 2.24.3 rendering variants (lighting and shared Khronos glTF materials). Favorites and local configuration save/load/delete/import are available. All prior adapters are retained. No absent engine is emulated.
