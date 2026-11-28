@@ -31,7 +31,13 @@ export const catalog=[
     "id": "rendering-3",
     "group": "Rendering",
     "title": "Real-time reflections",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "reflection",
+        "adapter": "experiments"
+      }
+    ],
     "reference": "https://threejs.org/examples/#webgl_materials_cubemap_dynamic"
   },
   {
@@ -57,7 +63,13 @@ export const catalog=[
     "id": "rendering-6",
     "group": "Rendering",
     "title": "Water rendering",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "water",
+        "adapter": "experiments"
+      }
+    ],
     "reference": "https://threejs.org/examples/#webgl_shaders_ocean"
   },
   {
@@ -95,21 +107,39 @@ export const catalog=[
     "id": "physics-2",
     "group": "Physics",
     "title": "Soft bodies",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "soft",
+        "adapter": "experiments"
+      }
+    ],
     "reference": null
   },
   {
     "id": "physics-3",
     "group": "Physics",
     "title": "Cloth",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "cloth",
+        "adapter": "experiments"
+      }
+    ],
     "reference": "https://threejs.org/examples/#webgl_animation_cloth"
   },
   {
     "id": "physics-4",
     "group": "Physics",
     "title": "Ropes and chains",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "rope",
+        "adapter": "experiments"
+      }
+    ],
     "reference": null
   },
   {
@@ -130,14 +160,26 @@ export const catalog=[
     "id": "physics-7",
     "group": "Physics",
     "title": "Buoyancy",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "buoyancy",
+        "adapter": "experiments"
+      }
+    ],
     "reference": null
   },
   {
     "id": "physics-8",
     "group": "Physics",
     "title": "Mechanical constraints",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "constraints",
+        "adapter": "experiments"
+      }
+    ],
     "reference": null
   },
   {
@@ -290,7 +332,13 @@ export const catalog=[
     "id": "world-generation-3",
     "group": "World generation",
     "title": "Buildings",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "buildings",
+        "adapter": "experiments"
+      }
+    ],
     "reference": null
   },
   {
@@ -309,14 +357,26 @@ export const catalog=[
     "id": "world-generation-5",
     "group": "World generation",
     "title": "Vegetation",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "vegetation",
+        "adapter": "experiments"
+      }
+    ],
     "reference": "https://threejs.org/examples/#webgl_instancing_scatter"
   },
   {
     "id": "world-generation-6",
     "group": "World generation",
     "title": "Dungeons",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "dungeon",
+        "adapter": "experiments"
+      }
+    ],
     "reference": null
   },
   {
@@ -572,14 +632,26 @@ export const catalog=[
     "id": "advanced-computing-7",
     "group": "Advanced computing",
     "title": "Pathfinding",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "pathfinding",
+        "adapter": "experiments"
+      }
+    ],
     "reference": null
   },
   {
     "id": "advanced-computing-8",
     "group": "Advanced computing",
     "title": "Level of detail",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "three",
+        "mode": "lod",
+        "adapter": "experiments"
+      }
+    ],
     "reference": "https://threejs.org/examples/#webgl_lod"
   }
 ];
