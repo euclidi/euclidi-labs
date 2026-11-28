@@ -31,7 +31,7 @@ try {
  for(const id of [0,10,20,30,40,52]){const r=result.results.find(x=>x.id===id);assert.ok(r.changed>.06&&r.mean>2.5,'Insufficient rendered contrast for scene '+id+': '+JSON.stringify(r));}
  // Check opening's full nominal duration and all three control surfaces at a narrow viewport.
  const mobile=await browser.newPage({viewport:{width:320,height:640},reducedMotion:'no-preference'});
- await mobile.goto('http://127.0.0.1:8123/acoustica/');
+ await mobile.goto('http://127.0.0.1:8123/acoustica/?scene=0');
  await mobile.locator('#ce-opening').waitFor({state:'visible'});
  await mobile.waitForTimeout(1400);assert.ok(await mobile.locator('#ce-opening').isVisible());
  await mobile.locator('#ce-skip').click();await mobile.waitForFunction(()=>__acousticaCreative?.ready,{},{timeout:30000});

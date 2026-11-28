@@ -5,7 +5,7 @@ try{
  const page=await browser.newPage({viewport:{width:900,height:640},reducedMotion:'no-preference'});
  let unblock;const hold=new Promise(r=>unblock=r);
  await page.route('**/acoustica/app.js',async route=>{await hold;await route.continue()});
- await page.goto('http://127.0.0.1:8123/acoustica/',{waitUntil:'commit'});
+ await page.goto('http://127.0.0.1:8123/acoustica/?scene=60',{waitUntil:'commit'});
  await page.locator('#acousticaBoot').waitFor({state:'visible'});
  assert.equal(await page.locator('header').evaluate(e=>getComputedStyle(e).visibility),'hidden');
  assert.equal(await page.locator('main').evaluate(e=>getComputedStyle(e).visibility),'hidden');
@@ -26,7 +26,7 @@ try{
  assert.equal(await direct.locator('#creativeExperience').isVisible(),false);
  const failed=await browser.newPage();
  await failed.route('**/acoustica/app.js',route=>route.abort());
- await failed.goto('http://127.0.0.1:8123/acoustica/');
+ await failed.goto('http://127.0.0.1:8123/acoustica/?scene=0');
  await failed.locator('#acousticaBootError').waitFor({state:'visible'});
  assert.equal(await failed.locator('header').isVisible(),false);
  console.log('PASS: first-paint cover during delayed module load, intro handoff, deliberate scientific navigation, direct lab URL and startup failure recovery');

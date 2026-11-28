@@ -86,3 +86,45 @@
 @media(max-width:680px){#creativeExperience{--bar:58px;--top:48px;--edge:12px}#creativeExperience .ce-dock button{padding:7px 8px;font-size:11px}#creativeExperience .ce-dock .ce-icon{min-width:27px;padding:6px 5px}#creativeExperience .ce-panel{width:100%;top:var(--top);bottom:var(--bar);padding:16px 18px;border-right:0}#creativeExperience .ce-panel .ce-head{top:-16px}#creativeExperience[data-panel]:not([data-panel=""]) canvas.stage{left:0;width:100%;visibility:hidden}#creativeExperience[data-panel]:not([data-panel=""]) .ce-name{visibility:hidden}#creativeExperience .ce-name p{max-width:70vw}#creativeExperience .ce-stage-label{bottom:calc(var(--bar) + 92px);left:var(--edge);right:auto;font-size:10px}}
 
 @media(max-width:380px){#creativeExperience .ce-dock{padding:0 3px;gap:0}#creativeExperience .ce-dock button{padding:6px 5px;font-size:10px}#creativeExperience .ce-dock .ce-icon{min-width:24px;padding:6px 3px}}
+
+/* Music-first glass navigation. Workspace stays full-sized while drawers overlay it. */
+#creativeExperience{--glass-energy:0;--glass-hue:200;--bar:70px;--side:min(410px,90vw);--edge:22px;--top:64px}
+#creativeExperience canvas.stage,#creativeExperience[data-panel]:not([data-panel=""]) canvas.stage{left:0;width:100%;visibility:visible}
+#creativeExperience #ce-transition{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;z-index:1}
+#creativeExperience .ce-top{top:12px;left:var(--edge);right:var(--edge);height:48px}
+#creativeExperience .ce-brand{font-size:11px;letter-spacing:.27em;text-shadow:0 1px 8px #000}
+#creativeExperience .ce-top button,#creativeExperience .ce-dock,#creativeExperience .ce-panel,#creativeExperience .ce-reveal{background:rgba(18,20,27,.54);backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 1px rgba(255,255,255,.2),0 8px 36px #0005}
+#creativeExperience .ce-top button{border-radius:28px;padding:10px 15px;color:#fff}
+#creativeExperience .ce-dock{left:50%;right:auto;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);height:auto;min-height:54px;max-width:calc(100% - 24px);width:max-content;gap:2px;border-radius:30px;padding:5px;overflow-x:auto;scrollbar-width:none}
+#creativeExperience .ce-dock button{border-radius:23px;padding:9px 15px;min-height:42px;color:#e7e7ed;font-size:12px}
+#creativeExperience .ce-dock button[data-primary]{background:#ffffff20;color:white}
+#creativeExperience .ce-dock button[aria-expanded=true],#creativeExperience .ce-dock .ce-active{background:hsla(var(--glass-hue),70%,60%,.25);box-shadow:inset 0 1px 1px #fff2;color:#fff}
+#creativeExperience .ce-dock .ce-icon{min-width:34px;padding:6px 9px}
+#creativeExperience .ce-panel{top:76px;bottom:calc(83px + env(safe-area-inset-bottom));width:var(--side);left:var(--edge);right:auto;padding:18px 18px 24px;border-radius:23px;z-index:5;opacity:0;visibility:hidden;pointer-events:none;transform:translateX(calc(-100% - 36px));transition:transform .32s cubic-bezier(.2,.75,.25,1),opacity .24s ease,visibility .32s}
+#creativeExperience .ce-panel[data-side=right]{left:auto;right:var(--edge);transform:translateX(calc(100% + 36px))}
+#creativeExperience[data-panel]:not([data-panel=""]) .ce-panel{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(0)}
+#creativeExperience .ce-panel:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 24px hsla(var(--glass-hue),75%,70%,calc(.06 + var(--glass-energy)*.13))}
+#creativeExperience .ce-panel .ce-head{position:relative;top:auto;background:none;padding:0 0 10px;margin-bottom:10px}
+#creativeExperience .ce-panel h2{font-size:23px;color:#fff}
+#creativeExperience .ce-panel p{color:#d1d1d8}
+#creativeExperience .ce-categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#creativeExperience .ce-categories button{border:1px solid #ffffff14;border-radius:10px;background:#ffffff08;color:#ccc}
+#creativeExperience .ce-categories button[aria-pressed=true]{background:#ffffff20;border-color:#ffffff40;color:#fff}
+#creativeExperience .ce-grid{gap:12px}
+#creativeExperience .ce-grid button{background:rgba(0,0,0,.28);border:1px solid #ffffff15;border-radius:12px;overflow:hidden;color:#eee}
+#creativeExperience .ce-grid canvas{width:100%;aspect-ratio:16/9;border:0;display:block;background:#08090e}
+#creativeExperience .ce-grid canvas[data-preview=loading]{opacity:.45}
+#creativeExperience .ce-grid button[aria-pressed=true]{border-color:#fff9}
+#creativeExperience .ce-grid span{padding:9px 10px}
+#creativeExperience .ce-options button{border-radius:16px;border-color:#ffffff2b;background:#ffffff0b;color:#eee}
+#creativeExperience .ce-options button[aria-pressed=true]{background:#f2f2f5;color:#17171c}
+#creativeExperience .ce-panel input[type=search]{width:100%;background:#0005;color:white;border:1px solid #ffffff28;border-radius:12px;padding:11px 13px;font:13px system-ui;outline-offset:2px}
+#creativeExperience .ce-name,#creativeExperience[data-panel]:not([data-panel=""]) .ce-name{left:var(--edge);bottom:92px;max-width:calc(100% - 2*var(--edge));text-shadow:0 2px 12px #000}
+#creativeExperience[data-panel]:not([data-panel=""]) .ce-name{visibility:hidden}
+#creativeExperience .ce-stage-label{bottom:92px;color:#eee;text-shadow:0 2px 8px #000}
+#creativeExperience .ce-reveal{padding:8px 18px;border-radius:20px;bottom:14px;color:#ddd;opacity:.3}
+#creativeExperience .ce-reveal:hover,#creativeExperience .ce-reveal:focus-visible{opacity:1}
+#creativeExperience .ce-open{background:transparent;z-index:10}
+@media(max-width:680px){#creativeExperience{--edge:10px;--side:calc(100% - 20px)}#creativeExperience .ce-panel,#creativeExperience .ce-panel[data-side=right]{left:10px;right:10px;top:auto;bottom:80px;max-height:calc(100% - 150px);width:auto;transform:translateY(calc(100% + 85px));padding:16px}#creativeExperience[data-panel]:not([data-panel=""]) .ce-panel{transform:translateY(0)}#creativeExperience .ce-dock{max-width:calc(100% - 12px);bottom:10px;padding:3px;gap:0}#creativeExperience .ce-dock button{padding:7px 8px;font-size:11px}#creativeExperience .ce-dock .ce-icon{min-width:25px;padding:5px 5px}#creativeExperience .ce-name strong{font-size:23px}}
+@media(max-width:400px){#creativeExperience .ce-dock button{padding:6px 5px;font-size:10px}#creativeExperience .ce-dock .ce-icon{min-width:21px;padding:5px 3px}}
+@media(prefers-reduced-motion:reduce){#creativeExperience .ce-panel,#creativeExperience #ce-transition{transition:none!important}}
