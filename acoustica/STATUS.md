@@ -1,3 +1,9 @@
+# Third-pass follow-up
+
+Corrected chromatic waterfall to retain real spectral history instead of procedural stripes; preview now uses the actual FastFeatures extractor, MotionResponse mapping, FFT worker and plate solver on a deterministic synthetic multitone signal. Fixed crossfade paint boundary, dark-scene intro destination, palette application for hard-coded thermal/atmospheric schemes and stronger nebula/aurora audio deformation. The visualizer remains a creative mapping of measured PCM, not an exact physical reproduction of abstract art. Third-pass source audit and syntax tests completed; full browser audit remains CI dependent.
+
+---
+
 # 0.7.0-dev — music-first experience, three-pass audit
 
 1. Library audit: preserve original 60 scene routes and add 30 distinct WebGL music paths across Spectrum club, Psychedelic, Atmospheres. Six color themes, audio texture carries 96 spectrum regions plus raw stereo waveform samples. The added art is not a calibrated instrument. 2. Flow audit: searchable collection browser, reactive translucent backdrop-filter drawers, shuffle timing (10s–10min), favorites/current collection/music/all scope, persistent preferences, ambient hide and fullscreen, crossfade. 3. Rendering audit: actual 480x270 preview frames from the same scene renderer with explicit reference input; random music-first opening maps title particles to sampled pixels from actual rendered target, not a blank fade. Original plate and measurement paths preserved. New CI tests check 30 music paths for lit pixels and audio-driven contrast, preview resolution, search, shuffle and hidden controls. No browser/hardware aesthetic verification in local runtime; CSS glass is not physically traced optical refraction. Browser hidden tabs are throttled, visible background/secondary-monitor use is supported; on return shuffle catches up by one scene. See CI for actual browser results.
