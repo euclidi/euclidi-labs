@@ -15,8 +15,8 @@ export async function mount(host,{mode}){
   stage=this;this.g=this.add.graphics();this.ui=this.add.text(12,10,'',{fontFamily:'monospace',fontSize:12,color:'#f5f1da',backgroundColor:'#20282d',padding:{x:6,y:5}}).setDepth(99);
   this.keys=this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,SPACE,E');this.p={x:100,y:180,dir:1,faceY:0,hp:5};this.lastAction=false;this.clock=0;this.score=0;this.msg='';this.map=[];this.items=[];this.guards=[];this.cool=0;this.fish={state:'ready',timer:0};this.race={angle:0,speed:0,laps:0,checkpoint:0,elapsed:0};
   if(mode==='melee'){this.guards=Array.from({length:3},(_,i)=>({x:410+i*55,y:110+i*85,hp:3,cool:0}));this.msg='Approach and strike · avoid contact'}
-  if(mode==='racing'){this.p.x=320;this.p.y=295;this.msg='Follow the oval clockwise · up throttle, down brake'}
-  if(mode==='stealth'){this.guards=[{x:320,y:100,a:0},{x:460,y:245,a:Math.PI}];this.items=[{x:570,y:190}];this.msg='Reach the document then return to the start'}
+  if(mode==='racing'){this.p.x=320;this.p.y=295;this.msg='Follow the oval counterclockwise · up throttle, down brake'}
+  if(mode==='stealth'){this.guards=[{x:320,y:100,a:0},{x:460,y:245,a:Math.PI}];this.items=[{x:570,y:190}];this.msg='Avoid vision cones; retrieve the document and return'}
   if(mode==='farming'){this.map=Array.from({length:30},(_,i)=>({x:180+i%6*48,y:88+Math.floor(i/6)*48,state:0,t:0}));this.msg='Action: plant, water, harvest'}
   if(mode==='fishing'){this.p.x=210;this.msg='Cast from shore; reel when BITE appears'}
   if(mode==='construction'){this.msg='Action places / removes a timber block'}
