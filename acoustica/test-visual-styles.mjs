@@ -1,0 +1,5 @@
+import assert from 'node:assert/strict';import {layouts,finishes,colors,motions,bars,packs,isBar,normalizeStyle,applyPack,signature} from './visual-styles.mjs';import {scenes} from './creative-catalog.mjs';
+assert.equal(packs.length,24);assert.equal(bars.length,17);assert.equal(layouts.length,8);assert.equal(finishes.length,13);assert.equal(colors.length,17);assert.equal(motions.length,8);assert.equal(new Set(packs.map(x=>x.name)).size,packs.length);
+for(const s of scenes){const sig=packs.map((_,i)=>signature(applyPack({},i,s.id),s.id));assert.equal(new Set(sig).size,24);for(let i=0;i<packs.length;i++){const cfg=applyPack({},i,s.id);assert.deepEqual(cfg,normalizeStyle(cfg));if(!isBar(s.id))assert.equal(cfg.bar,0);}}
+assert.deepEqual(normalizeStyle({layout:-1,finish:99,color:NaN,bar:100,motion:'invalid'}),normalizeStyle());
+console.log('PASS: 24 unique style configurations for each of 90 scenes, 16 dedicated spectrum variants, normalization');

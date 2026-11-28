@@ -36,12 +36,14 @@ jobs:
           node acoustica/test-creative-response.mjs
           node acoustica/test-driven-plate.mjs
           node acoustica/test-playback.mjs
+          node acoustica/test-visual-styles.mjs
           node acoustica/test-creative-spectrum.mjs
           node tests/acoustica-smoke.mjs
           node tests/acoustica-creative-smoke.mjs
           node tests/acoustica-response-render.mjs
           node tests/acoustica-startup-smoke.mjs
           node tests/acoustica-music-audit.mjs
+          node tests/acoustica-style-audit.mjs
       - if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[deploy acoustica]')))
         uses: actions/upload-pages-artifact@v3
         with:

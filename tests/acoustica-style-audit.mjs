@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';import {chromium} from 'playwright';
+const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+try{const p=await browser.newPage({viewport:{width:900,height:640},reducedMotion:'reduce'});let errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error'&&/shader|WebGLProgram/i.test(m.text()))errors.push(m.text())});
+await p.goto('http://127.0.0.1:8123/acoustica/?scene=60');await p.waitForFunction(()=>window.__acousticaCreative?.ready,{},{timeout:30000});
+await p.locator('#ce-style').click();await p.locator('.ce-style-grid canvas[data-preview=ready]').first().waitFor({timeout:60000});
+await p.getByRole('button',{name:'Rainbow club',exact:true}).click();assert.equal(await p.evaluate(()=>window.__acousticaCreative.style.color),1);
+await p.getByRole('button',{name:'Bar shape',exact:true}).click();await p.getByRole('button',{name:'Capsules',exact:true}).click();assert.equal(await p.evaluate(()=>window.__acousticaCreative.style.bar),2);
+await p.getByRole('button',{name:'Close panel',exact:true}).click();
+const result=await p.evaluate(async()=>{const {CreativeRenderer}=await import('./creative-renderer.js');const {packs,applyPack}=await import('./visual-styles.mjs');const c=document.createElement('canvas'),o=document.createElement('canvas'),r=new CreativeRenderer(c,o);r.resize(192,108,1);const f={level:.85,bass:.8,hit:.6,texture:.5,bands:Array(8).fill(.6),spectrum:Array.from({length:96},(_,i)=>Math.max(0,.9-i*.008))},wave=Float32Array.from({length:1024},(_,i)=>.6*Math.sin(i*.085)+.18*Math.sin(i*.42)),s=document.createElement('canvas');s.width=192;s.height=108;const g=s.getContext('2d',{willReadFrequently:true});
+function shot(id,cfg){r.reset(id);r.setWave(wave,wave);r.render(.016,f,cfg);g.drawImage(r.outputCanvas,0,0);return g.getImageData(0,0,192,108).data;}
+function diff(a,b){let d=0;for(let i=0;i<a.length;i+=4)if(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>24)d++;return d/(a.length/4);}
+const baseline=shot(60,{motion:'Natural'}),bars=[];for(let i=1;i<=16;i++){const a=shot(60,{motion:'Natural',bar:i});bars.push({id:i,diff:diff(baseline,a)});}
+const family=[];for(const id of [0,10,20,30,42,52,60,70,80]){const a=shot(id,{motion:'Natural'}),b=shot(id,applyPack({},1,id));family.push({id,diff:diff(a,b)});}r.dispose();return {bars,family};});console.log('Style raster audit',JSON.stringify(result));assert.ok(result.bars.every(x=>x.diff>.001));assert.ok(result.family.every(x=>x.diff>.001));assert.deepEqual(errors,[]);
+}finally{await browser.close()}

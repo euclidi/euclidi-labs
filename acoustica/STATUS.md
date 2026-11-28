@@ -1,3 +1,9 @@
+# 0.8.0-dev — style family expansion
+
+All 90 creative scenes retain original rendering and support 24 named presets, seven additional composition layouts, twelve additional postprocess finishes, sixteen additional color treatments and eight total motion choices. Eleven spectrum scene entry points gain sixteen dedicated geometric bar render paths. These are composable treatments, not 2160 independently designed scenes. Glass/chrome finishes are image-space stylizations, not material replacements. Preview grid uses actual renderer with reference audio; style settings persist, optional shuffle style packs, scientific measurement untouched. Source audit and configuration checks passed locally; shader execution/visual contrast tests added to CI, not yet confirmed. Fixed previous music audit startup ReferenceError by guarding window global. User aesthetic verification remains pending.
+
+---
+
 # Third-pass follow-up
 
 Corrected chromatic waterfall to retain real spectral history instead of procedural stripes; preview now uses the actual FastFeatures extractor, MotionResponse mapping, FFT worker and plate solver on a deterministic synthetic multitone signal. Fixed crossfade paint boundary, dark-scene intro destination, palette application for hard-coded thermal/atmospheric schemes and stronger nebula/aurora audio deformation. The visualizer remains a creative mapping of measured PCM, not an exact physical reproduction of abstract art. Third-pass source audit and syntax tests completed; full browser audit remains CI dependent.

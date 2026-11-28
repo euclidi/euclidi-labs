@@ -2,8 +2,8 @@
   "id": 1,
   "title": "ACOUSTICA",
   "category": "Physics",
-  "version": "0.7.0-dev",
-  "description": "Music-first audiovisual studio with 90 creative scenes, ambient shuffle and six scientific laboratories. Development build.",
+  "version": "0.8.0-dev",
+  "description": "Music-first studio: 90 creative scenes, 24 style packs, composable layouts, spectrum shapes and ambient shuffle. Six scientific laboratories retained.",
   "color": "#282c32",
   "ink": "#d1dce4"
 }
