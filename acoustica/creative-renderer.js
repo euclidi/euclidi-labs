@@ -9,7 +9,7 @@ const POINT_FRAGMENT="precision mediump float;uniform vec3 uColor;varying float 
 function makeUniforms(){return {uTime:{value:0},uMode:{value:0},uResolution:{value:new T.Vector2(1,1)},uTouch:{value:new T.Vector2(0,0)},uAge:{value:100},uPress:{value:0},uHit:{value:0},uLevel:{value:0},uBands:{value:new Float32Array(8)},uColor:{value:new T.Color(.8,.85,.9)},uZoom:{value:1},uYaw:{value:.55},uPitch:{value:.36},uMotion:{value:0},uSize:{value:2}}}
 export class CreativeRenderer{
  constructor(canvas,overlay){
-  this.canvas=canvas;this.overlay=overlay;this.g=overlay.getContext('2d');this.id=0;this.u=makeUniforms();this.history=[];this.lastHistory=0;this.waveL=new Float32Array(1024);this.zeroWave=new Float32Array(1024);this.waveR=null;this.width=1;this.height=1;this.dpr=1;this.modeTime=0;this.touchAge=100;this.press=0;this.yaw=.55;this.pitch=.36;this.zoom=1;this.motion=0;this.palette=[.79,.85,.88];this.bodies=[];this.grains=[];this.lastFrame=0;this.n=3;this.m=5;this.resolutionScale=1;this.frameAvg=16;
+  this.canvas=canvas;this.overlay=overlay;this.g=overlay.getContext('2d');this.id=0;this.u=makeUniforms();this.history=[];this.lastHistory=0;this.waveL=new Float32Array(1024);this.zeroWave=new Float32Array(1024);this.waveR=null;this.width=1;this.height=1;this.dpr=1;this.modeTime=0;this.touchAge=100;this.press=0;this.yaw=.55;this.pitch=.36;this.zoom=1;this.motion=0;this.palette=[.79,.85,.88];this.bodies=[];this.grains=[];this.RigidScene=null;this.rigid=null;this.rapierStatus='not loaded';this.lastFrame=0;this.n=3;this.m=5;this.resolutionScale=1;this.frameAvg=16;
   this.renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});this.renderer.setClearColor(0x000000);this.renderer.outputColorSpace=T.SRGBColorSpace;
   this.fieldScene=new T.Scene();this.ortho=new T.OrthographicCamera(-1,1,1,-1,0,1);
   this.fieldMat=new T.ShaderMaterial({vertexShader:quadVertex,fragmentShader:FIELD,uniforms:this.u,depthTest:false,depthWrite:false});
@@ -31,7 +31,8 @@ export class CreativeRenderer{
   if(w===this.width&&h===this.height&&d===this.dpr)return;
   this.width=w;this.height=h;this.dpr=d;this.renderer.setPixelRatio(Math.min(d,1.75)*this.resolutionScale);this.renderer.setSize(w,h,false);this.overlay.width=Math.max(1,Math.round(w*Math.min(d,2)));this.overlay.height=Math.max(1,Math.round(h*Math.min(d,2)));this.g.setTransform(this.overlay.width/w,0,0,this.overlay.height/h,0,0);this.camera.aspect=this.objCamera.aspect=w/h;this.camera.updateProjectionMatrix();this.objCamera.updateProjectionMatrix();this.renderer.getDrawingBufferSize(this.u.uResolution.value);this.u.uSize.value=2.1*Math.min(d,1.75)*this.resolutionScale;
  }
- clearObjects(){for(const child of [...this.group.children]){this.group.remove(child);child.traverse(o=>{o.geometry?.dispose();if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material?.dispose();});}this.bodies=[];this.grains=[];}
+ async loadRapier(){try{const m=await import('./vendor/rapier-runtime.mjs');this.RigidScene=await m.initializeRapier();this.rapierStatus='Rapier WASM';if([50,51,52,53,54,56,59].includes(this.id))this.reset(this.id);}catch(e){this.rapierStatus='Custom approximation (Rapier unavailable)';}}
+ clearObjects(){this.rigid?.dispose();this.rigid=null;for(const child of [...this.group.children]){this.group.remove(child);child.traverse(o=>{o.geometry?.dispose();if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material?.dispose();});}this.bodies=[];this.grains=[];}
  reset(id){
   this.id=id;this.modeTime=0;this.history=[];this.lastHistory=0;this.touchAge=100;this.press=0;this.clearObjects();this.zoom=1;this.yaw=.55;this.pitch=.36;this.n=3;this.m=5;
   if(id===0||id===55)this.buildPlate(id===55);
@@ -59,6 +60,7 @@ export class CreativeRenderer{
    if(id===50||id===54||id===57){const line=new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(),new T.Vector3()]),new T.LineBasicMaterial({color:0xaeb9c2,transparent:true,opacity:.65}));this.group.add(line);body.line=line;}
    this.bodies.push(body);
   }
+  if(this.RigidScene&&[50,51,52,53,54,56,59].includes(id))this.rigid=new this.RigidScene(id,this.bodies.map(b=>({x:b.x,y:b.y,r:b.r,homeX:b.homeX,homeY:b.homeY})));
  }
  touch(x,y,pressed){this.u.uTouch.value.set(x,y);if(pressed){this.touchAge=0;this.press=1;}else if(!pressed){this.press=0;}}
  setWave(l,r){this.waveL=l.slice(-1024);this.waveR=r?r.slice(-1024):null;}
@@ -75,6 +77,7 @@ export class CreativeRenderer{
  }
  mechanicsStep(dt,f){
   const id=this.id,t=this.modeTime,tx=this.u.uTouch.value.x*2,ty=this.u.uTouch.value.y*2,bs=this.bodies;
+  if(this.rigid){const poses=this.rigid.step(dt,f,tx,ty,this.press>0);poses.forEach((p,i)=>{const b=bs[i];b.x=p.x;b.y=p.y;b.mesh.position.set(p.x,p.y,p.z);b.mesh.quaternion.set(p.qx,p.qy,p.qz,p.qw);});for(let i=0;i<bs.length;i++){const b=bs[i];if(id===50)this.link(b,b.homeX,.96);else if(id===54&&i>0&&i%6!==0)this.link(b,bs[i-1].x,bs[i-1].y);}return;}
   for(let i=0;i<bs.length;i++){let b=bs[i],x=b.x,y=b.y;
    if(id===50){let l=.76+(i%4)*.13;b.av+=(-7*Math.sin(b.angle)/l+f.bands[i%8]*Math.sin(t*8+i)*5)*dt;b.av*=Math.exp(-dt*.14);if(this.press&&Math.hypot(x-tx,y-ty)<.4)b.av+=(tx>x?-1:1)*dt*18;b.angle+=b.av*dt;b.x=b.homeX+Math.sin(b.angle)*l;b.y=.96-Math.cos(b.angle)*l;this.link(b,b.homeX,.96);continue;}
    if(id===56){if((this.press&&Math.hypot(x-tx,y-ty)<.25)||(i===0&&f.hit>.45)||(i>0&&bs[i-1].angle>.85))b.fall=true;if(b.fall)b.angle=Math.min(1.46,b.angle+dt*3.2);b.mesh.rotation.z=-b.angle;continue;}
