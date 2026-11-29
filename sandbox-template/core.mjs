@@ -4,3 +4,7 @@ export function clampNumber(v,min,max,fallback){v=Number(v);return Number.isFini
 
 export function walkingDelta(x,z,yaw,distance){const length=Math.hypot(x,z);if(length>1){x/=length;z/=length}return {x:(x*Math.cos(yaw)-z*Math.sin(yaw))*distance,z:(-x*Math.sin(yaw)-z*Math.cos(yaw))*distance}}
 export function clampWalk(p,w,d,r=.34){return {x:Math.max(-w/2+r,Math.min(w/2-r,p.x)),z:Math.max(-d/2+r,Math.min(d/2-r,p.z))}}
+
+export const smooth=(current,target,dt,tau)=>current+(target-current)*(1-Math.exp(-Math.max(0,dt)/Math.max(.001,tau)));
+export const stick=(x,y,r)=>{const n=Math.hypot(x,y),m=Math.min(1,n/r);return n>0?[x/n*m,y/n*m]:[0,0]};
+export const cornerShade=(dist,extent)=>{const t=Math.max(0,Math.min(1,dist/extent));return .80+.20*t*t*(3-2*t)};

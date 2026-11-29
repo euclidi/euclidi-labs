@@ -26,7 +26,7 @@ try {
  if(viewport.width<600)await page.locator('#action').tap();else await page.keyboard.press('Space');
  await page.waitForFunction(()=>document.querySelector('#goal').innerText.includes('TARGETS 1/3'),{},{timeout:15000});
  await page.locator('#restart').click();
- assert.match(await page.locator('#goal').innerText,/TARGETS 0\/3.*SHOTS 0\/6/);
+ assert.match(await page.locator('#goal').innerText(),/TARGETS 0\/3.*SHOTS 0\/6/);
  await page.locator('#back').click();
  await page.locator('[data-game=signal]').click();
  if(viewport.width<600)await page.locator('#action').tap();else await page.keyboard.press('Space');

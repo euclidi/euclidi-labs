@@ -1,0 +1,36 @@
+name: Universal Sandbox comfort evidence
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sandbox-template/**'
+      - 'ginput/core.mjs'
+      - 'shared/playtest/**'
+      - '.github/workflows/sandbox-template.yml'
+  pull_request:
+    paths:
+      - 'sandbox-template/**'
+      - 'ginput/core.mjs'
+      - 'shared/playtest/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.56.0 Pillow==11.3.0
+      - run: python -m playwright install --with-deps chromium
+      - run: node sandbox-template/test.mjs
+      - run: python sandbox-template/playtest.py --selftest --out sandbox-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sandbox-comfort-evidence
+          path: sandbox-evidence/
+          if-no-files-found: warn

@@ -1,5 +1,5 @@
 # Approved scope
-A neutral enclosed gray room, standard responsive inspector and timeline, keyboard/mouse/touch/Gamepad API input, camera, simulation controls, local diagnostics and reusable experiment integration. Initial reference backend uses Three.js 0.170.0 and Rapier 0.17.3, matching Engine Playground's existing stack; backend replacement is explicit, not a claim of completed multi-engine support. Room geometry is intentionally rectangular and adjustable; not placeholder scenery. Floor grid uses the existing licensed Kenney prototype texture. The default scene contains no experiment objects; cubes/spheres are diagnostic bodies. No external telemetry or new brand artwork.
+A neutral enclosed gray room, standard responsive inspector and timeline, keyboard/mouse/touch/Gamepad API input, camera, simulation controls, local diagnostics and reusable experiment integration. Initial reference backend uses Three.js 0.170.0 and Rapier 0.17.3, matching Engine Playground's existing stack; backend replacement is explicit, not a claim of completed multi-engine support. Room geometry is intentionally rectangular and adjustable; not placeholder scenery. Optional floor grid is procedural and disabled by default. The default scene contains no experiment objects; cubes/spheres are diagnostic bodies. No external telemetry or new brand artwork.
 
 Acceptance: empty launch; resize without horizontal overflow; pause/step/reset; camera movement; spawn and remove; synthetic standard pad detection and physical device caveat; fixed-step checks; project documentation and registered catalog. Future specialized projects must choose their own physics/graphics stack and run Drive-first discovery.
 ## 0.2 approved correction
@@ -7,3 +7,6 @@ Launch inside a six-sided room at standing eye height, not an external cutaway. 
 
 ## 0.2.1 graybox correction
 Every surface shares one untextured matte neutral gray material. Broad neutral ambient light and low-intensity directional shading only; no point lights, baked texture, or visible default grid. Optional grid and object shadows remain available. Preserve this simple visual baseline for future blank rooms.
+
+## 0.3 comfort baseline
+Human-scaled 10×12×4 m empty enclosed room, uniform untextured gray material with smooth vertex-based corner shading; configurable dimensions, first-person capsule, 52° vertical FOV with portrait compensation, look sensitivity, acceleration/deceleration, no compulsory camera bob. Analog multi-pointer touch movement and look, adaptive resolution and no empty-room shadow rendering. Single-layer light neutral glass controls, retracting without resizing scene, keyboard and reduced-motion support. CSS glass is an approximation, not optical refraction.

@@ -5,8 +5,8 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"shared"/"playtest"))
 import run
 run.PROFILES.clear()
 run.PROFILES["sandbox-template"]={"route":"sandbox-template/","ready":"typeof window.sandboxAudit==='function'","steps":[
-{"op":"expect","js":"window.sandboxAudit().mode==='first' && window.sandboxAudit().walkCollider && window.sandboxAudit().visibleFaces===6 && window.sandboxAudit().objects.length===0 && window.sandboxAudit().roomMaterials===1 && !window.sandboxAudit().roomTextured && window.sandboxAudit().pointLights===0 && !window.sandboxAudit().gridVisible"},
-{"op":"checkpoint","name":"enclosed-walk","sample":"window.sandboxAudit()"},
+{"op":"expect","js":"window.sandboxAudit().mode==='first' && window.sandboxAudit().walkCollider && window.sandboxAudit().visibleFaces===6 && window.sandboxAudit().objects.length===0 && window.sandboxAudit().roomMaterials===1 && !window.sandboxAudit().roomTextured && window.sandboxAudit().pointLights===0 && !window.sandboxAudit().gridVisible && window.sandboxAudit().roomVertexShading && window.sandboxAudit().room[0]===10 && window.sandboxAudit().room[2]===4"},
+{"op":"checkpoint","name":"comfort-room","sample":"window.sandboxAudit()"},
 {"op":"click","target":"#viewMode"},
 {"op":"expect","js":"window.sandboxAudit().mode==='free' && !window.sandboxAudit().walkCollider"},
 {"op":"click","target":"#viewMode"},
@@ -34,6 +34,7 @@ run.PROFILES["sandbox-template"]={"route":"sandbox-template/","ready":"typeof wi
 {"op":"expect","js":"window.sandboxAudit().ticks===1"},
 {"op":"click","target":"#dock"},
 {"op":"expect","js":"!window.sandboxAudit().dockOpen"},
-{"op":"checkpoint","name":"retracted","sample":"window.sandboxAudit()"}
+{"op":"expect","js":"document.documentElement.scrollWidth <= innerWidth + 1"},
+{"op":"checkpoint","name":"comfort-retracted","sample":"window.sandboxAudit()"}
 ]}
 run.main()

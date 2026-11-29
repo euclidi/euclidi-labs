@@ -11,3 +11,7 @@ Owner corrected default: truly closed room, walking first-person start, optional
 
 # 2026-11-29 — 0.2.1-dev
 Owner rejected mismatched floor and wall texture and uneven point lighting. Removed floor texture load, separate materials and both point lights; one matte gray material across all six faces, dominant white ambient fill and restrained directional shading, grid off by default. Existing physics, camera, dimensions and HUD retained. Explicit versioned module URLs prevent stale renderer imports. No new asset required; existing library texture intentionally removed per owner direction. Static source checks passed; browser capture and deployment await CI verification.
+
+
+# 0.3.0-dev comfort overhaul
+Read Drive catalog, asset rules and README; reviewed graybox kits, HUD packs, crosshairs, controller keys and footsteps. Plain rectangular procedural geometry and CSS glass intentionally replace decorative assets. No new binary needed; footsteps deferred because actual licensed audio not acquired. Added uniform gray vertex-shaded room, smaller defaults, FOV/sensitivity, eased motion, analog joystick, adaptive pixel ratio, unified glass CSS and overflow containment. Fixed known Asset Arcade smoke assertion method invocation (test only, no arcade gameplay changes). Dedicated sandbox workflow runs shared runner, uploads actual artifacts even on failure. Pure comfort math checks executed; browser/Pages results require separate confirmation. Physical devices, optical refraction, subjective comfort and full remapping unverified.
