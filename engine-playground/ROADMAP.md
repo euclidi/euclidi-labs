@@ -1,6 +1,6 @@
 # Remaining work — 0.5.0-dev
 
-19 original concepts still lack authored local runtimes. Expand both reference games into genuine independent language/game implementations and synchronized comparisons; five renderer paths and five palette treatments exist, but not the full style system. Complete all 15 visual directions, six reusable environments, Compose/Stress, controller support, GPU instrumentation, offline dependencies, Svelte/TypeScript/Vite, workers, IndexedDB, Model Archive transfer, additional native engines and physics libraries. Improve asset fidelity, sound and interaction across all exhibits; inspect actual browser/mobile behavior. Retain approved original scope and disclose unsupported configurations.
+17 original concepts still lack authored local runtimes. Expand both reference games into genuine independent language/game implementations and synchronized comparisons; five renderer paths, independent C Snake and five palette treatments exist, but not the full style system. Complete all 15 visual directions, six reusable environments, Compose/Stress, controller support, GPU instrumentation, offline dependencies, Svelte/TypeScript/Vite, workers, IndexedDB, Model Archive transfer, additional native engines and physics libraries. Improve asset fidelity, sound and interaction across all exhibits; inspect actual browser/mobile behavior. Retain approved original scope and disclose unsupported configurations.
 
 ## Prior roadmap
 # Remaining work (not implemented)
