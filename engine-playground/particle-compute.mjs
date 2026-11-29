@@ -10,8 +10,8 @@ export function cpuStep(a,dt,px,py){
 }
 const updateVS='#version 300 es\nprecision highp float;layout(location=0) in vec4 state;uniform float dt;uniform vec2 attract;out vec4 nextState;void main(){vec2 p=state.xy,v=state.zw,d=attract-p;float l=sqrt(dot(d,d)+.025);v=(v+dt*(.32*d+.22*vec2(-d.y,d.x))/l)*exp(-.85*dt);p+=v*dt;if(abs(p.x)>1.){p.x=clamp(p.x,-1.,1.);v.x*=-.75;}if(abs(p.y)>1.){p.y=clamp(p.y,-1.,1.);v.y*=-.75;}nextState=vec4(p,v);gl_Position=vec4(0.,0.,0.,1.);}';
 const nullFS='#version 300 es\nprecision mediump float;out vec4 color;void main(){color=vec4(0.);}';
-const drawVS='#version 300 es\nprecision highp float;layout(location=0) in vec4 state;uniform float pointSize;out float energy;void main(){gl_Position=vec4(state.xy,0.,1.);gl_PointSize=pointSize;energy=clamp(length(state.zw)*2.,0.,1.);}';
-const drawFS='#version 300 es\nprecision mediump float;in float energy;out vec4 color;void main(){float d=length(gl_PointCoord-.5)*2.;float a=1.-smoothstep(.25,1.,d);vec3 c=mix(vec3(.30,.60,.72),vec3(1.,.71,.35),energy);color=vec4(c,a*.62);}';
+const drawVS='#version 300 es\nprecision highp float;layout(location=0) in vec4 state;uniform float pointSize;out mediump float energy;void main(){gl_Position=vec4(state.xy,0.,1.);gl_PointSize=pointSize;energy=clamp(length(state.zw)*2.,0.,1.);}';
+const drawFS='#version 300 es\nprecision mediump float;in mediump float energy;out vec4 color;void main(){float d=length(gl_PointCoord-.5)*2.;float a=1.-smoothstep(.25,1.,d);vec3 c=mix(vec3(.30,.60,.72),vec3(1.,.71,.35),energy);color=vec4(c,a*.62);}';
 export function makeGPU(gl,initial){
  const shaders=[],programs=[],buffers=[],vaos=[];
  function shader(type,source){const s=gl.createShader(type);shaders.push(s);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
