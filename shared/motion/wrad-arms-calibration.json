@@ -1,0 +1,309 @@
+{
+  "source": "WRAD ARMS by wriks",
+  "source_url": "https://wriks.itch.io/wrad-arms",
+  "license": "CC0-1.0",
+  "glb_sha256": "580efbb0852bf0b41f82dd3e17eafec86b3d2a48f4a7acaa7e64d60e850f565d",
+  "status": "Geometry-derived flexion axes; right-hand open/half/grip offline skinning reviewed; no object contact or thumb opposition validation",
+  "mapping": {
+    "R.thumb.0": {
+      "node": "finger_thumb1.r",
+      "axes": [
+        [
+          -0.485568,
+          0,
+          -0.874199
+        ]
+      ]
+    },
+    "R.thumb.1": {
+      "node": "finger_thumb2.r",
+      "axes": [
+        [
+          -0.643645,
+          -0.000001,
+          -0.765324
+        ]
+      ]
+    },
+    "R.thumb.2": {
+      "node": "finger_thumb3.r",
+      "axes": [
+        [
+          -0.667137,
+          0,
+          -0.744935
+        ]
+      ]
+    },
+    "R.index.0": {
+      "node": "finger_index1.r",
+      "axes": [
+        [
+          0.22414,
+          -0.000001,
+          0.974557
+        ]
+      ]
+    },
+    "R.index.1": {
+      "node": "finger_index2.r",
+      "axes": [
+        [
+          0.30995,
+          -0.000002,
+          0.950753
+        ]
+      ]
+    },
+    "R.index.2": {
+      "node": "finger_index3.r",
+      "axes": [
+        [
+          0.311648,
+          0,
+          0.950198
+        ]
+      ]
+    },
+    "R.middle.0": {
+      "node": "finger_middle1.r",
+      "axes": [
+        [
+          0.267846,
+          0,
+          0.963462
+        ]
+      ]
+    },
+    "R.middle.1": {
+      "node": "finger_middle2.r",
+      "axes": [
+        [
+          0.339522,
+          0,
+          0.940598
+        ]
+      ]
+    },
+    "R.middle.2": {
+      "node": "finger_middle3.r",
+      "axes": [
+        [
+          0.26676,
+          0,
+          0.963763
+        ]
+      ]
+    },
+    "R.ring.0": {
+      "node": "finger_ring1.r",
+      "axes": [
+        [
+          -0.092811,
+          -0.000001,
+          0.995684
+        ]
+      ]
+    },
+    "R.ring.1": {
+      "node": "finger_ring2.r",
+      "axes": [
+        [
+          -0.006172,
+          0,
+          0.999981
+        ]
+      ]
+    },
+    "R.ring.2": {
+      "node": "finger_ring3.r",
+      "axes": [
+        [
+          0.013714,
+          0,
+          0.999906
+        ]
+      ]
+    },
+    "R.little.0": {
+      "node": "finger_pinky1.r",
+      "axes": [
+        [
+          0.033868,
+          0,
+          0.999426
+        ]
+      ]
+    },
+    "R.little.1": {
+      "node": "finger_pinky2.r",
+      "axes": [
+        [
+          0.112284,
+          0,
+          0.993676
+        ]
+      ]
+    },
+    "R.little.2": {
+      "node": "finger_pinky3.r",
+      "axes": [
+        [
+          0.17962,
+          0,
+          0.983736
+        ]
+      ]
+    },
+    "L.thumb.0": {
+      "node": "finger_thumb1.l",
+      "axes": [
+        [
+          -0.485569,
+          0,
+          0.874198
+        ]
+      ]
+    },
+    "L.thumb.1": {
+      "node": "finger_thumb2.l",
+      "axes": [
+        [
+          -0.643646,
+          0.000001,
+          0.765324
+        ]
+      ]
+    },
+    "L.thumb.2": {
+      "node": "finger_thumb3.l",
+      "axes": [
+        [
+          -0.667137,
+          0,
+          0.744935
+        ]
+      ]
+    },
+    "L.index.0": {
+      "node": "finger_index1.l",
+      "axes": [
+        [
+          0.22414,
+          -0.000001,
+          -0.974557
+        ]
+      ]
+    },
+    "L.index.1": {
+      "node": "finger_index2.l",
+      "axes": [
+        [
+          0.30995,
+          0.000001,
+          -0.950753
+        ]
+      ]
+    },
+    "L.index.2": {
+      "node": "finger_index3.l",
+      "axes": [
+        [
+          0.311647,
+          0,
+          -0.950198
+        ]
+      ]
+    },
+    "L.middle.0": {
+      "node": "finger_middle1.l",
+      "axes": [
+        [
+          0.267846,
+          0,
+          -0.963462
+        ]
+      ]
+    },
+    "L.middle.1": {
+      "node": "finger_middle2.l",
+      "axes": [
+        [
+          0.339522,
+          0,
+          -0.940598
+        ]
+      ]
+    },
+    "L.middle.2": {
+      "node": "finger_middle3.l",
+      "axes": [
+        [
+          0.26676,
+          0,
+          -0.963763
+        ]
+      ]
+    },
+    "L.ring.0": {
+      "node": "finger_ring1.l",
+      "axes": [
+        [
+          -0.092811,
+          0,
+          -0.995684
+        ]
+      ]
+    },
+    "L.ring.1": {
+      "node": "finger_ring2.l",
+      "axes": [
+        [
+          -0.006172,
+          -0.000001,
+          -0.999981
+        ]
+      ]
+    },
+    "L.ring.2": {
+      "node": "finger_ring3.l",
+      "axes": [
+        [
+          0.013714,
+          0,
+          -0.999906
+        ]
+      ]
+    },
+    "L.little.0": {
+      "node": "finger_pinky1.l",
+      "axes": [
+        [
+          0.033868,
+          -0.000001,
+          -0.999426
+        ]
+      ]
+    },
+    "L.little.1": {
+      "node": "finger_pinky2.l",
+      "axes": [
+        [
+          0.112284,
+          0.000001,
+          -0.993676
+        ]
+      ]
+    },
+    "L.little.2": {
+      "node": "finger_pinky3.l",
+      "axes": [
+        [
+          0.179621,
+          0,
+          -0.983736
+        ]
+      ]
+    }
+  }
+}
