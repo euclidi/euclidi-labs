@@ -6,7 +6,7 @@ try {
  const page=await browser.newPage({viewport,hasTouch:viewport.width<600});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:8123/asset-arcade/',{waitUntil:'domcontentloaded'});
- assert.equal(await page.locator('.cabinet').count(),18);
+ assert.equal(await page.locator('.cabinet').count(),19);
  await page.locator('#cabinet-search').fill('Gatekeeper');
  assert.equal(await page.locator('.cabinet:visible').count(),1);
  await page.locator('#cabinet-search').fill('');
@@ -21,9 +21,15 @@ try {
  await page.locator('[data-game=knight]').click();
  for (const c of ['1,2','3,3','4,1','2,0','0,1']) await page.locator('[data-cell="'+c+'"]').click();
  assert.match(await page.locator('#goal').innerText(),/RELICS 5\/5/);
+ await page.locator('#back').click();
+ await page.locator('[data-game=impulse]').click();
+ if(viewport.width<600)await page.locator('#action').tap();else await page.keyboard.press('Space');
+ await page.waitForFunction(()=>document.querySelector('#goal').innerText.includes('TARGETS 1/3'),{},{timeout:15000});
+ await page.locator('#restart').click();
+ assert.match(await page.locator('#goal').innerText,/TARGETS 0\/3.*SHOTS 0\/6/);
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  assert.deepEqual(errors,[]);
  await page.close();
  }
- console.log('PASS Asset Arcade catalog, desktop/touch Gatekeeper and Knight Quest');
+ console.log('PASS Asset Arcade catalog, desktop/touch Gatekeeper, Knight Quest and Impulse Table');
 }finally{await browser.close()}
