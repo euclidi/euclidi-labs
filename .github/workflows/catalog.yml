@@ -24,6 +24,8 @@ jobs:
           npx playwright install --with-deps chromium
           python3 -m http.server 8123 --directory /tmp/labs-site > /tmp/labs-http.log 2>&1 &
           node tests/catalog-smoke.mjs
+          node ginput/test.mjs
+          node tests/ginput-smoke.mjs
           node --check engine-playground/app.mjs
           node --check engine-playground/three.mjs
           node --check engine-playground/other.mjs

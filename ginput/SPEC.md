@@ -1,0 +1,3 @@
+# Approved scope
+
+Owner approved hybrid browser Gamepad API and Windows XInput companion, 2026-11-28. Live two-stick X/Y, radial magnitude, deadzone preview, 10-second rest test, traces, bias, peak, P95, jitter, peak + 1% recommendation, angular sweep and maximum travel, triggers/buttons, device selection. Native script reads signed integer axes and captures local CSV; browser import normalizes and reverses Y. No injection, remapping, calibration writes, backend or telemetry. Purpose-built grayscale DOM/CSS and Canvas numeric plot, no game art. Acceptance: numeric tests, desktop/mobile synthetic smoke, native layout check, physical owner testing. Browser data may be driver-filtered.

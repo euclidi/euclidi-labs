@@ -1,0 +1,15 @@
+name: GINPUT native companion
+on:
+  push:
+    paths: ['ginput/**', '.github/workflows/ginput-native.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: XInput structure and normalization
+        shell: powershell
+        run: ./ginput/GINPUT-XInput.ps1 -SelfTest

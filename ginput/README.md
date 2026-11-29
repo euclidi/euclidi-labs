@@ -1,0 +1,3 @@
+# GINPUT
+
+Development 0.1.0-dev — [Launch](https://euclidi.github.io/euclidi-labs/ginput/). Connect a controller and press a button. Select a device, run the 10-second hands-off test or slow range sweep. The deadzone slider previews a filter without changing measurements. Windows PowerShell companion reads XInput slots 0–3 and exports CSV; run powershell -NoProfile -File .\GINPUT-XInput.ps1 and import the output. No administrator access, game changes or network. Browser values can differ from XInput. Unmapped controllers show raw axes/buttons. Serve root with python3 -m http.server 8123; run node ginput/test.mjs. [Spec](SPEC.md) · [Roadmap](ROADMAP.md) · [Status](STATUS.md).
