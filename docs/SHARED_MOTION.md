@@ -1,0 +1,21 @@
+# Euclidi Motion Core v0.1.0
+
+## Current implementation
+Shared engine-neutral ES module: `shared/motion/motion-core.mjs`. Same source is vendored in Games and Labs; Labs is the reference copy. No renderer or game-engine changes. 14 numerical assertions in exported `runTests()` executed successfully in a JavaScript runtime at authoring. Re-run locally with `node --input-type=module -e "import {runTests} from './shared/motion/motion-core.mjs'; console.log(runTests())"`.
+
+- Local rest-relative XYZW unit quaternions, shortest-path SLERP, smooth/linear/hold timing, loop sampling, masked blends and additive layers, crossfades, clip events, calibrated finger curl profiles.
+- `hand-poses.json` contains eight provisional pose profiles and three timed sequences. These are starting values, not approved visual animations. Pinch and grip need thumb opposition, finger spread and object-contact correction on each rig.
+- `applyPose` assumes exclusive ownership of bound joints: rest * delta. Never call over an engine mixer for the same joints without deliberate layering. No root translation channels, IK solver, automatic retargeter, joint limits, physics, mesh deformation validation or visual editor implemented yet.
+
+## Production workflow
+1. Inspect approved project records and Drive master library before selecting assets. Preserve existing good animation clips. Inventory candidate skeletons, bind matrices, bone names, axes, scale and skinning; confirm license before redistribution.
+2. Use semantic joint IDs and per-rig adapter with explicit rest quaternion and joint local-axis calibration. Never infer matching axes merely from matching bone names. Add independent finger, wrist, forearm, elbow, shoulder, pelvis, spine, neck, thigh, shin and foot mappings where present. Preserve missing bone limitations.
+3. Reuse existing animation clips for base locomotion. Author meaningful poses for missing actions (anticipation, contact, follow-through, recovery). Sample sparse keys with suitable asymmetric timing; hold contact when needed. Use masks for upper-body and hands, additive layers for secondary motion, crossfades for transitions. Prefer engine-native animation mixer/IK where mature; adapt the data, not the entire engine.
+4. Apply contact and balance corrections after blending: two-hand object constraints, planted feet, reach limits, pelvis support and collision avoidance. Align motion events with sounds, VFX, object movement and gameplay; avoid firing duplicated events at transitions. Root movement and physics authority remain explicit.
+5. Test on actual skinned assets: check rest alignment, finger/thumb contact, joint deformation, pose endpoints, animation continuity, foot slip, prop alignment, clothing penetration, frame timing, performance and transition interruptions. Capture actual rendered sequences from multiple angles. Do not claim visual validation based on numerical tests alone.
+
+## Discovery evidence
+Drive catalog (886 indexed assets), README, hard rules and JSON manifest were inspected. Relevant categories include humanoid rigs, mannequins, first-person arms and nine animation categories. Candidate families: Low Poly Mannequin (GLB/FBX/Blend), Human Character Dummy (FBX), Manny F1 (Blend), GhostHands (FBX/Blend), PSX first-person arms (GLB/FBX), Human Basic Motions, Crafting, Archer, Soldier, Melee, Spellcasting, Dance and Mixamo locomotion; procedural foot IK package is Godot-specific. Archive entries were surveyed through manifest metadata, not extracted. No new model binaries acquired, no redistribution license confirmed, no rig compatibility or rendered animation verified during this core-only change. Existing approved rigs remain preferred for first integrations.
+
+## Integration backlog
+Kinetic: verify actual Quaternius skeleton and adapt to existing engine and clips. Meeting Seam: overhead tool swing with two-hand constraint and contact event. Perfectly Normal: conversational poses, gaze, hands and upper-body layers. SIDEWAYS: driver wheel/gear/pedal contacts. Preserve project scope and engine. Add engine adapters, a pose editor and rendered benchmark only under the appropriate project scope; no new catalog route is created by this shared module.
