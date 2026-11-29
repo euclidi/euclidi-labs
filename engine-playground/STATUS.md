@@ -1,3 +1,10 @@
+# Status 0.6.0-dev
+
+57/74 locally authored concepts, 69 variants. Added independent C Snake rules compiled with Clang 17 to a 1,207-byte WASM module, sharing only the existing Canvas 2D presentation and controls. Source and build flags included. Added native Canvas 2D analytic two-link IK (drag target, elbow flip, reach error) and seeded cellular-automata cave generation with connected-floor filtering and original procedural shading. 17 original concepts still lack authored runtimes. These are 2D exhibits, not skeletal 3D IK or volumetric cave rendering. No new external art assets.
+
+Node executed the compiled WASM before publishing and verified reset, deterministic spawn, reverse rejection, movement and wall collision. Connector-side byte decoding confirmed embedded length; full embedded browser integration unverified. 120 direct JavaScript cases passed: 100 fixed-length IK targets and 20 connected cave seeds with sealed borders. Persistent Node tests extended, including a JS/WASM parity sample; full repository suite and browser smoke not run. Local git fetch fails DNS resolution for github.com. Visual quality and Pages deployment unverified. No claims of synchronized benchmarks or completed artistic overhaul.
+
+## Prior status
 # Status 0.5.0-dev
 
 55/74 authored concepts, 66 runtime variants. Four additional arcade renderer variants: PixiJS 8 and Phaser 3 for Snake and Maze Chase. The shared JS game rules are unchanged except for validation and collision cleanup. Added five selectable arcade visual palette treatments (original pixel, 1-bit, LCD, amber phosphor, 16-bit dusk); these are color treatments, not the complete 15-style architecture. Improved minimum board size in short viewports. No new assets, sound, or synchronized comparison.
