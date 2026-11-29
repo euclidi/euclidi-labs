@@ -6,3 +6,6 @@ Source implementation: 62 catalog slots, persistent IndexedDB assets/bundles, ZI
 
 ## 0.3.0-dev
 New gallery presentation, administration disclosure, inspector drawer, private Supabase client and owner-scoped SQL setup, sign-in, backup and retrieval. Project URL configured; publishable key, server migration, real login and cloud roundtrip not verified. User reports installed Supabase plugin; no Supabase actions exposed to current session. Source integrity checks only for this revision at commit time. Visual quality and real HD assets remain unverified. Cloud operations are opt-in; no files transferred by this change.
+
+### Vault provisioning
+Private bucket keyblade-vault and owner-scoped manifest table provisioned through Supabase migration; readback confirmed private bucket, manifest RLS, three storage and three manifest policies. Security advisor returned no lints. Publishable frontend key configured; no privileged credentials committed. Actual authenticated upload/download and cross-device roundtrip still require validation. No model files uploaded.

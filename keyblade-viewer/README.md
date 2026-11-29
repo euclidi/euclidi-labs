@@ -6,3 +6,6 @@ Import static SMD reference meshes directly, preferring SMD over duplicate OBJ i
 
 ## 0.3 — Gallery and private vault
 Viewport-first redesign, hidden asset management, desktop inspector drawer, responsive mobile controls, collection position indicator. Supabase project URL supplied by owner. Vault supports email/password sign-in, private bundle backup, opt-in automatic new-import backup and automatic retrieval after sign-in. No credentials are committed. Run `vault-setup.sql` in the Supabase SQL editor, use a publishable API key, and configure email confirmation redirects for the Pages route. The key must be entered on each device until a publishable key is configured in source; session persists per browser. Local deletions do not delete cloud copies; local data remains after logout. Sync merges new remote IDs, preserves local edits, does not provide real-time conflict resolution or cloud deletion. Standard upload limit is 50 MB/file, 200 MB/bundle. No original game assets supplied or transferred in development.
+
+### Configured vault
+The project's publishable key is now the default, and the private bucket and owner-scoped policies have been provisioned. Users can open Vault and sign in without copying API keys. Email confirmation redirect settings and authenticated roundtrip remain to be verified.

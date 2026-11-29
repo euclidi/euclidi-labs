@@ -1,4 +1,6 @@
 const PROJECT='https://sqabsmghbzjqybjzpnio.supabase.co';
+// Supabase publishable frontend key; authorization enforced by server policies.
+const DEFAULT_KEY='sb_publishable_Pcn04RjH1s_yZMJ0gzIcZw_91HvrFmH';
 const TABLE='keyblade_vault_bundles',BUCKET='keyblade-vault',KEY='keyblade-vault-publishable-v1';
 const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x);
 const validPath=p=>typeof p==='string'&&p.length<=2048&&p.length>0&&!p.startsWith('/')&&!p.split('/').includes('..')&&!p.includes('\\');
@@ -18,6 +20,6 @@ async function push(only){if(!user)return;const rows=await remote(),existing=new
 async function connect(k){if(!publicKey(k))throw Error('Enter the project publishable key (sb_publishable_…).');const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2.49.4');client=createClient(PROJECT,k.trim(),{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'euclidi-keyblade-auth-v1'}});localStorage.setItem(KEY,k.trim());const result=checked(await client.auth.getSession());user=result.session?.user||null;view();if(user)await pull();else status('Project connected · sign in to your private vault')}
 async function login(signup){const email=$('vaultEmail').value.trim(),password=$('vaultPassword').value;if(!email||!password)throw Error('Enter email and password');const result=checked(await (signup?client.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}}):client.auth.signInWithPassword({email,password})));$('vaultPassword').value='';user=result.session?.user||null;view();if(!user){status('Check your email to confirm your account, then sign in.');return}await pull()}
 $('vaultOpen').onclick=()=>{$('vaultDialog').showModal();view()};$('vaultClose').onclick=()=>$('vaultDialog').close();$('vaultConnect').onclick=()=>run(()=>connect(keyField.value));$('vaultSignIn').onclick=()=>run(()=>login(false));$('vaultSignUp').onclick=()=>run(()=>login(true));$('vaultChange').onclick=()=>run(async()=>{if(client)await client.auth.signOut();client=user=null;localStorage.removeItem(KEY);keyField.value='';status('Enter project publishable key')});$('vaultSignOut').onclick=()=>run(async()=>{checked(await client.auth.signOut());user=null;status('Signed out · local cache retained')});$('vaultAuto').onchange=()=>{if(user)localStorage.setItem(autoKey(),$('vaultAuto').checked?'1':'0')};$('vaultPush').onclick=()=>run(()=>push());$('vaultPull').onclick=()=>run(pull);
-view();const saved=localStorage.getItem(KEY);if(saved&&publicKey(saved)){keyField.value=saved;run(()=>connect(saved))}
+view();const saved=localStorage.getItem(KEY)||DEFAULT_KEY;if(publicKey(saved)){keyField.value=saved;run(()=>connect(saved))}
 return{newImport:id=>{if(user&&$('vaultAuto').checked){const uid=user.id;queue=queue.then(async()=>{while(locked)await new Promise(r=>setTimeout(r,200));if(user?.id===uid)await run(()=>push(id))});return queue}}};
 }
