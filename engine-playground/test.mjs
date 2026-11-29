@@ -10,8 +10,11 @@ assert.equal(catalog.flatMap(x=>x.variants).filter(v=>v.adapter==='playcanvas').
 
 import {core,scene} from './arcade.mjs';
 assert.equal(catalog.filter(x=>x.group==='Reference games').length,2);
-assert.equal(catalog.flatMap(x=>x.variants).filter(v=>v.adapter==='arcade').length,6);
+assert.equal(catalog.flatMap(x=>x.variants).filter(v=>v.adapter==='arcade').length,10);
 const a=core('snake'),b=core('snake');assert.deepEqual(a.s.food,b.s.food);a.input(2);a.step();assert.equal(a.s.snake[0].x,12);a.s.food={x:13,y:9};a.step();assert.equal(a.s.snake.length,5);assert.equal(a.s.score,10);for(let i=0;i<30;i++)a.step();assert.equal(a.s.phase,'lost');a.reset();assert.equal(a.s.phase,'ready');assert.equal(a.s.score,0);
 const m=core('maze');assert([...m.s.pellets,...m.s.powers].every(k=>m.distance(m.s.player,{x:k%m.s.W,y:Math.floor(k/m.s.W)})<10000));assert(m.s.ghosts.every(g=>m.valid(g)));m.input(2);m.step();assert.equal(m.s.score,10);m.reset();assert.equal(m.s.lives,3);
 for(const mode of ['snake','maze']){let n=0;scene(core(mode).s,(x,y,w,h,c)=>{assert([x,y,w,h].every(Number.isFinite));assert(/^#[0-9a-f]{6}$/i.test(c));n++},100);assert(n>100)}
 console.log('PASS matched arcade rules and scene commands');
+
+import {arcadeStyles,styleColor} from './arcade.mjs';
+assert.equal(arcadeStyles.length,5);for(const mode of ['snake','maze'])for(const style of arcadeStyles)scene(core(mode).s,(x,y,w,h,c)=>assert(/^#[0-9a-f]{6}$/i.test(styleColor(c,style))),100);
