@@ -5,3 +5,4 @@
 - Calibrate target rigs individually; validate source bind reference, pelvis orientation, knee poles, foot contact, transitions, clothing and joint limits; replace provisional authored studies where captured variants are available.
 - Expand distinct library characters (not recolored stand-ins), capture-informed presets, root and ground contact correction, secondary motion where supported and synchronized audio recording.
 - Automated desktop/mobile real-input coverage and rendered multi-angle regression; deployment readback and owner playtest.
+- 0.3: two additional textured character choices, angle-based torso correction, loop seam blending, Web Audio recording and actual browser import/export tests. Dedicated captured twerk and broad arbitrary-rig contact remain outstanding.
