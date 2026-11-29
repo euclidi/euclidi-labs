@@ -44,3 +44,5 @@ Follow [shared automated gameplay testing](docs/AUTOMATED_PLAYTESTING.md). For e
 
 ## Universal Sandbox foundation
 For new neutral-room 3D sandboxes, start from the versioned [Universal Sandbox Template](sandbox-template/README.md) unless a different approved stack or environment is needed. Reuse its shell, controls and diagnostics; focus implementation on the experiment. Do not force all simulations into Rapier or Three.js, overwrite older projects, or skip Drive-first discovery. Run the project-specific playtest profile and retain evidence. The template itself remains a blank playable lab.
+
+Universal Sandbox owner correction (2026-11-29): default neutral-room template must launch in enclosed first-person walking mode; optional spectator/god and orbit modes; actual configurable room dimensions; full-viewport morphing liquid-glass-inspired HUD that retracts without shrinking the scene, with accessible reveal and reduced-motion options. Preserve these defaults in derived sandboxes unless the owner requests another layout.

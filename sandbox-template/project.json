@@ -2,8 +2,8 @@
   "id": 10,
   "title": "UNIVERSAL SANDBOX",
   "category": "Simulation",
-  "version": "0.1.0-dev",
-  "description": "Reusable blank graybox chamber with camera modes, physics, desktop and touch controls, GINPUT and experiment hooks.",
+  "version": "0.2.0-dev",
+  "description": "Walk inside a fully enclosed, resizable graybox chamber, switch to god mode, and use an immersive retractable glass HUD.",
   "color": "#303030",
   "ink": "#dedede"
 }

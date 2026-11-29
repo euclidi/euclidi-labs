@@ -1,31 +1,39 @@
-"""Use the unchanged cross-repo shared runner with an isolated sandbox profile."""
+"""Exercise the real room, glass controls, controller, and physics through the shared runner."""
 import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"shared"/"playtest"))
 import run
 run.PROFILES.clear()
 run.PROFILES["sandbox-template"]={"route":"sandbox-template/","ready":"typeof window.sandboxAudit==='function'","steps":[
-{"op":"checkpoint","name":"blank","sample":"window.sandboxAudit()"},
-{"op":"expect","js":"window.sandboxAudit().objects.length===0"},
+{"op":"expect","js":"window.sandboxAudit().mode==='first' && window.sandboxAudit().walkCollider && window.sandboxAudit().visibleFaces===6 && window.sandboxAudit().objects.length===0"},
+{"op":"checkpoint","name":"enclosed-walk","sample":"window.sandboxAudit()"},
+{"op":"click","target":"#viewMode"},
+{"op":"expect","js":"window.sandboxAudit().mode==='free' && !window.sandboxAudit().walkCollider"},
+{"op":"click","target":"#viewMode"},
+{"op":"expect","js":"window.sandboxAudit().mode==='first'"},
+{"op":"pad","axes":[0.5,0,0,0]},
+{"op":"expect","js":"window.sandboxAudit().controller.includes('standard') && Math.abs(window.sandboxAudit().camera[0])>.1"},
+{"op":"pad","axes":None},
+{"op":"click","target":"#panel"},
+{"op":"expect","js":"window.sandboxAudit().panelOpen"},
+{"op":"fill","target":"#width","value":"12"},
+{"op":"click","target":"#room"},
+{"op":"expect","js":"window.sandboxAudit().room[0]===12 && window.sandboxAudit().visibleFaces===6"},
+{"op":"checkpoint","name":"glass-tools","sample":"window.sandboxAudit()"},
+{"op":"click","target":"#spawn"},
+{"op":"expect","js":"window.sandboxAudit().objects.length===1"},
+{"op":"expect","js":"window.sandboxAudit().objects[0].y<1.1"},
+{"op":"click","target":"#delete"},
+{"op":"click","target":"#closePanel"},
+{"op":"click","target":"#dock"},
 {"op":"click","target":"#pause"},
 {"op":"expect","js":"window.sandboxAudit().paused"},
-{"op":"click","target":"#step"},
-{"op":"expect","js":"window.sandboxAudit().ticks>0"},
-{"op":"pad","axes":[0.5,0,0,0]},
-{"op":"expect","js":"window.sandboxAudit().controller.includes('standard')"},
-{"op":"pad","axes":None},
-{"op":"adaptive","choices":[{"when":"document.querySelector('#inspector').hidden","action":{"op":"click","target":"#panel"}},{"when":"!document.querySelector('#inspector').hidden","action":{"op":"click","target":"#room"}}]},
-{"op":"click","target":"#spawn"},
-{"op":"expect","js":"window.sandboxAudit().objects.length===1 && window.sandboxAudit().objects[0].y===4"},
-{"op":"click","target":"#pause"},
-{"op":"expect","js":"window.sandboxAudit().objects[0].y<1.1"},
-{"op":"click","target":"#pause"},
-{"op":"checkpoint","name":"body-settled","sample":"window.sandboxAudit()"},
-{"op":"click","target":"#delete"},
-{"op":"expect","js":"window.sandboxAudit().objects.length===0"},
 {"op":"click","target":"#reset"},
 {"op":"expect","js":"window.sandboxAudit().objects.length===0 && window.sandboxAudit().ticks===0"},
-{"op":"checkpoint","name":"reset","sample":"window.sandboxAudit()"}
+{"op":"click","target":"#step"},
+{"op":"expect","js":"window.sandboxAudit().ticks===1"},
+{"op":"click","target":"#dock"},
+{"op":"expect","js":"!window.sandboxAudit().dockOpen"},
+{"op":"checkpoint","name":"retracted","sample":"window.sandboxAudit()"}
 ]}
-# Inspector is closed on narrow viewports; keyboard / touch-independent controls above are always visible.
 run.main()

@@ -17,7 +17,7 @@ The project index below is generated from registered project manifests.
 - [GROOVE](groove/README.md) — 0.2.0-dev · [Spec](groove/SPEC.md) · [Roadmap](groove/ROADMAP.md) · [Status](groove/STATUS.md)
 - [ASSET ARCADE](asset-arcade/README.md) — 0.7.0-dev · [Spec](asset-arcade/SPEC.md) · [Roadmap](asset-arcade/ROADMAP.md) · [Status](asset-arcade/STATUS.md)
 - [ECHO](echo/README.md) — 0.8.0-dev · [Spec](echo/SPEC.md) · [Roadmap](echo/ROADMAP.md) · [Status](echo/STATUS.md)
-- [UNIVERSAL SANDBOX](sandbox-template/README.md) — 0.1.0-dev · [Spec](sandbox-template/SPEC.md) · [Roadmap](sandbox-template/ROADMAP.md) · [Status](sandbox-template/STATUS.md)
+- [UNIVERSAL SANDBOX](sandbox-template/README.md) — 0.2.0-dev · [Spec](sandbox-template/SPEC.md) · [Roadmap](sandbox-template/ROADMAP.md) · [Status](sandbox-template/STATUS.md)
 <!-- PROJECT INDEX END -->
 
 ## Development

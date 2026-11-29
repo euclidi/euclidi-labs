@@ -4,3 +4,4 @@
 - P1: Extend input replay with object collision, transforms, touch drag/pinch and camera acceptance; compare approved reference captures.
 - P2: Add tested alternative backend implementations, GLB importer, shared template generator and independent repository when creation access is available.
 - P2: Migrate existing sandboxes only after compatibility tests; preserve their individual features.
+- 0.2: verify enclosed first-person walk, capsule collisions, spectator transition, room size controls and auto-retract on desktop/touch. Inspect real captures before certifying liquid-glass appearance. Add jump/crouch and optional body/footstep assets only when a specialized lab requires them.
