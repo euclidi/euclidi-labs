@@ -2,7 +2,7 @@
   "id": 7,
   "title": "GROOVE",
   "category": "Tools",
-  "version": "0.1.0-dev",
+  "version": "0.2.0-dev",
   "description": "Import a character, retarget dance clips, explore rhythmic motion and record the performance.",
   "color": "#242424",
   "ink": "#eeeeee"

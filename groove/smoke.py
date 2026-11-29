@@ -15,9 +15,20 @@ with sync_playwright() as p:
    page.locator("#play").click();page.wait_for_function("!window.__groove.playing");page.screenshot(path=str(folder/"dance.png"))
    page.locator("#back").click();page.screenshot(path=str(folder/"back.png"))
    page.locator("#motion").select_option(label=page.locator("#motion option").filter(has_text="authored motion study").inner_text());page.locator("#play").click();page.wait_for_function("window.__groove.playing && window.__groove.phase > .2")
-   page.wait_for_timeout(400);assert not page.evaluate("window.__groove.studyError"),page.evaluate("window.__groove.studyError")
+   page.wait_for_function("window.__groove.hipDrop > .08 && window.__groove.kneeBend > 15 && window.__groove.footError < .04",timeout=15000);assert not page.evaluate("window.__groove.studyError"),page.evaluate("window.__groove.studyError")
    page.screenshot(path=str(folder/"study.png"));events.append(page.evaluate("window.__groove"))
-   page.locator("#play").click();page.locator("#rest").click();assert not page.evaluate("window.__groove.playing")
+   page.locator("#play").click();page.locator("#side").click();page.wait_for_timeout(400);page.screenshot(path=str(folder/"study-side.png"))
+   page.locator("#rest").click();assert not page.evaluate("window.__groove.playing")
+   page.locator("#library").select_option("female");page.locator("#load").click()
+   page.wait_for_function("window.__groove.model === 'Female mannequin' && !window.__groove.busy",timeout=90000)
+   if not page.evaluate("window.__groove.source"):
+    page.locator("#loadDance").click();page.wait_for_function("window.__groove.source && !window.__groove.busy",timeout=90000)
+   choice=page.locator("#motion option").filter(has_text="Dance_Loop").filter(has_text="Quaternius")
+   page.locator("#motion").select_option(value=choice.first.get_attribute("value"))
+   page.wait_for_function("window.__groove.retargetTracks >= 5 && !document.querySelector('#play').disabled",timeout=20000)
+   page.locator("#play").click();page.wait_for_function("window.__groove.playing && window.__groove.phase > .2")
+   page.screenshot(path=str(folder/"retarget.png"));events.append(page.evaluate("window.__groove"))
+   page.locator("#play").click()
    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1");assert not errors,errors
    (folder/"report.json").write_text(json.dumps({"status":"passed","events":events,"errors":errors,"revision":os.environ.get("GITHUB_SHA","local")},indent=2))
   except Exception as e:
