@@ -27,7 +27,7 @@ PROFILES = {
   {"op":"key","key":"ArrowDown"},
   {"op":"expect","js":"window.__snake?.state?.dir.y===1"},
   {"op":"adaptive","choices":[{"when":"window.__snake?.state?.dir.y===1","action":{"op":"key","key":"ArrowLeft"}},{"when":"window.__snake?.state?.dir.x===1","action":{"op":"key","key":"ArrowDown"}}]},
-  {"op":"expect","js":"window.__snake?.state?.dir.x===-1 || window.__snake?.state?.dir.y===1"},
+  {"op":"expect","js":"window.__snake?.state?.dir.x===-1"},
   {"op":"click","target":"#pause"},
   {"op":"expect","js":"!window.__snake.running"},
   {"op":"checkpoint","name":"classic-paused","sample":"({running:window.__snake.running,mode:window.__snake.mode,dir:window.__snake.state?.dir,renderer:window.__snake.renderer})"},
@@ -53,12 +53,12 @@ PROFILES = {
  ]}
 }
 
-INIT = """() => {
+INIT = """(() => {
 window.__qaPad=null;
 Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[window.__qaPad]});
 window.__qaFrameTimes=[]; let last=performance.now();
 function frame(t){if(window.__qaFrameTimes.length>=600)window.__qaFrameTimes.shift();window.__qaFrameTimes.push(t-last);last=t;requestAnimationFrame(frame)}requestAnimationFrame(frame);
-}"""
+})()"""
 
 def run(browser, base, name, profile, viewport, args):
     label = name + "-" + viewport["name"]
@@ -125,9 +125,10 @@ def run(browser, base, name, profile, viewport, args):
         steps=profile["steps"]
         if args.replay:
             old=json.loads(args.replay.read_text())
+            if old.get("status")!="passed": raise ValueError("Only successful full sessions may be replayed")
             if old["profile"]!=name or old["viewport"]!=viewport: raise ValueError("Replay profile/viewport mismatch")
             # Adaptive parent entry is a decision record; resolved child is the actual action.
-            steps=[e["action"] for e in old["events"] if e["action"]["op"]!="adaptive"]
+            steps=[e["action"] for e in old["events"][:-1] if e["action"]["op"]!="adaptive"]
         for step in steps: execute(step)
         execute({"op":"expect","js":"document.documentElement.scrollWidth <= innerWidth + 1"})
         if report["errors"] or report["network_errors"]: raise AssertionError("Browser runtime/network error")

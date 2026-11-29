@@ -28,6 +28,12 @@ jobs:
             gh run download "$previous" -n playtest-evidence -D /tmp/playtest-baseline || echo "Previous artifact unavailable; comparison unverified"
           fi
       - run: python shared/playtest/run.py --selftest --baseline /tmp/playtest-baseline
+      - name: Replay actual recorded desktop inputs
+        run: |
+          for report in playtest-results/*-desktop/report.json; do
+            project=$(basename "$(dirname "$report")" -desktop)
+            python shared/playtest/run.py --project "$project" --replay "$report" --out playtest-results/replays
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
