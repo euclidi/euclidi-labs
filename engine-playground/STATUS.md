@@ -1,3 +1,10 @@
+# Status 0.5.0-dev
+
+55/74 authored concepts, 66 runtime variants. Four additional arcade renderer variants: PixiJS 8 and Phaser 3 for Snake and Maze Chase. The shared JS game rules are unchanged except for validation and collision cleanup. Added five selectable arcade visual palette treatments (original pixel, 1-bit, LCD, amber phosphor, 16-bit dusk); these are color treatments, not the complete 15-style architecture. Improved minimum board size in short viewports. No new assets, sound, or synchronized comparison.
+
+14 direct V8 checks passed: growth/scoring, invalid direction rejection, maze reachability, ten game/style paint command checks, module syntax after removing export declarations. Persistent test assertions extended; Node suite and browser/CDN/device tests not executed. External network unavailable from local container; real Pixi/Phaser initialization and visual fidelity remain unverified. Main commits are not proof of Pages deployment. Phaser 3 remains a disclosed temporary deviation. Existing scope preserved.
+
+## Prior status
 # Status 0.4.0-dev — matched reference games
 
 55/74 concepts have locally authored runtime code (62 variants). The original 72 concepts remain intact; Snake and an original maze chase inspired by classic pellet games are additions. Both use the same seeded JavaScript rules and pixel-oriented scene command stream across native Canvas 2D, native DOM/CSS positioned elements and raw WebGL 2 triangles, with no Three.js dependency. These are separate rendering backends, not independent game-logic implementations or separate full game engines. Maze chase has a distinct authored maze, pellets, power pickups, four pursuing enemies, score, lives, levels and tunnel wrap. Snake has growth, collisions, deterministic food and escalating speed. Both have keyboard, swipe and touch buttons, restart and pause. Comparison panes start with identical seeds but are controlled independently; CPU draw time and RAF frame rate are diagnostics, not controlled GPU benchmarks.
