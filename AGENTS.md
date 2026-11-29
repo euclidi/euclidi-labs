@@ -28,3 +28,8 @@ Catalog typography: owner selected Sinistre by Jules Durand / Collletttivo. Owne
 
 
 Player-facing bug reporting is disabled at the owner's request. Do not restore a reporting UI or automatic telemetry without approval of a direct submission mechanism.
+
+
+## Mandatory Google Drive asset-first workflow
+
+For every new project and substantive development pass (including scheduled pursuits), use the owner's connected private Google Drive **Assets** master library as the primary asset discovery source, not merely the checked-in repository subset. Read the current catalog and asset workflow hard rules, search all relevant and adjacent categories before creating or selecting assets, and acquire/inspect/integrate the actual best compatible licensed files when feasible. Existing approved assets, scopes, stacks and explicit owner decisions remain binding. Follow the [shared asset acquisition guide](docs/ASSET_ACQUISITION.md) for retrieval, safe extraction, conversion, style/animation harmonization, licensing, provenance and verification. Document candidate coverage, actual asset use and any access/sync/transfer blockers; never claim a search, import, render or test that did not occur. Continue feasible work without silent low-fidelity substitution; preserve the existing deployment handoff and approval rules. Keep private Drive locators and credentials out of public repositories and builds.
