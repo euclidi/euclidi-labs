@@ -1,0 +1,9 @@
+{
+  "id": 9,
+  "title": "ECHO",
+  "category": "Simulation",
+  "version": "0.8.0-dev",
+  "description": "Speak into ten interactive miniature worlds, from living bubbles to microscopic cultures. English voice recognition and experimental literal sounds.",
+  "color": "#080808",
+  "ink": "#dedede"
+}

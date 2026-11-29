@@ -16,6 +16,7 @@ The project index below is generated from registered project manifests.
 - [GINPUT](ginput/README.md) — 0.2.0-dev · [Spec](ginput/SPEC.md) · [Roadmap](ginput/ROADMAP.md) · [Status](ginput/STATUS.md)
 - [GROOVE](groove/README.md) — 0.2.0-dev · [Spec](groove/SPEC.md) · [Roadmap](groove/ROADMAP.md) · [Status](groove/STATUS.md)
 - [ASSET ARCADE](asset-arcade/README.md) — 0.5.0-dev · [Spec](asset-arcade/SPEC.md) · [Roadmap](asset-arcade/ROADMAP.md) · [Status](asset-arcade/STATUS.md)
+- [ECHO](echo/README.md) — 0.8.0-dev · [Spec](echo/SPEC.md) · [Roadmap](echo/ROADMAP.md) · [Status](echo/STATUS.md)
 <!-- PROJECT INDEX END -->
 
 ## Development
