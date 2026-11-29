@@ -2,7 +2,7 @@
 
 [Launch development build](https://euclidi.github.io/euclidi-labs/engine-playground/)
 
-A 74-concept registry with 55 locally authored experiment entries and isolated runtime adapters. Search, browse, inspect, compare the shared material fixture, adjust complexity, reset, pause (where supported) and export configuration. Desktop orbit and touch controls. Local means code owned by this repository, not offline operation: pinned dependencies are fetched from CDNs.
+A 74-concept registry with 58 locally authored experiment entries and isolated runtime adapters. Search, browse, inspect, compare the shared material fixture, adjust complexity, reset, pause (where supported) and export configuration. Desktop orbit and touch controls. Local means code owned by this repository, not offline operation: pinned dependencies are fetched from CDNs.
 
 ## Assets
 
@@ -25,3 +25,7 @@ Both reference games now have five genuine renderer paths: native Canvas 2D, DOM
 ## 0.6 independent logic and native exhibits
 
 C/WASM Snake uses compiled independent rules with a Canvas 2D presentation. Rebuild flags are in snake-wasm.mjs. New analytic IK and procedural connected caves use native Canvas 2D without a 3D engine. See STATUS for tests and limitations.
+
+## 0.7 native GPU compute
+
+GPU particles and Particles include a raw WebGL 2 transform-feedback simulation and a CPU Float32Array/Canvas 2D baseline. Both use matched deterministic initial states and equations; compare independently. Inspect reports frame rate and CPU submission cost, not GPU execution time. Complexity controls 1,000–15,000 particles. See STATUS for verified and pending checks.
