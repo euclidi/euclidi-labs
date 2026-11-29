@@ -1,0 +1,37 @@
+name: Shared automated playtesting
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  playtest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.56.0 Pillow==11.3.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Retrieve previous successful main-run checkpoints
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/playtest-baseline
+          previous=$(gh run list --workflow shared-playtest.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          if [ -n "$previous" ]; then
+            gh run download "$previous" -n playtest-evidence -D /tmp/playtest-baseline || echo "Previous artifact unavailable; comparison unverified"
+          fi
+      - run: python shared/playtest/run.py --selftest --baseline /tmp/playtest-baseline
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playtest-evidence
+          path: playtest-results/
+          if-no-files-found: warn
+          retention-days: 14
