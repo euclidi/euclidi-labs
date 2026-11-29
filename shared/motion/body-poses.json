@@ -1,0 +1,270 @@
+{
+  "version": "0.2.0",
+  "units": "radians",
+  "space": "semantic anatomical axes; explicit per-rig basis calibration required",
+  "axisOrder": [
+    "flexion",
+    "abduction",
+    "twist"
+  ],
+  "poses": {
+    "neutral": {},
+    "reach": {
+      "R.upperArm": [
+        1.1,
+        0.15,
+        0
+      ],
+      "R.forearm": [
+        0.35,
+        0,
+        0
+      ],
+      "spine": [
+        0.08,
+        0,
+        0.12
+      ]
+    },
+    "waveReady": {
+      "R.upperArm": [
+        0.55,
+        1.05,
+        0
+      ],
+      "R.forearm": [
+        1.35,
+        0,
+        0
+      ],
+      "R.hand": [
+        0,
+        0.15,
+        0
+      ]
+    },
+    "waveOut": {
+      "R.upperArm": [
+        0.55,
+        1.05,
+        0
+      ],
+      "R.forearm": [
+        1.35,
+        0,
+        0
+      ],
+      "R.hand": [
+        0,
+        -0.35,
+        0
+      ]
+    },
+    "crouch": {
+      "pelvis": [
+        0.15,
+        0,
+        0
+      ],
+      "spine": [
+        0.25,
+        0,
+        0
+      ],
+      "L.thigh": [
+        0.85,
+        0,
+        0
+      ],
+      "R.thigh": [
+        0.85,
+        0,
+        0
+      ],
+      "L.shin": [
+        1.5,
+        0,
+        0
+      ],
+      "R.shin": [
+        1.5,
+        0,
+        0
+      ],
+      "L.foot": [
+        0.5,
+        0,
+        0
+      ],
+      "R.foot": [
+        0.5,
+        0,
+        0
+      ]
+    },
+    "overhead": {
+      "L.upperArm": [
+        1.9,
+        0.2,
+        0
+      ],
+      "R.upperArm": [
+        1.9,
+        0.2,
+        0
+      ],
+      "L.forearm": [
+        0.7,
+        0,
+        0
+      ],
+      "R.forearm": [
+        0.7,
+        0,
+        0
+      ],
+      "spine": [
+        -0.15,
+        0,
+        0
+      ]
+    },
+    "followThrough": {
+      "L.upperArm": [
+        0.45,
+        0.1,
+        0
+      ],
+      "R.upperArm": [
+        0.45,
+        0.1,
+        0
+      ],
+      "L.forearm": [
+        0.35,
+        0,
+        0
+      ],
+      "R.forearm": [
+        0.35,
+        0,
+        0
+      ],
+      "spine": [
+        0.3,
+        0,
+        0
+      ]
+    },
+    "shrug": {
+      "L.upperArm": [
+        0.1,
+        0.35,
+        0
+      ],
+      "R.upperArm": [
+        0.1,
+        0.35,
+        0
+      ],
+      "L.forearm": [
+        1.1,
+        0,
+        0.6
+      ],
+      "R.forearm": [
+        1.1,
+        0,
+        0.6
+      ],
+      "neck": [
+        0,
+        0.15,
+        0
+      ]
+    }
+  },
+  "clips": {
+    "reach": [
+      {
+        "time": 0,
+        "pose": "neutral"
+      },
+      {
+        "time": 0.6,
+        "pose": "reach"
+      },
+      {
+        "time": 1,
+        "pose": "reach"
+      },
+      {
+        "time": 1.6,
+        "pose": "neutral"
+      }
+    ],
+    "wave": [
+      {
+        "time": 0,
+        "pose": "neutral"
+      },
+      {
+        "time": 0.5,
+        "pose": "waveReady"
+      },
+      {
+        "time": 0.7,
+        "pose": "waveOut"
+      },
+      {
+        "time": 0.9,
+        "pose": "waveReady"
+      },
+      {
+        "time": 1.1,
+        "pose": "waveOut"
+      },
+      {
+        "time": 1.6,
+        "pose": "neutral"
+      }
+    ],
+    "crouch": [
+      {
+        "time": 0,
+        "pose": "neutral"
+      },
+      {
+        "time": 0.6,
+        "pose": "crouch"
+      },
+      {
+        "time": 1.4,
+        "pose": "crouch"
+      },
+      {
+        "time": 2,
+        "pose": "neutral"
+      }
+    ],
+    "swing": [
+      {
+        "time": 0,
+        "pose": "neutral"
+      },
+      {
+        "time": 0.65,
+        "pose": "overhead"
+      },
+      {
+        "time": 0.95,
+        "pose": "followThrough"
+      },
+      {
+        "time": 1.5,
+        "pose": "neutral"
+      }
+    ]
+  },
+  "caveat": "Authored starting values only. Crouch requires root translation and feet IK; swing needs prop contact; not visually approved."
+}
