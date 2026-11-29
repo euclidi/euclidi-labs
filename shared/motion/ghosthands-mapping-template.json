@@ -1,0 +1,188 @@
+{
+  "source": "Ghost Hands by AccidentalAesthetics",
+  "source_url": "https://axiakita.itch.io/ghost-hands",
+  "license": "CC BY-SA 4.0",
+  "status": "FBX names verified; axes intentionally uncalibrated; do not treat as a working calibration",
+  "mapping": {
+    "pelvis": {
+      "node": "Hips",
+      "axes": []
+    },
+    "spine": {
+      "node": "Spine",
+      "axes": []
+    },
+    "neck": {
+      "node": "Neck",
+      "axes": []
+    },
+    "L.upperArm": {
+      "node": "ArmUpper.L",
+      "axes": []
+    },
+    "L.forearm": {
+      "node": "ArmLower.L",
+      "axes": []
+    },
+    "L.hand": {
+      "node": "Hand.L",
+      "axes": []
+    },
+    "L.thigh": {
+      "node": "LegUpper.L",
+      "axes": []
+    },
+    "L.shin": {
+      "node": "LegLower.L",
+      "axes": []
+    },
+    "L.foot": {
+      "node": "LegFoot.L",
+      "axes": []
+    },
+    "L.thumb.0": {
+      "node": "ThumbProximal.L",
+      "axes": []
+    },
+    "L.thumb.1": {
+      "node": "ThumbIntermediate.L",
+      "axes": []
+    },
+    "L.thumb.2": {
+      "node": "ThumbDistal.L",
+      "axes": []
+    },
+    "L.index.0": {
+      "node": "IndexProximal.L",
+      "axes": []
+    },
+    "L.index.1": {
+      "node": "IndexIntermediate.L",
+      "axes": []
+    },
+    "L.index.2": {
+      "node": "IndexDistal.L",
+      "axes": []
+    },
+    "L.middle.0": {
+      "node": "MiddleProximal.L",
+      "axes": []
+    },
+    "L.middle.1": {
+      "node": "MiddleIntermediate.L",
+      "axes": []
+    },
+    "L.middle.2": {
+      "node": "MiddleDistal.L",
+      "axes": []
+    },
+    "L.ring.0": {
+      "node": "RingProximal.L",
+      "axes": []
+    },
+    "L.ring.1": {
+      "node": "RingIntermediate.L",
+      "axes": []
+    },
+    "L.ring.2": {
+      "node": "RingDistal.L",
+      "axes": []
+    },
+    "L.little.0": {
+      "node": "LittleProximal.L",
+      "axes": []
+    },
+    "L.little.1": {
+      "node": "LittleIntermediate.L",
+      "axes": []
+    },
+    "L.little.2": {
+      "node": "LittleDistal.L",
+      "axes": []
+    },
+    "R.upperArm": {
+      "node": "ArmUpper.R",
+      "axes": []
+    },
+    "R.forearm": {
+      "node": "ArmLower.R",
+      "axes": []
+    },
+    "R.hand": {
+      "node": "Hand.R",
+      "axes": []
+    },
+    "R.thigh": {
+      "node": "LegUpper.R",
+      "axes": []
+    },
+    "R.shin": {
+      "node": "LegLower.R",
+      "axes": []
+    },
+    "R.foot": {
+      "node": "LegFoot.R",
+      "axes": []
+    },
+    "R.thumb.0": {
+      "node": "ThumbProximal.R",
+      "axes": []
+    },
+    "R.thumb.1": {
+      "node": "ThumbIntermediate.R",
+      "axes": []
+    },
+    "R.thumb.2": {
+      "node": "ThumbDistal.R",
+      "axes": []
+    },
+    "R.index.0": {
+      "node": "IndexProximal.R",
+      "axes": []
+    },
+    "R.index.1": {
+      "node": "IndexIntermediate.R",
+      "axes": []
+    },
+    "R.index.2": {
+      "node": "IndexDistal.R",
+      "axes": []
+    },
+    "R.middle.0": {
+      "node": "MiddleProximal.R",
+      "axes": []
+    },
+    "R.middle.1": {
+      "node": "MiddleIntermediate.R",
+      "axes": []
+    },
+    "R.middle.2": {
+      "node": "MiddleDistal.R",
+      "axes": []
+    },
+    "R.ring.0": {
+      "node": "RingProximal.R",
+      "axes": []
+    },
+    "R.ring.1": {
+      "node": "RingIntermediate.R",
+      "axes": []
+    },
+    "R.ring.2": {
+      "node": "RingDistal.R",
+      "axes": []
+    },
+    "R.little.0": {
+      "node": "LittleProximal.R",
+      "axes": []
+    },
+    "R.little.1": {
+      "node": "LittleIntermediate.R",
+      "axes": []
+    },
+    "R.little.2": {
+      "node": "LittleDistal.R",
+      "axes": []
+    }
+  }
+}
