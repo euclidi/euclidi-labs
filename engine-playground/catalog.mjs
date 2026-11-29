@@ -90,6 +90,16 @@ export const catalog=[
       {
         "engine": "pixi",
         "mode": "particles"
+      },
+      {
+        "engine": "webgl2",
+        "mode": "particle-compute",
+        "adapter": "particle-compute"
+      },
+      {
+        "engine": "canvas2d",
+        "mode": "particle-compute",
+        "adapter": "particle-compute"
       }
     ],
     "reference": null
@@ -760,7 +770,18 @@ export const catalog=[
     "id": "advanced-computing-2",
     "group": "Advanced computing",
     "title": "GPU particles",
-    "variants": [],
+    "variants": [
+      {
+        "engine": "webgl2",
+        "mode": "particle-compute",
+        "adapter": "particle-compute"
+      },
+      {
+        "engine": "canvas2d",
+        "mode": "particle-compute",
+        "adapter": "particle-compute"
+      }
+    ],
     "reference": "https://threejs.org/examples/#webgl_gpgpu_birds"
   },
   {
@@ -906,5 +927,5 @@ export const catalog=[
     "reference": null
   }
 ];
-export const engines=[["c-wasm","C / WebAssembly + Canvas 2D","Independent compiled Snake logic"],["canvas2d","Native Canvas 2D","Local arcade renderer"],["dom","Native DOM / CSS","Local arcade renderer"],["webgl2","Raw WebGL 2","Local arcade renderer; GPU support required"],["three","Three.js","Local"],["babylon","Babylon.js","Local"],["three-rapier","Three.js + Rapier WASM","Local hybrid"],["pixi","PixiJS","Local"],["phaser","Phaser 3","Local; Phaser 4 pending"],["audio","Web Audio","Local"],["playcanvas","PlayCanvas 2.24.3","Local; runtime unverified","https://playcanvas.github.io/"],["godot","Godot","Web export pending","https://godotengine.org/asset-library/asset"],["bevy","Bevy","Upstream gallery","https://bevy.org/examples/"],["unity","Unity","Web export pending","https://learn.unity.com/"],["unreal","Unreal Engine","Native / streaming host required","https://www.unrealengine.com/"],["jolt","Jolt","Integration pending","https://github.com/jrouwe/JoltPhysics.js"],["havok","Havok","Integration pending","https://github.com/BabylonJS/havok"],["box2d","Box2D","Integration pending","https://box2d.org/"],["wasm","Rust / C++ WASM","Custom modules pending"],["webgpu","WebGPU","GPU adapter pending","https://webgpu.github.io/webgpu-samples/"]];
+export const engines=[["c-wasm","C / WebAssembly + Canvas 2D","Independent compiled Snake logic"],["canvas2d","Native Canvas 2D","Local native 2D exhibits"],["dom","Native DOM / CSS","Local arcade renderer"],["webgl2","Raw WebGL 2","Local raw graphics / transform feedback; GPU support required"],["three","Three.js","Local"],["babylon","Babylon.js","Local"],["three-rapier","Three.js + Rapier WASM","Local hybrid"],["pixi","PixiJS","Local"],["phaser","Phaser 3","Local; Phaser 4 pending"],["audio","Web Audio","Local"],["playcanvas","PlayCanvas 2.24.3","Local; runtime unverified","https://playcanvas.github.io/"],["godot","Godot","Web export pending","https://godotengine.org/asset-library/asset"],["bevy","Bevy","Upstream gallery","https://bevy.org/examples/"],["unity","Unity","Web export pending","https://learn.unity.com/"],["unreal","Unreal Engine","Native / streaming host required","https://www.unrealengine.com/"],["jolt","Jolt","Integration pending","https://github.com/jrouwe/JoltPhysics.js"],["havok","Havok","Integration pending","https://github.com/BabylonJS/havok"],["box2d","Box2D","Integration pending","https://box2d.org/"],["wasm","Rust / C++ WASM","Custom modules pending"],["webgpu","WebGPU","GPU adapter pending","https://webgpu.github.io/webgpu-samples/"]];
 export const styles=["1-bit","8-bit","16-bit","LCD","Raycast","PS1","PS2","Retro CGI","Illustrated","Cel-shaded","Voxel","Claymation","Diorama","Stylized 3D","Photorealistic"];
