@@ -3,3 +3,5 @@ const c=clock();let n=0;c.advance(1/30,1,false,()=>n++);assert.equal(n,2);c.adva
 
 import {walkingDelta,clampWalk} from './core.mjs';assert.deepEqual(walkingDelta(0,1,0,2),{x:0,z:-2});assert.ok(Math.abs(Math.hypot(...Object.values(walkingDelta(1,1,0,2)))-2)<1e-8);assert.deepEqual(clampWalk({x:99,z:-99},20,10),{x:9.66,z:-4.66});console.log('PASS walk direction, normalized diagonal and bounds');
 import {smooth,stick,cornerShade} from './core.mjs';assert.ok(Math.abs(smooth(smooth(0,1,.05,.12),1,.05,.12)-smooth(0,1,.1,.12))<1e-9);assert.equal(cornerShade(0,1),.8);assert.equal(cornerShade(1,1),1);assert.ok(Math.abs(Math.hypot(...stick(100,100,40))-1)<1e-9);console.log('PASS comfort math');
+
+import {buttonMap} from './core.mjs';assert.deepEqual(buttonMap('2,4,6,8,10',[0,1,3,8,9]),[2,4,6,8,10]);assert.deepEqual(buttonMap('0,0,3,8,9',[0,1,3,8,9]),[0,1,3,8,9]);console.log('PASS controller button map validation');

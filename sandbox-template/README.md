@@ -1,4 +1,4 @@
-# Universal Sandbox Template — 0.3.0-dev
+# Universal Sandbox Template — 0.3.1-dev
 [Open the development build](https://euclidi.github.io/euclidi-labs/sandbox-template/) · [Specification](SPEC.md) · [Roadmap](ROADMAP.md) · [Status](STATUS.md)
 
 A blank, adjustable gray test room. Start specialized simulations with an existing shell instead of recreating the interface. Starts inside the fully closed chamber, with a floor-level capsule controller and eye height of 1.68 m. WASD walk, click to capture mouse, drag to look on touch; V switches spectator/first person. Q/E fly vertically in spectator mode; orbit inspection remains available. Tab opens Tools while captured, Escape releases pointer lock; Simulation reveals playback controls. Moving retracts tools and simulation panels when auto-hide is enabled. Room presets and independent dimensions are in Tools. Touch direction buttons appear on coarse-pointer devices. Standard gamepads use sticks for movement/view, A to spawn, Start to pause, Y to reset, Back/View to switch spectator, B to toggle Tools; nonstandard axes can be mapped. Button labels follow the standard layout, not physical controller branding. Inspector supports spawn, select, edit and remove test bodies. Reset clears the room; step advances one fixed tick.
@@ -8,3 +8,5 @@ From repository root run python3 -m http.server 8000 and open /sandbox-template/
 For new experiments, copy the template directory to a new top-level project slug, replace experiment.mjs hooks/title/version and project.json metadata, update docs and register via tools/catalog.py. The backend contract is separated from the shell, but currently only Three/Rapier is implemented. Keep your specialized solver and assets in the experiment module or replace the backend explicitly.
 
 Comfort revision: 10×12×4 m default, uniform matte material with gently shaded corners, 52° vertical FOV (portrait compensation), configurable look sensitivity, eased walking, analog touch joystick, adaptive resolution, optional grid and single-layer retracting glass panels. No head bob or decorative props by default.
+
+0.3.1: tabbed tools, optional look smoothing, local view/input preferences and five-action gamepad remapping. Use Input → Restore input/view defaults to reset preferences.

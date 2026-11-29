@@ -10,3 +10,5 @@ Every surface shares one untextured matte neutral gray material. Broad neutral a
 
 ## 0.3 comfort baseline
 Human-scaled 10×12×4 m empty enclosed room, uniform untextured gray material with smooth vertex-based corner shading; configurable dimensions, first-person capsule, 52° vertical FOV with portrait compensation, look sensitivity, acceleration/deceleration, no compulsory camera bob. Analog multi-pointer touch movement and look, adaptive resolution and no empty-room shadow rendering. Single-layer light neutral glass controls, retracting without resizing scene, keyboard and reduced-motion support. CSS glass is an approximation, not optical refraction.
+
+0.3.1: compact categorised inspector, locally persistent input and view preferences, validated distinct button indices for five existing controller actions, optional view smoothing. No user telemetry.

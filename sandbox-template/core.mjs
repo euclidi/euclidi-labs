@@ -8,3 +8,5 @@ export function clampWalk(p,w,d,r=.34){return {x:Math.max(-w/2+r,Math.min(w/2-r,
 export const smooth=(current,target,dt,tau)=>current+(target-current)*(1-Math.exp(-Math.max(0,dt)/Math.max(.001,tau)));
 export const stick=(x,y,r)=>{const n=Math.hypot(x,y),m=Math.min(1,n/r);return n>0?[x/n*m,y/n*m]:[0,0]};
 export const cornerShade=(dist,extent)=>{const t=Math.max(0,Math.min(1,dist/extent));return .80+.20*t*t*(3-2*t)};
+
+export const buttonMap=(v,defaults,max=31)=>{const a=String(v).split(",").map(x=>x.trim());if(a.length!==defaults.length||a.some(x=>!/^\d+$/.test(x)||Number(x)>max)||new Set(a.map(Number)).size!==a.length)return [...defaults];return a.map(Number)};
