@@ -27,3 +27,13 @@ jobs:
         with:
           name: groove-playtest
           path: groove-artifacts
+
+  deployed-route:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Read actual public GROOVE deployment
+        run: |
+          curl --fail --silent --show-error --retry 6 --retry-all-errors --retry-delay 10 --max-time 20 'https://euclidi.github.io/euclidi-labs/groove/?verify=${{ github.run_id }}' -o /tmp/groove-public.html
+          grep -E 'MOTION STUDIO · 0\.[23] DEV' /tmp/groove-public.html
+          echo 'PASS: public GROOVE route returned a released version'
