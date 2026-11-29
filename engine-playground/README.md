@@ -17,3 +17,7 @@ Version 0.3 adds genuine PlayCanvas lighting/material variants, 20 gameplay/auto
 ## 0.4 matched reference games
 
 Snake and original maze chase each run in three genuine native rendering backends: Canvas 2D, DOM/CSS and raw WebGL 2. Shared deterministic JS rules and scene commands isolate rendering differences; compare panes independently. Select Reference games in the library. Direct links: [Snake](https://euclidi.github.io/euclidi-labs/engine-playground/?experiment=arcade-snake) and [Maze chase](https://euclidi.github.io/euclidi-labs/engine-playground/?experiment=arcade-maze). See STATUS for verification limits.
+
+## 0.5 expanded arcade backends
+
+Both reference games now have five genuine renderer paths: native Canvas 2D, DOM/CSS, raw WebGL 2, PixiJS 8.6.6 graphics and Phaser 3.90 graphics. Five selectable palette treatments are available on each. The game rules remain shared; these are renderer comparisons, not independent language implementations. See STATUS for limitations.
