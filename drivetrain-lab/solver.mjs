@@ -1,4 +1,4 @@
-export const pairs={1:[16,48],2:[22,42],3:[28,36],5:[38,26],"-1":[20,44]};
+export const pairs={1:[16,48],2:[22,42],3:[28,36],5:[38,26],"-1":[16,36]};
 export const ratio=g=>g===0?0:g===4?1:(g<0?-1:1)*34/30*pairs[g][1]/pairs[g][0];
 export const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 export const TAU=2*Math.PI;
@@ -13,7 +13,7 @@ export class Drive {
  this.e=clamp(this.e+(combustion-loss-ct)*dt/inertia,0,7600*TAU/60);
  if(this.running&&this.e<450*TAU/60){this.running=false;this.message='Stalled — ignition to restart'}
  if(r){const J=1450*.31*.31+6;const drive=ct*r*.94;const resistance=(Math.abs(this.w)>.015?Math.sign(this.w)*(9+1.2*Math.abs(this.w)+.045*this.w*this.w):0);const braking=clamp(this.w*J/dt+drive-resistance,-brake*2200,brake*2200);this.w+=(drive-resistance-braking)*dt/J;this.i=this.w*r}else{this.i+=(ct-.15*this.i)*dt/.09;const J=1450*.31*.31+6;const drag=clamp(this.w*J/dt,-(9+brake*2200),9+brake*2200);this.w-=drag*dt/J}
- this.slip=delta;this.torque=ct;this.a=(this.a+this.e*dt)%(4*Math.PI);this.ia=(this.ia+this.i*dt)%TAU;this.oa=(this.oa+this.w*3.9*dt)%TAU;this.time+=dt;
+ this.slip=delta;this.torque=ct;this.a=(this.a+this.e*dt)%(4*Math.PI);this.ia+=this.i*dt;this.oa+=this.w*3.9*dt;this.time+=dt;
  }
  ignition(){this.running=!this.running;if(this.running)this.e=850*TAU/60}
 }

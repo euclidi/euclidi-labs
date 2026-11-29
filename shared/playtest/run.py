@@ -21,6 +21,18 @@ def diff(current, reference, out):
     return {"status":"compared","changed_pixel_fraction":ratio,"threshold_per_channel":16}
 
 PROFILES = {
+ "drivetrain-lab": {"route":"drivetrain-lab/","ready":"!!window.drivetrainState && window.drivetrainState().meshes > 0","steps":[
+  {"op":"checkpoint","name":"assembly","sample":"window.drivetrainState()"},
+  {"op":"click","target":"#speed"},{"op":"key","key":"End"},
+  {"op":"click","target":"#clutch"},{"op":"key","key":"End"},
+  {"op":"click","target":"[data-gear=\"1\"]"},
+  {"op":"expect","js":"window.drivetrainState().gear===1","timeout":15000},
+  {"op":"click","target":"[data-view=\"gearbox\"]"},
+  {"op":"checkpoint","name":"first-gear","sample":"window.drivetrainState()"},
+  {"op":"click","target":"#neutral"},{"op":"expect","js":"window.drivetrainState().gear===0"},
+  {"op":"click","target":"#pause"},{"op":"checkpoint","name":"neutral-paused","sample":"window.drivetrainState()"},
+  {"op":"click","target":"[data-view=\"engine\"]"},{"op":"checkpoint","name":"engine","sample":"window.drivetrainState()"}
+ ]},
  "dummy-lab": {"route":"dummy-lab-w18/","ready":"!!window.dummyLabAudit && !document.querySelector('#load')","steps":[
   {"op":"checkpoint","name":"observation-start","sample":"window.dummyLabAudit.snapshot()"},
   {"op":"click","target":"#actions"},
