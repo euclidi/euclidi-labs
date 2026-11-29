@@ -1,0 +1,7 @@
+# GROOVE — approved scope
+
+The user approved Babylon.js, a neutral motion-studio identity, and motion-capture-first natural fidelity. The original premise is to make varied adult humanoid characters twerk. Preserve the animation playground rather than turning it into a generic model viewer. Source animation must drive natural pelvis, knees, spine, counterbalance and contact; authored movement must be clearly labeled and never described as captured performance.
+
+Scope: skinned GLB/glTF/FBX model imports, reusable library, separate animation import, native skeletal retargeting with semantic/manual mapping, smoothly blended playback, classic/side/low/standing/slow/exaggerated study variations, free camera, tempo/speed/intensity, randomization, audio and video recording. No automatic rigging for static meshes. Preserve source authored motion and disclose unsupported rig structures.
+
+Acceptance: actual licensed capture acquired, compatible source and target rigs verified, renders from multiple angles, smooth transitions, accurate feet/contact and deformation, mobile/desktop input and recording, catalog and live route verification. Numerical or static results alone do not establish naturalness.

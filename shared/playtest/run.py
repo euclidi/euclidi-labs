@@ -21,6 +21,17 @@ def diff(current, reference, out):
     return {"status":"compared","changed_pixel_fraction":ratio,"threshold_per_channel":16}
 
 PROFILES = {
+ "groove": {"route":"groove/","ready":"window.__groove?.loaded && !document.querySelector('#play').disabled","steps":[
+  {"op":"click","target":"#play"},
+  {"op":"expect","js":"window.__groove.playing && window.__groove.phase > .1"},
+  {"op":"click","target":"#play"},
+  {"op":"expect","js":"!window.__groove.playing"},
+  {"op":"checkpoint","name":"dance-paused","sample":"window.__groove"},
+  {"op":"click","target":"#back"},
+  {"op":"checkpoint","name":"back-view","sample":"window.__groove"},
+  {"op":"click","target":"#rest"},
+  {"op":"expect","js":"window.__groove.motion === 'Rest' && !window.__groove.playing"}
+ ]},
  "snake": {"route":"snake/", "ready":"window.__snake?.renderer", "steps":[
   {"op":"click","target":"#classic"},
   {"op":"expect","js":"document.querySelector('#settingsDone')?.textContent.trim().toUpperCase()==='PLAY'"},

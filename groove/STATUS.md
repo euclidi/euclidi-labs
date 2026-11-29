@@ -1,0 +1,5 @@
+# Status — 0.1.0-dev
+
+Source implementation added; browser runtime and live deployment NOT verified at authoring. The local environment cannot resolve GitHub or jsDelivr, Blender/Assimp unavailable. The original dance archive and mannequin archive passed ZIP integrity inspection. The Drive pack includes 36 animation FBXs and 2 models; vendor document names Dance05 “Sensual dance 01”, not a confirmed twerk. No dedicated twerk mocap was acquired. No private binaries are redistributed.
+
+Native GLB/glTF import, optional browser FBX conversion, native and retargeted clip evaluation, authored hip/knee/spine study, controls, rhythm, recording, and basic rig diagnostics are implemented in source. Ground reference is not validated full-foot contact. Authored study uses linked-chain IK and is intentionally separate from native/captured motion. Recording currently captures silent video only. Model library has two real source mannequins, not a broad character collection. Exact runtime behavior, source clip alignment, FBX conversion, foot fidelity, actual visual quality and recording are unverified until browser tests execute. See ASSETS.md.
