@@ -1,0 +1,29 @@
+name: GROOVE engineering
+on:
+  pull_request:
+    paths: ['groove/**','shared/motion/**','.github/workflows/groove.yml','index.html','README.md']
+  push:
+    branches: [main]
+    paths: ['groove/**','shared/motion/**','.github/workflows/groove.yml']
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --check groove/studio.mjs && node groove/test-motion.mjs && python3 tools/catalog.py --check
+      - run: pip install playwright==1.56.0 && playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8000 > /tmp/groove-server.log 2>&1 &
+          python3 groove/smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: groove-playtest
+          path: groove-artifacts

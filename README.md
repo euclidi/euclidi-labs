@@ -14,6 +14,7 @@ The project index below is generated from registered project manifests.
 - [SKIN STUDIO](skin-studio/README.md) — 0.3.0-dev · [Spec](skin-studio/SPEC.md) · [Roadmap](skin-studio/ROADMAP.md) · [Status](skin-studio/STATUS.md)
 - [KEYBLADE VIEWER](keyblade-viewer/README.md) — 0.3.0-dev · [Spec](keyblade-viewer/SPEC.md) · [Roadmap](keyblade-viewer/ROADMAP.md) · [Status](keyblade-viewer/STATUS.md)
 - [GINPUT](ginput/README.md) — 0.2.0-dev · [Spec](ginput/SPEC.md) · [Roadmap](ginput/ROADMAP.md) · [Status](ginput/STATUS.md)
+- [GROOVE](groove/README.md) — 0.2.0-dev · [Spec](groove/SPEC.md) · [Roadmap](groove/ROADMAP.md) · [Status](groove/STATUS.md)
 <!-- PROJECT INDEX END -->
 
 ## Development
