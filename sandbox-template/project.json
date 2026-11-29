@@ -1,0 +1,9 @@
+{
+  "id": 10,
+  "title": "UNIVERSAL SANDBOX",
+  "category": "Simulation",
+  "version": "0.1.0-dev",
+  "description": "Reusable blank graybox chamber with camera modes, physics, desktop and touch controls, GINPUT and experiment hooks.",
+  "color": "#303030",
+  "ink": "#dedede"
+}

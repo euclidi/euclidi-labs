@@ -1,0 +1,3 @@
+export function clock(step=1/60){let acc=0,ticks=0;return {advance(dt,rate,paused,fn){if(paused)return 0;acc+=Math.min(.1,Math.max(0,dt))*rate;let n=0;while(acc+1e-9>=step&&n<24){fn(step);acc-=step;ticks++;n++}return n},reset(){acc=0;ticks=0},get ticks(){return ticks}}}
+export function roomBounds(width,depth,height){return [[0,-.15,0,width,.3,depth],[0,height/2,-depth/2,width,height,.3],[0,height/2,depth/2,width,height,.3],[-width/2,height/2,0,.3,height,depth],[width/2,height/2,0,.3,height,depth],[0,height+.15,0,width,.3,depth]]}
+export function clampNumber(v,min,max,fallback){v=Number(v);return Number.isFinite(v)?Math.max(min,Math.min(max,v)):fallback}

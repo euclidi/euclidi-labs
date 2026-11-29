@@ -1,0 +1,8 @@
+# Universal Sandbox Template — 0.1.0-dev
+[Open the development build](https://euclidi.github.io/euclidi-labs/sandbox-template/) · [Specification](SPEC.md) · [Roadmap](ROADMAP.md) · [Status](STATUS.md)
+
+A blank, adjustable gray test room. Start specialized simulations with an existing shell instead of recreating the interface. Orbit drag and scroll/pinch; WASD move, Q/E vertical, Space pause. First-person is camera-only, not a walking character. Touch direction buttons appear on coarse-pointer devices. Standard gamepads use sticks for movement/view, A to spawn, Start to pause, Y to reset; nonstandard axes can be mapped. Button labels follow the standard layout, not physical controller branding. Inspector supports spawn, select, edit and remove test bodies. Reset clears the room; step advances one fixed tick.
+
+From repository root run python3 -m http.server 8000 and open /sandbox-template/. Dependencies Three.js 0.170.0 and Rapier 0.17.3 are pinned CDN modules; network access required. GINPUT radial filter and axis validation are reused from ../ginput/core.mjs. Use node sandbox-template/test.mjs and python sandbox-template/playtest.py --selftest. No public telemetry.
+
+For new experiments, copy the template directory to a new top-level project slug, replace experiment.mjs hooks/title/version and project.json metadata, update docs and register via tools/catalog.py. The backend contract is separated from the shell, but currently only Three/Rapier is implemented. Keep your specialized solver and assets in the experiment module or replace the backend explicitly.
