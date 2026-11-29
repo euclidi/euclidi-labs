@@ -15,6 +15,7 @@ The project index below is generated from registered project manifests.
 - [KEYBLADE VIEWER](keyblade-viewer/README.md) — 0.3.0-dev · [Spec](keyblade-viewer/SPEC.md) · [Roadmap](keyblade-viewer/ROADMAP.md) · [Status](keyblade-viewer/STATUS.md)
 - [GINPUT](ginput/README.md) — 0.2.0-dev · [Spec](ginput/SPEC.md) · [Roadmap](ginput/ROADMAP.md) · [Status](ginput/STATUS.md)
 - [GROOVE](groove/README.md) — 0.2.0-dev · [Spec](groove/SPEC.md) · [Roadmap](groove/ROADMAP.md) · [Status](groove/STATUS.md)
+- [ASSET ARCADE](asset-arcade/README.md) — 0.4.0-dev · [Spec](asset-arcade/SPEC.md) · [Roadmap](asset-arcade/ROADMAP.md) · [Status](asset-arcade/STATUS.md)
 <!-- PROJECT INDEX END -->
 
 ## Development

@@ -1,0 +1,8 @@
+# Asset Arcade
+
+Eighteen playable cabinets built to demonstrate the master asset library in action. The public edition uses CC0 assets and original generated art/audio; the separate private build retains additional licensed character and audio packs. Open `index.html` or the Labs catalog. Keyboard and touch controls are supported; scores are stored on the device. No player telemetry.
+
+## Cabinets
+Vault Run, Warehouse, Night Drive, Orchard Rush, Orbital Survey, Seeker Trial, Card Parlor, Alchemy Sequence, Skate Park, PSX Slalom, Balance Lab, Garage Echo, Harvest Shift, Archive Search, Knight Quest, Rail Precision, Gatekeeper and Dungeon Courier.
+
+See [SPEC](SPEC.md), [ROADMAP](ROADMAP.md), [STATUS](STATUS.md), and [asset provenance](ASSETS.md).

@@ -1,0 +1,117 @@
+{
+  "route": "asset-arcade/",
+  "ready": "document.querySelectorAll('.cabinet').length===18",
+  "steps": [
+    {
+      "op": "click",
+      "target": "[data-game=dungeon]"
+    },
+    {
+      "op": "checkpoint",
+      "name": "gate-closed",
+      "sample": "document.querySelector('#goal').innerText"
+    },
+    {
+      "op": "click",
+      "target": "[data-key=\"ArrowUp\"]"
+    },
+    {
+      "op": "click",
+      "target": "[data-key=\"ArrowRight\"]"
+    },
+    {
+      "op": "click",
+      "target": "[data-key=\"ArrowDown\"]"
+    },
+    {
+      "op": "click",
+      "target": "[data-key=\"ArrowRight\"]"
+    },
+    {
+      "op": "click",
+      "target": "[data-key=\"ArrowRight\"]"
+    },
+    {
+      "op": "click",
+      "target": "[data-key=\"ArrowUp\"]"
+    },
+    {
+      "op": "click",
+      "target": "[data-key=\"ArrowUp\"]"
+    },
+    {
+      "op": "click",
+      "target": "[data-key=\"ArrowUp\"]"
+    },
+    {
+      "op": "click",
+      "target": "[data-key=\"ArrowDown\"]"
+    },
+    {
+      "op": "click",
+      "target": "[data-key=\"ArrowDown\"]"
+    },
+    {
+      "op": "click",
+      "target": "[data-key=\"ArrowDown\"]"
+    },
+    {
+      "op": "click",
+      "target": "[data-key=\"ArrowLeft\"]"
+    },
+    {
+      "op": "click",
+      "target": "[data-key=\"ArrowLeft\"]"
+    },
+    {
+      "op": "click",
+      "target": "[data-key=\"ArrowLeft\"]"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#messageTitle').innerText==='Cabinet cleared' && document.querySelector('#goal').innerText.includes('TREASURE 1/1')"
+    },
+    {
+      "op": "checkpoint",
+      "name": "gatekeeper-completed",
+      "sample": "document.querySelector('#goal').innerText"
+    },
+    {
+      "op": "click",
+      "target": "#back"
+    },
+    {
+      "op": "click",
+      "target": "[data-game=knight]"
+    },
+    {
+      "op": "click",
+      "target": "[data-cell=\"1,2\"]"
+    },
+    {
+      "op": "click",
+      "target": "[data-cell=\"3,3\"]"
+    },
+    {
+      "op": "click",
+      "target": "[data-cell=\"4,1\"]"
+    },
+    {
+      "op": "click",
+      "target": "[data-cell=\"2,0\"]"
+    },
+    {
+      "op": "click",
+      "target": "[data-cell=\"0,1\"]"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#goal').innerText.includes('RELICS 5/5')"
+    },
+    {
+      "op": "checkpoint",
+      "name": "knight-completed",
+      "sample": "document.querySelector('#goal').innerText"
+    }
+  ]
+}
