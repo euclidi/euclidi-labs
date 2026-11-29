@@ -23,6 +23,8 @@ def diff(current, reference, out):
 PROFILES = {
  "snake": {"route":"snake/", "ready":"window.__snake?.renderer", "steps":[
   {"op":"click","target":"#classic"},
+  {"op":"expect","js":"document.querySelector('#settingsDone')?.textContent.trim().toUpperCase()==='PLAY'"},
+  {"op":"click","target":"#settingsDone"},
   {"op":"expect","js":"window.__snake?.running && window.__snake.mode==='classic' && !window.__snake.booting"},
   {"op":"key","key":"ArrowDown"},
   {"op":"expect","js":"window.__snake?.state?.dir.y===1"},
@@ -33,6 +35,8 @@ PROFILES = {
   {"op":"checkpoint","name":"classic-paused","sample":"({running:window.__snake.running,mode:window.__snake.mode,dir:window.__snake.state?.dir,renderer:window.__snake.renderer})"},
   {"op":"click","target":"#menu"},
   {"op":"click","target":"#organic"},
+  {"op":"expect","js":"document.querySelector('#settingsDone')?.textContent.trim().toUpperCase()==='PLAY'"},
+  {"op":"click","target":"#settingsDone"},
   {"op":"expect","js":"window.__snake?.running && window.__snake.mode==='organic'"},
   {"op":"click","target":"#pause"},
   {"op":"expect","js":"!window.__snake.running"},
@@ -78,10 +82,18 @@ def run(browser, base, name, profile, viewport, args):
         op=action["op"]
         entry={"at_ms":round((time.monotonic()-start)*1000),"action":action,"status":"failed"}
         report["events"].append(entry)
+        print(label, json.dumps(action), flush=True)
         if op=="click":
             loc=page.locator(action["target"])
             loc.tap() if viewport["touch"] else loc.click()
-        elif op=="key": page.keyboard.press(action["key"])
+        elif op=="key":
+            if name=="snake" and viewport["touch"] and action["key"] in ("ArrowDown","ArrowLeft","ArrowRight","ArrowUp"):
+                target={"ArrowDown":"Down","ArrowLeft":"Left","ArrowRight":"Right","ArrowUp":"Up"}[action["key"]]
+                page.get_by_role("button",name=target,exact=True).tap()
+                entry["input_transport"]="touch D-pad"
+            else:
+                page.keyboard.press(action["key"])
+                entry["input_transport"]="keyboard"
         elif op=="hold":
             page.keyboard.down(action["key"])
             try: page.wait_for_timeout(action["ms"])
