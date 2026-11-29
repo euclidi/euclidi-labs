@@ -21,6 +21,21 @@ def diff(current, reference, out):
     return {"status":"compared","changed_pixel_fraction":ratio,"threshold_per_channel":16}
 
 PROFILES = {
+ "dummy-lab": {"route":"dummy-lab-w18/","ready":"!!window.dummyLabAudit && !document.querySelector('#load')","steps":[
+  {"op":"checkpoint","name":"observation-start","sample":"window.dummyLabAudit.snapshot()"},
+  {"op":"click","target":"#actions"},
+  {"op":"click","target":"#spawn-item"},
+  {"op":"expect","js":"window.dummyLabAudit.snapshot().dummy.items === 1"},
+  {"op":"click","target":"#shove"},
+  {"op":"expect","js":"window.dummyLabAudit.snapshot().dummy.fallBodies > 0"},
+  {"op":"checkpoint","name":"physical-fall","sample":"window.dummyLabAudit.snapshot()"},
+  {"op":"click","target":"#clear-items"},
+  {"op":"expect","js":"window.dummyLabAudit.snapshot().dummy.items === 0"},
+  {"op":"click","target":"#close-actions"},
+  {"op":"click","target":"#reset"},
+  {"op":"expect","js":"window.dummyLabAudit.snapshot().dummy.fallBodies === 0 && window.dummyLabAudit.snapshot().dummy.activePhysics.mode === 'off'"},
+  {"op":"checkpoint","name":"reset-standing","sample":"window.dummyLabAudit.snapshot()"}
+ ]},
  "groove": {"route":"groove/","ready":"window.__groove?.loaded && !document.querySelector('#play').disabled","steps":[
   {"op":"click","target":"#play"},
   {"op":"expect","js":"window.__groove.playing && window.__groove.phase > .1"},
