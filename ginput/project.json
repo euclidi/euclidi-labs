@@ -2,7 +2,7 @@
   "id": 6,
   "title": "GINPUT",
   "category": "Tools",
-  "version": "0.1.0-dev",
+  "version": "0.2.0-dev",
   "description": "Live analog stick drift, deadzone preview, range testing and Windows XInput capture comparison.",
   "color": "#303030",
   "ink": "#dedede"

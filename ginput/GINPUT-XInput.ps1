@@ -1,4 +1,4 @@
-param([ValidateRange(0,3)][int]$Slot=0,[ValidateRange(1,60)][int]$Seconds=10,[string]$Output=(Join-Path (Get-Location) 'ginput-xinput.csv'),[switch]$SelfTest)
+param([ValidateRange(0,3)][int]$Slot=0,[ValidateRange(1,60)][int]$Seconds=10,[string]$Output=(Join-Path (Get-Location) ('ginput-xinput-'+(Get-Date -Format 'yyyyMMdd-HHmmss')+'.csv')),[switch]$SelfTest,[switch]$CaptureOnly)
 $ErrorActionPreference='Stop'
 Add-Type -TypeDefinition @'
 using System;
@@ -23,6 +23,9 @@ Write-Host 'GINPUT / Euclidi Labs - direct XInput monitor'
 for($i=0;$i -lt 4;$i++){ $s=New-Object 'GInputNative+State'; if([GInputNative]::Read([uint32]$i,[ref]$s) -eq 0){Write-Host "Connected slot $i"} }
 $s=New-Object 'GInputNative+State'
 if([GInputNative]::Read([uint32]$Slot,[ref]$s) -ne 0){throw "No controller in XInput slot $Slot. Try -Slot 1, 2 or 3."}
+$path=[IO.Path]::GetFullPath($Output)
+if([IO.File]::Exists($path)){throw 'Output file already exists; choose a new -Output path.'}
+if(-not $CaptureOnly){
 Write-Host 'Move sticks. Press Enter to start resting test, Q to quit.'
 while($true){
  if([GInputNative]::Read([uint32]$Slot,[ref]$s) -ne 0){throw 'Controller disconnected'}
@@ -32,6 +35,7 @@ while($true){
  Write-Host ([string][char]13+$line) -NoNewline
  if([Console]::KeyAvailable){$k=[Console]::ReadKey($true);if($k.Key -eq 'Enter'){break};if($k.Key -eq 'Q'){exit}}
  Start-Sleep -Milliseconds 16
+}
 }
 Write-Host ''
 Write-Host "Release sticks. Recording starts in 3 seconds; hands off for $Seconds seconds."
@@ -48,7 +52,7 @@ while($clock.Elapsed.TotalSeconds -lt $Seconds){
  Start-Sleep -Milliseconds 16
 }
 Write-Host ''
-$path=[IO.Path]::GetFullPath($Output)
+if([IO.File]::Exists($path)){throw 'Output file already exists; capture not saved.'}
 [IO.File]::WriteAllLines($path,$rows.ToArray(),(New-Object Text.UTF8Encoding($false)))
 Write-Host ('Peak L {0:P2} | Peak R {1:P2}' -f $peakL,$peakR)
 Write-Host "Saved $path. Import this CSV into the GINPUT browser page."

@@ -1,0 +1,21 @@
+name: GINPUT browser diagnostics
+on:
+  push:
+    paths: ['ginput/**', 'tests/ginput-smoke.mjs', '.github/workflows/ginput-browser.yml']
+  pull_request:
+    paths: ['ginput/**', 'tests/ginput-smoke.mjs', '.github/workflows/ginput-browser.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/catalog.py --check
+      - run: node --check ginput/app.mjs && node ginput/test.mjs
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8123 > /tmp/ginput-http.log 2>&1 &
+          node tests/ginput-smoke.mjs
