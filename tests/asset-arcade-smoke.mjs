@@ -34,7 +34,7 @@ try {
   const b=page.locator('.signal-cell[data-signal-symbol="'+k+'"]');
   if(viewport.width<600)await b.tap();else await b.click();
  }
- assert.match(await page.locator('#goal').innerText,/LOCKS 8\/8/);
+ assert.match(await page.locator('#goal').innerText(),/LOCKS 8\/8/);
  assert.equal(await page.locator('#messageTitle').innerText(),'Cabinet cleared');
  await page.locator('#back').click();
  assert.ok(Number((await page.locator('[data-game=signal] .cabinet-best').innerText()).split(' ')[1])>=1200);
