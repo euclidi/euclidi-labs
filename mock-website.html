@@ -63,6 +63,12 @@ function elevate(html,path){
  for(let v of doc.querySelectorAll('.mock-video')){
   v.style.backgroundImage='linear-gradient(90deg,#10141180,#10141180),url("'+make('VIDEO',1440,810,2)+'")';v.style.backgroundSize='cover';v.style.backgroundPosition='center';
  }
+ 
+ const remapped=new Map();
+ function refreshData(uri){if(remapped.has(uri))return remapped.get(uri);let out=uri;try{let b=atob(uri.slice(uri.indexOf(',')+1,uri.indexOf(',')+45)),v=new DataView(Uint8Array.from(b,x=>x.charCodeAt(0)).buffer),w=v.getUint32(16),h=v.getUint32(20);if(w>=65&&h>=65&&w<=5000&&h<=5000){let kind=path.startsWith('store/product')?'PRODUCT':path.startsWith('store')?'PRODUCT':'IMAGE';out=make(kind,w,h,editorial++);}}catch{}remapped.set(uri,out);return out;}
+ const png=/data:image\/png;base64,[A-Za-z0-9+/=]+/g;
+ for(const el of doc.querySelectorAll('style,[style]')){if(el.tagName==='STYLE')el.textContent=el.textContent.replace(png,refreshData);else el.setAttribute('style',el.getAttribute('style').replace(png,refreshData));}
+ if(!['home','about-us','daily-deals','education','faq','privacy-policy','delivery','store'].includes(path)){for(const sc of doc.querySelectorAll('script'))sc.textContent=sc.textContent.replace(png,refreshData);}
  let css=doc.createElement('style');css.textContent='.mock-video:after{content:"VIDEO PREVIEW / SAMPLE FOOTAGE"!important;font-size:11px!important;letter-spacing:.16em!important}.mock-video{background-color:#202c25!important}.mock-store-card img{object-fit:contain!important}';doc.head.append(css);
  return '<!doctype html>'+doc.documentElement.outerHTML;
 }
