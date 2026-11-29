@@ -3,6 +3,609 @@
   "ready": "document.querySelectorAll('.cabinet').length===20",
   "steps": [
     {
+      "op": "checkpoint",
+      "name": "lobby",
+      "sample": "({cabinets:document.querySelectorAll('.cabinet').length,version:document.querySelector('.intro .eyebrow').innerText})"
+    },
+    {
+      "op": "click",
+      "target": "#family-filter [data-family=\"iso\"]"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#cabinet-count').innerText==='4 cabinets'"
+    },
+    {
+      "op": "click",
+      "target": "#family-filter [data-family=\"all\"]"
+    },
+    {
+      "op": "click",
+      "target": "[data-game=\"signal\"]"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#viewport').dataset.cabinet==='signal' && document.querySelector('#scene').childElementCount>0"
+    },
+    {
+      "op": "wait",
+      "ms": 550
+    },
+    {
+      "op": "click",
+      "target": "#action"
+    },
+    {
+      "op": "wait",
+      "ms": 150
+    },
+    {
+      "op": "checkpoint",
+      "name": "cabinet-signal",
+      "sample": "({title:document.querySelector('#title').innerText,goal:document.querySelector('#goal').innerText,renderer:document.querySelector('#scene canvas')?.dataset.renderer||null,family:document.querySelector('#viewport').dataset.family,images:[...document.querySelectorAll('#scene img')].map(i=>({ready:i.complete&&i.naturalWidth>0})),width:document.querySelector('#viewport').clientWidth,height:document.querySelector('#viewport').clientHeight})"
+    },
+    {
+      "op": "click",
+      "target": "#back"
+    },
+    {
+      "op": "click",
+      "target": "[data-game=\"impulse\"]"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#viewport').dataset.cabinet==='impulse' && document.querySelector('#scene').childElementCount>0"
+    },
+    {
+      "op": "wait",
+      "ms": 550
+    },
+    {
+      "op": "click",
+      "target": "[data-key=\"ArrowRight\"]"
+    },
+    {
+      "op": "wait",
+      "ms": 150
+    },
+    {
+      "op": "checkpoint",
+      "name": "cabinet-impulse",
+      "sample": "({title:document.querySelector('#title').innerText,goal:document.querySelector('#goal').innerText,renderer:document.querySelector('#scene canvas')?.dataset.renderer||null,family:document.querySelector('#viewport').dataset.family,images:[...document.querySelectorAll('#scene img')].map(i=>({ready:i.complete&&i.naturalWidth>0})),width:document.querySelector('#viewport').clientWidth,height:document.querySelector('#viewport').clientHeight})"
+    },
+    {
+      "op": "click",
+      "target": "#back"
+    },
+    {
+      "op": "click",
+      "target": "[data-game=\"dungeon\"]"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#viewport').dataset.cabinet==='dungeon' && document.querySelector('#scene').childElementCount>0"
+    },
+    {
+      "op": "wait",
+      "ms": 550
+    },
+    {
+      "op": "click",
+      "target": "[data-key=\"ArrowUp\"]"
+    },
+    {
+      "op": "wait",
+      "ms": 150
+    },
+    {
+      "op": "checkpoint",
+      "name": "cabinet-dungeon",
+      "sample": "({title:document.querySelector('#title').innerText,goal:document.querySelector('#goal').innerText,renderer:document.querySelector('#scene canvas')?.dataset.renderer||null,family:document.querySelector('#viewport').dataset.family,images:[...document.querySelectorAll('#scene img')].map(i=>({ready:i.complete&&i.naturalWidth>0})),width:document.querySelector('#viewport').clientWidth,height:document.querySelector('#viewport').clientHeight})"
+    },
+    {
+      "op": "click",
+      "target": "#back"
+    },
+    {
+      "op": "click",
+      "target": "[data-game=\"courier\"]"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#viewport').dataset.cabinet==='courier' && document.querySelector('#scene').childElementCount>0"
+    },
+    {
+      "op": "wait",
+      "ms": 550
+    },
+    {
+      "op": "hold",
+      "key": "ArrowRight",
+      "ms": 300
+    },
+    {
+      "op": "wait",
+      "ms": 150
+    },
+    {
+      "op": "checkpoint",
+      "name": "cabinet-courier",
+      "sample": "({title:document.querySelector('#title').innerText,goal:document.querySelector('#goal').innerText,renderer:document.querySelector('#scene canvas')?.dataset.renderer||null,family:document.querySelector('#viewport').dataset.family,images:[...document.querySelectorAll('#scene img')].map(i=>({ready:i.complete&&i.naturalWidth>0})),width:document.querySelector('#viewport').clientWidth,height:document.querySelector('#viewport').clientHeight})"
+    },
+    {
+      "op": "click",
+      "target": "#back"
+    },
+    {
+      "op": "click",
+      "target": "[data-game=\"farm\"]"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#viewport').dataset.cabinet==='farm' && document.querySelector('#scene').childElementCount>0"
+    },
+    {
+      "op": "wait",
+      "ms": 550
+    },
+    {
+      "op": "click",
+      "target": "#action"
+    },
+    {
+      "op": "wait",
+      "ms": 150
+    },
+    {
+      "op": "checkpoint",
+      "name": "cabinet-farm",
+      "sample": "({title:document.querySelector('#title').innerText,goal:document.querySelector('#goal').innerText,renderer:document.querySelector('#scene canvas')?.dataset.renderer||null,family:document.querySelector('#viewport').dataset.family,images:[...document.querySelectorAll('#scene img')].map(i=>({ready:i.complete&&i.naturalWidth>0})),width:document.querySelector('#viewport').clientWidth,height:document.querySelector('#viewport').clientHeight})"
+    },
+    {
+      "op": "click",
+      "target": "#back"
+    },
+    {
+      "op": "click",
+      "target": "[data-game=\"archive\"]"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#viewport').dataset.cabinet==='archive' && document.querySelector('#scene').childElementCount>0"
+    },
+    {
+      "op": "wait",
+      "ms": 550
+    },
+    {
+      "op": "click",
+      "target": "[data-key=\"ArrowRight\"]"
+    },
+    {
+      "op": "wait",
+      "ms": 150
+    },
+    {
+      "op": "checkpoint",
+      "name": "cabinet-archive",
+      "sample": "({title:document.querySelector('#title').innerText,goal:document.querySelector('#goal').innerText,renderer:document.querySelector('#scene canvas')?.dataset.renderer||null,family:document.querySelector('#viewport').dataset.family,images:[...document.querySelectorAll('#scene img')].map(i=>({ready:i.complete&&i.naturalWidth>0})),width:document.querySelector('#viewport').clientWidth,height:document.querySelector('#viewport').clientHeight})"
+    },
+    {
+      "op": "click",
+      "target": "#back"
+    },
+    {
+      "op": "click",
+      "target": "[data-game=\"knight\"]"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#viewport').dataset.cabinet==='knight' && document.querySelector('#scene').childElementCount>0"
+    },
+    {
+      "op": "wait",
+      "ms": 550
+    },
+    {
+      "op": "click",
+      "target": "[data-cell=\"1,2\"]"
+    },
+    {
+      "op": "wait",
+      "ms": 150
+    },
+    {
+      "op": "checkpoint",
+      "name": "cabinet-knight",
+      "sample": "({title:document.querySelector('#title').innerText,goal:document.querySelector('#goal').innerText,renderer:document.querySelector('#scene canvas')?.dataset.renderer||null,family:document.querySelector('#viewport').dataset.family,images:[...document.querySelectorAll('#scene img')].map(i=>({ready:i.complete&&i.naturalWidth>0})),width:document.querySelector('#viewport').clientWidth,height:document.querySelector('#viewport').clientHeight})"
+    },
+    {
+      "op": "click",
+      "target": "#back"
+    },
+    {
+      "op": "click",
+      "target": "[data-game=\"ramp\"]"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#viewport').dataset.cabinet==='ramp' && document.querySelector('#scene').childElementCount>0"
+    },
+    {
+      "op": "wait",
+      "ms": 550
+    },
+    {
+      "op": "hold",
+      "key": "Space",
+      "ms": 300
+    },
+    {
+      "op": "wait",
+      "ms": 150
+    },
+    {
+      "op": "checkpoint",
+      "name": "cabinet-ramp",
+      "sample": "({title:document.querySelector('#title').innerText,goal:document.querySelector('#goal').innerText,renderer:document.querySelector('#scene canvas')?.dataset.renderer||null,family:document.querySelector('#viewport').dataset.family,images:[...document.querySelectorAll('#scene img')].map(i=>({ready:i.complete&&i.naturalWidth>0})),width:document.querySelector('#viewport').clientWidth,height:document.querySelector('#viewport').clientHeight})"
+    },
+    {
+      "op": "click",
+      "target": "#back"
+    },
+    {
+      "op": "click",
+      "target": "[data-game=\"skate\"]"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#viewport').dataset.cabinet==='skate' && document.querySelector('#scene').childElementCount>0"
+    },
+    {
+      "op": "wait",
+      "ms": 550
+    },
+    {
+      "op": "click",
+      "target": "#action"
+    },
+    {
+      "op": "wait",
+      "ms": 150
+    },
+    {
+      "op": "checkpoint",
+      "name": "cabinet-skate",
+      "sample": "({title:document.querySelector('#title').innerText,goal:document.querySelector('#goal').innerText,renderer:document.querySelector('#scene canvas')?.dataset.renderer||null,family:document.querySelector('#viewport').dataset.family,images:[...document.querySelectorAll('#scene img')].map(i=>({ready:i.complete&&i.naturalWidth>0})),width:document.querySelector('#viewport').clientWidth,height:document.querySelector('#viewport').clientHeight})"
+    },
+    {
+      "op": "click",
+      "target": "#back"
+    },
+    {
+      "op": "click",
+      "target": "[data-game=\"slalom\"]"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#viewport').dataset.cabinet==='slalom' && document.querySelector('#scene').childElementCount>0"
+    },
+    {
+      "op": "wait",
+      "ms": 550
+    },
+    {
+      "op": "hold",
+      "key": "ArrowRight",
+      "ms": 300
+    },
+    {
+      "op": "wait",
+      "ms": 150
+    },
+    {
+      "op": "checkpoint",
+      "name": "cabinet-slalom",
+      "sample": "({title:document.querySelector('#title').innerText,goal:document.querySelector('#goal').innerText,renderer:document.querySelector('#scene canvas')?.dataset.renderer||null,family:document.querySelector('#viewport').dataset.family,images:[...document.querySelectorAll('#scene img')].map(i=>({ready:i.complete&&i.naturalWidth>0})),width:document.querySelector('#viewport').clientWidth,height:document.querySelector('#viewport').clientHeight})"
+    },
+    {
+      "op": "click",
+      "target": "#back"
+    },
+    {
+      "op": "click",
+      "target": "[data-game=\"balance\"]"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#viewport').dataset.cabinet==='balance' && document.querySelector('#scene').childElementCount>0"
+    },
+    {
+      "op": "wait",
+      "ms": 550
+    },
+    {
+      "op": "hold",
+      "key": "ArrowRight",
+      "ms": 250
+    },
+    {
+      "op": "wait",
+      "ms": 150
+    },
+    {
+      "op": "checkpoint",
+      "name": "cabinet-balance",
+      "sample": "({title:document.querySelector('#title').innerText,goal:document.querySelector('#goal').innerText,renderer:document.querySelector('#scene canvas')?.dataset.renderer||null,family:document.querySelector('#viewport').dataset.family,images:[...document.querySelectorAll('#scene img')].map(i=>({ready:i.complete&&i.naturalWidth>0})),width:document.querySelector('#viewport').clientWidth,height:document.querySelector('#viewport').clientHeight})"
+    },
+    {
+      "op": "click",
+      "target": "#back"
+    },
+    {
+      "op": "click",
+      "target": "[data-game=\"garage\"]"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#viewport').dataset.cabinet==='garage' && document.querySelector('#scene').childElementCount>0"
+    },
+    {
+      "op": "wait",
+      "ms": 550
+    },
+    {
+      "op": "click",
+      "target": "#scene > button"
+    },
+    {
+      "op": "wait",
+      "ms": 150
+    },
+    {
+      "op": "checkpoint",
+      "name": "cabinet-garage",
+      "sample": "({title:document.querySelector('#title').innerText,goal:document.querySelector('#goal').innerText,renderer:document.querySelector('#scene canvas')?.dataset.renderer||null,family:document.querySelector('#viewport').dataset.family,images:[...document.querySelectorAll('#scene img')].map(i=>({ready:i.complete&&i.naturalWidth>0})),width:document.querySelector('#viewport').clientWidth,height:document.querySelector('#viewport').clientHeight})"
+    },
+    {
+      "op": "click",
+      "target": "#back"
+    },
+    {
+      "op": "click",
+      "target": "[data-game=\"vault\"]"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#viewport').dataset.cabinet==='vault' && document.querySelector('#scene').childElementCount>0"
+    },
+    {
+      "op": "wait",
+      "ms": 550
+    },
+    {
+      "op": "click",
+      "target": "[data-key=\"ArrowRight\"]"
+    },
+    {
+      "op": "wait",
+      "ms": 150
+    },
+    {
+      "op": "checkpoint",
+      "name": "cabinet-vault",
+      "sample": "({title:document.querySelector('#title').innerText,goal:document.querySelector('#goal').innerText,renderer:document.querySelector('#scene canvas')?.dataset.renderer||null,family:document.querySelector('#viewport').dataset.family,images:[...document.querySelectorAll('#scene img')].map(i=>({ready:i.complete&&i.naturalWidth>0})),width:document.querySelector('#viewport').clientWidth,height:document.querySelector('#viewport').clientHeight})"
+    },
+    {
+      "op": "click",
+      "target": "#back"
+    },
+    {
+      "op": "click",
+      "target": "[data-game=\"warehouse\"]"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#viewport').dataset.cabinet==='warehouse' && document.querySelector('#scene').childElementCount>0"
+    },
+    {
+      "op": "wait",
+      "ms": 550
+    },
+    {
+      "op": "click",
+      "target": "[data-key=\"ArrowRight\"]"
+    },
+    {
+      "op": "wait",
+      "ms": 150
+    },
+    {
+      "op": "checkpoint",
+      "name": "cabinet-warehouse",
+      "sample": "({title:document.querySelector('#title').innerText,goal:document.querySelector('#goal').innerText,renderer:document.querySelector('#scene canvas')?.dataset.renderer||null,family:document.querySelector('#viewport').dataset.family,images:[...document.querySelectorAll('#scene img')].map(i=>({ready:i.complete&&i.naturalWidth>0})),width:document.querySelector('#viewport').clientWidth,height:document.querySelector('#viewport').clientHeight})"
+    },
+    {
+      "op": "click",
+      "target": "#back"
+    },
+    {
+      "op": "click",
+      "target": "[data-game=\"highway\"]"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#viewport').dataset.cabinet==='highway' && document.querySelector('#scene').childElementCount>0"
+    },
+    {
+      "op": "wait",
+      "ms": 550
+    },
+    {
+      "op": "click",
+      "target": "[data-key=\"ArrowLeft\"]"
+    },
+    {
+      "op": "wait",
+      "ms": 150
+    },
+    {
+      "op": "checkpoint",
+      "name": "cabinet-highway",
+      "sample": "({title:document.querySelector('#title').innerText,goal:document.querySelector('#goal').innerText,renderer:document.querySelector('#scene canvas')?.dataset.renderer||null,family:document.querySelector('#viewport').dataset.family,images:[...document.querySelectorAll('#scene img')].map(i=>({ready:i.complete&&i.naturalWidth>0})),width:document.querySelector('#viewport').clientWidth,height:document.querySelector('#viewport').clientHeight})"
+    },
+    {
+      "op": "click",
+      "target": "#back"
+    },
+    {
+      "op": "click",
+      "target": "[data-game=\"orchard\"]"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#viewport').dataset.cabinet==='orchard' && document.querySelector('#scene').childElementCount>0"
+    },
+    {
+      "op": "wait",
+      "ms": 550
+    },
+    {
+      "op": "hold",
+      "key": "ArrowLeft",
+      "ms": 250
+    },
+    {
+      "op": "wait",
+      "ms": 150
+    },
+    {
+      "op": "checkpoint",
+      "name": "cabinet-orchard",
+      "sample": "({title:document.querySelector('#title').innerText,goal:document.querySelector('#goal').innerText,renderer:document.querySelector('#scene canvas')?.dataset.renderer||null,family:document.querySelector('#viewport').dataset.family,images:[...document.querySelectorAll('#scene img')].map(i=>({ready:i.complete&&i.naturalWidth>0})),width:document.querySelector('#viewport').clientWidth,height:document.querySelector('#viewport').clientHeight})"
+    },
+    {
+      "op": "click",
+      "target": "#back"
+    },
+    {
+      "op": "click",
+      "target": "[data-game=\"orbit\"]"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#viewport').dataset.cabinet==='orbit' && document.querySelector('#scene').childElementCount>0"
+    },
+    {
+      "op": "wait",
+      "ms": 550
+    },
+    {
+      "op": "hold",
+      "key": "ArrowUp",
+      "ms": 250
+    },
+    {
+      "op": "wait",
+      "ms": 150
+    },
+    {
+      "op": "checkpoint",
+      "name": "cabinet-orbit",
+      "sample": "({title:document.querySelector('#title').innerText,goal:document.querySelector('#goal').innerText,renderer:document.querySelector('#scene canvas')?.dataset.renderer||null,family:document.querySelector('#viewport').dataset.family,images:[...document.querySelectorAll('#scene img')].map(i=>({ready:i.complete&&i.naturalWidth>0})),width:document.querySelector('#viewport').clientWidth,height:document.querySelector('#viewport').clientHeight})"
+    },
+    {
+      "op": "click",
+      "target": "#back"
+    },
+    {
+      "op": "click",
+      "target": "[data-game=\"seeker\"]"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#viewport').dataset.cabinet==='seeker' && document.querySelector('#scene').childElementCount>0"
+    },
+    {
+      "op": "wait",
+      "ms": 550
+    },
+    {
+      "op": "click",
+      "target": "[data-key=\"ArrowUp\"]"
+    },
+    {
+      "op": "wait",
+      "ms": 150
+    },
+    {
+      "op": "checkpoint",
+      "name": "cabinet-seeker",
+      "sample": "({title:document.querySelector('#title').innerText,goal:document.querySelector('#goal').innerText,renderer:document.querySelector('#scene canvas')?.dataset.renderer||null,family:document.querySelector('#viewport').dataset.family,images:[...document.querySelectorAll('#scene img')].map(i=>({ready:i.complete&&i.naturalWidth>0})),width:document.querySelector('#viewport').clientWidth,height:document.querySelector('#viewport').clientHeight})"
+    },
+    {
+      "op": "click",
+      "target": "#back"
+    },
+    {
+      "op": "click",
+      "target": "[data-game=\"pairs\"]"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#viewport').dataset.cabinet==='pairs' && document.querySelector('#scene').childElementCount>0"
+    },
+    {
+      "op": "wait",
+      "ms": 550
+    },
+    {
+      "op": "click",
+      "target": ".cardgrid button:first-child"
+    },
+    {
+      "op": "wait",
+      "ms": 150
+    },
+    {
+      "op": "checkpoint",
+      "name": "cabinet-pairs",
+      "sample": "({title:document.querySelector('#title').innerText,goal:document.querySelector('#goal').innerText,renderer:document.querySelector('#scene canvas')?.dataset.renderer||null,family:document.querySelector('#viewport').dataset.family,images:[...document.querySelectorAll('#scene img')].map(i=>({ready:i.complete&&i.naturalWidth>0})),width:document.querySelector('#viewport').clientWidth,height:document.querySelector('#viewport').clientHeight})"
+    },
+    {
+      "op": "click",
+      "target": "#back"
+    },
+    {
+      "op": "click",
+      "target": "[data-game=\"alchemy\"]"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#viewport').dataset.cabinet==='alchemy' && document.querySelector('#scene').childElementCount>0"
+    },
+    {
+      "op": "wait",
+      "ms": 550
+    },
+    {
+      "op": "wait",
+      "ms": 300
+    },
+    {
+      "op": "wait",
+      "ms": 150
+    },
+    {
+      "op": "checkpoint",
+      "name": "cabinet-alchemy",
+      "sample": "({title:document.querySelector('#title').innerText,goal:document.querySelector('#goal').innerText,renderer:document.querySelector('#scene canvas')?.dataset.renderer||null,family:document.querySelector('#viewport').dataset.family,images:[...document.querySelectorAll('#scene img')].map(i=>({ready:i.complete&&i.naturalWidth>0})),width:document.querySelector('#viewport').clientWidth,height:document.querySelector('#viewport').clientHeight})"
+    },
+    {
+      "op": "click",
+      "target": "#back"
+    },
+    {
       "op": "click",
       "target": "[data-game=dungeon]"
     },

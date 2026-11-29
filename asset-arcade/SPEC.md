@@ -13,3 +13,7 @@ Maintain all twenty existing cabinets and their objectives, input paths, score a
 
 - REQ-07: Signal Lock implements eight timed rounds with one correct reticle per board, fault penalties, three-fault defeat, keyboard/touch, restart and score persistence.
 - REQ-08: Shelf shows source and saved best scores, supports multi-keyword search, and retains locally chosen volume.
+
+- REQ-09: Keep all 20 cabinets with consistent neutral shell, family filter, readable metadata and contextual control layout; preserve cabinet-native rendering rather than enforce a single medium.
+- REQ-10: Use perspective-matched dungeon character art with registered foot placement and directional motion; retain distinct retro and non-retro texture sampling.
+- REQ-11: Capture each actual cabinet on desktop and mobile emulation and replay the dedicated profile; report failures, missing baselines and physical-device limitations.

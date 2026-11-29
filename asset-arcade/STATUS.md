@@ -1,3 +1,13 @@
+# Status — v0.7.0-dev
+
+Design harmony implementation: all twenty existing cabinets retained; seven presentation families and combined family/text filtering; neutral common shell, consistent cover framing, per-cabinet aspect ratio, horizontal-only controls where appropriate, 3D texture sampling separated by retro style. Gatekeeper and Dungeon Courier use a matching directional dungeon actor atlas and ground shadow. Existing covers retained pending owner approval of actual gameplay replacements. No claim of corrected all-cabinet artwork or skeletal contact quality without rendered review.
+
+Drive-first: scanned the complete 886-entry / 145-category manifest, reviewed catalog and rules; screened 2D/3D, isometric, pixel, UI, vehicle, animation, shader and sound candidates. Downloaded matching dungeon and miniature bases archives, verified both against manifest, inspected CC0 licenses and original character PNGs. Matching actor derivative integrated; bases not used. Other asset families retained. No private locators published.
+
+Evidence correction: archived shared CI run 46290892648 includes GINPUT and GROOVE only, not Asset Arcade; the preceding status claim of Asset Arcade profile/replay success is not supported by that artifact. The dedicated wrapper was not invoked by shared CI. This revision explicitly runs the wrapper for desktop/touch and desktop replay, adds all-cabinet capture checkpoints, and preserves the prior outcome tests. New CI execution and actual live deployment must be verified independently. Local git network and browser source transfer unavailable in this environment. No visual certification, full playthrough or physical-device claim.
+
+## Prior records (historical claims; see evidence correction above)
+
 # Status — v0.6.0-dev
 
 Adds Signal Lock and preserves the preceding 19 cabinets. Shelf source/score display, multi-keyword search and volume persistence implemented; Impulse Table ignores unpaired pointer releases. Shared playtest and separate smoke profiles extended for eight locks, a fault, restart and completion; Shared CI run 46290892648 completed successfully, including the Signal Lock profile and replay. Initial catalog smoke failed on a missing innerText() invocation in the test itself; corrected in this follow-up. Local isolated browser navigation was blocked by the environment (file and loopback), so no local browser result is claimed. Pages deployment run 46290892491 completed successfully. Prior shared playtest run 46287993834 passed for v0.5 and Pages run 46287992990 succeeded. Catalog-wide CI has a pre-existing Engine Playground failure; unrelated code not modified.

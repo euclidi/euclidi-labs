@@ -12,3 +12,6 @@ Impulse Table demonstrates actual CC0 prototype textures and mass-dependent cont
 
 ## v0.6
 Signal Lock demonstrates three authentic optical reticle PNGs in eight timed symbol-discrimination rounds. Wrong locks cost three seconds, and three faults lose the game. The shelf now exposes source packs and local best scores; search matches multiple keywords; master volume persists locally. All earlier cabinets are retained.
+
+## v0.7 design pass
+Seven filterable presentation families, neutral cabinet shell, consistent cover framing, family-specific viewport proportions and contextual controls. Gatekeeper and Dungeon Courier use a matching original CC0 dungeon character derivative with directional idle/run frames and ground shadows. Non-retro 3D textures use linear sampling; PSX retains nearest-neighbor. Dedicated capture suite opens all twenty cabinets on desktop and touch, with interaction samples and the existing outcome tests. Gameplay preview replacement requires approved real captures.

@@ -2,7 +2,7 @@
   "id": 8,
   "title": "ASSET ARCADE",
   "category": "Research",
-  "version": "0.6.0-dev",
+  "version": "0.7.0-dev",
   "description": "Twenty playable asset demonstrations across pixel art, isometric environments, 3D animation, physics and audio.",
   "color": "#303030",
   "ink": "#dedede"
