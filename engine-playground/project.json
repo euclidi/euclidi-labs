@@ -2,8 +2,8 @@
   "id": 3,
   "title": "ENGINE PLAYGROUND",
   "category": "Research",
-  "version": "0.2.0-dev",
-  "description": "Multi-engine experiment library: 33 authored concepts, 34 runtime variants, comparison tools and a transparent 72-concept registry.",
+  "version": "0.5.0-dev",
+  "description": "Multi-engine experiment library: 55 authored concepts, 66 runtime variants, matched arcade renderer comparisons and a transparent 74-concept registry.",
   "color": "#303030",
   "ink": "#dedede"
 }
