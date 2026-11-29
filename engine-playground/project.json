@@ -2,8 +2,8 @@
   "id": 3,
   "title": "ENGINE PLAYGROUND",
   "category": "Research",
-  "version": "0.6.0-dev",
-  "description": "Multi-engine experiment library: 57 authored concepts, 69 runtime variants, independent C/WASM Snake and a 74-concept registry.",
+  "version": "0.7.0-dev",
+  "description": "Multi-engine experiment library: 58 authored concepts, 73 runtime variants, native CPU/GPU particle comparisons and a 74-concept registry.",
   "color": "#303030",
   "ink": "#dedede"
 }
