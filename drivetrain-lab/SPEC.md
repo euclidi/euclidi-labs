@@ -1,0 +1,3 @@
+# Approved scope
+
+2026-11-29: Three.js procedural CAD-style geometry, deterministic engine/clutch/gearbox solver, mechanical fidelity prioritized; no external model dependency. Generic inline-four, 5MT RWD. Fixed 1 ms time step; 30/34 primary pair and 64-tooth sum forward pairs, direct fourth, reverse idler. Explicit clutch slip, torque curve, rolling resistance, braking, stall, shift rejection and synchronization. Interactive orbit, section/explode, gear gate, throttle/clutch/brake, controller and touch, optional synthesized audio. Not a production transmission certification or tooth-contact FEA. Acceptance: numerical checks, actual browser launch and driver actions, visual inspection, catalog and deployment verification.

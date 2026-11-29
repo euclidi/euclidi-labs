@@ -1,0 +1,9 @@
+{
+  "id": 11,
+  "title": "DRIVETRAIN LAB",
+  "category": "Simulation",
+  "version": "0.1.0-dev",
+  "description": "Procedural 3D inline-four, friction clutch, five-speed constant-mesh gearbox and interactive shift controls.",
+  "color": "#303030",
+  "ink": "#dedede"
+}
