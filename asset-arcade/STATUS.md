@@ -1,3 +1,10 @@
+# Status — v0.6.0-dev
+
+Adds Signal Lock and preserves the preceding 19 cabinets. Shelf source/score display, multi-keyword search and volume persistence implemented; Impulse Table ignores unpaired pointer releases. Shared playtest and separate smoke profiles extended for eight locks, a fault, restart and completion; CI pending at commit time. Prior shared playtest run 46287993834 passed for v0.5 and Pages run 46287992990 succeeded. Catalog-wide CI has a pre-existing Engine Playground failure; unrelated code not modified.
+
+Drive-first: read catalog, README and hard rules; inspected the full 886-entry / 145-category manifest and filtered all creature, animation, combat, music and shader candidates. Retrieved 32rogues and ROCKY THE CHICKEN archives and read their licenses: redistribution forbidden, 32rogues additionally prohibits generative-AI project use. Both excluded. Retrieved Crosshair Pack; SHA-256 matches master index, inspected original PNGs and explicit CC0 license. Three original 64px PNGs embedded in Signal Lock; no private locators or restricted art published. Shader/music, animal animation, advanced combat and third-party solver scope remain open. Browser results for this revision are not claimed before CI completes.
+
+## v0.5 record
 # Status — v0.5.0-dev
 
 Adds Impulse Table; retains the original 18 cabinet implementations. The new cabinet module was exercised in a local isolated Chromium fixture: first target via Space, second and third via pointer aim, all three captured, no page errors. The committed module adjusts the score formula to start at zero and awards unused shots after completion; full integrated CI verification is pending. Extended shared profile checks opening the nineteenth cabinet, firing via actual input, scoring the first target, pause/resume and restart. No hardware rendering or full playthrough coverage of all cabinets is claimed.

@@ -1,6 +1,6 @@
 {
   "route": "asset-arcade/",
-  "ready": "document.querySelectorAll('.cabinet').length===19",
+  "ready": "document.querySelectorAll('.cabinet').length===20",
   "steps": [
     {
       "op": "click",
@@ -173,6 +173,93 @@
       "op": "checkpoint",
       "name": "impulse-restarted",
       "sample": "document.querySelector('#goal').innerText"
+    },
+    {
+      "op": "click",
+      "target": "#back"
+    },
+    {
+      "op": "fill",
+      "target": "#cabinet-search",
+      "value": "crosshair calibration"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#cabinet-count').innerText==='1 cabinets'"
+    },
+    {
+      "op": "click",
+      "target": "[data-game=signal]"
+    },
+    {
+      "op": "checkpoint",
+      "name": "signal-ready",
+      "sample": "document.querySelector('#goal').innerText"
+    },
+    {
+      "op": "click",
+      "target": ".signal-cell[data-signal-symbol=dot]:nth-child(1)"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#goal').innerText.includes('FAULTS 1/3')"
+    },
+    {
+      "op": "click",
+      "target": "#restart"
+    },
+    {
+      "op": "click",
+      "target": "#action"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#goal').innerText.includes('LOCKS 1/8')"
+    },
+    {
+      "op": "click",
+      "target": ".signal-cell[data-signal-symbol=dot]"
+    },
+    {
+      "op": "click",
+      "target": ".signal-cell[data-signal-symbol=brackets]"
+    },
+    {
+      "op": "click",
+      "target": ".signal-cell[data-signal-symbol=plus]"
+    },
+    {
+      "op": "click",
+      "target": ".signal-cell[data-signal-symbol=brackets]"
+    },
+    {
+      "op": "click",
+      "target": ".signal-cell[data-signal-symbol=dot]"
+    },
+    {
+      "op": "click",
+      "target": ".signal-cell[data-signal-symbol=plus]"
+    },
+    {
+      "op": "click",
+      "target": ".signal-cell[data-signal-symbol=brackets]"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#messageTitle').innerText==='Cabinet cleared' && document.querySelector('#goal').innerText.includes('LOCKS 8/8')"
+    },
+    {
+      "op": "checkpoint",
+      "name": "signal-cleared",
+      "sample": "document.querySelector('#goal').innerText"
+    },
+    {
+      "op": "click",
+      "target": "#back"
+    },
+    {
+      "op": "expect",
+      "js": "Number(document.querySelector('[data-game=signal] .cabinet-best').innerText.split(' ')[1])>=1200"
     }
   ]
 }
