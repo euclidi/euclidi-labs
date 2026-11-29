@@ -1,6 +1,6 @@
 {
   "route": "asset-arcade/",
-  "ready": "document.querySelectorAll('.cabinet').length===18",
+  "ready": "document.querySelectorAll('.cabinet').length===19",
   "steps": [
     {
       "op": "click",
@@ -111,6 +111,67 @@
     {
       "op": "checkpoint",
       "name": "knight-completed",
+      "sample": "document.querySelector('#goal').innerText"
+    },
+    {
+      "op": "click",
+      "target": "#back"
+    },
+    {
+      "op": "fill",
+      "target": "#cabinet-search",
+      "value": "prototype textures"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#cabinet-count').innerText==='1 cabinets'"
+    },
+    {
+      "op": "click",
+      "target": "[data-game=impulse]"
+    },
+    {
+      "op": "checkpoint",
+      "name": "impulse-ready",
+      "sample": "document.querySelector('#goal').innerText"
+    },
+    {
+      "op": "click",
+      "target": "#action"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#goal').innerText.includes('TARGETS 1/3')",
+      "timeout": 15000
+    },
+    {
+      "op": "checkpoint",
+      "name": "impulse-contact-scored",
+      "sample": "document.querySelector('#goal').innerText"
+    },
+    {
+      "op": "click",
+      "target": "#pause"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#messageTitle').innerText==='Paused'"
+    },
+    {
+      "op": "click",
+      "target": "#again"
+    },
+    {
+      "op": "click",
+      "target": "#restart"
+    },
+    {
+      "op": "expect",
+      "js": "document.querySelector('#goal').innerText.includes('TARGETS 0/3') && document.querySelector('#goal').innerText.includes('SHOTS 0/6')"
+    },
+    {
+      "op": "checkpoint",
+      "name": "impulse-restarted",
       "sample": "document.querySelector('#goal').innerText"
     }
   ]

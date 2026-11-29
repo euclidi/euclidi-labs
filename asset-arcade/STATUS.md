@@ -1,3 +1,10 @@
+# Status — v0.5.0-dev
+
+Adds Impulse Table; retains the original 18 cabinet implementations. The new cabinet module was exercised in a local isolated Chromium fixture: first target via Space, second and third via pointer aim, all three captured, no page errors. The committed module adjusts the score formula to start at zero and awards unused shots after completion; full integrated CI verification is pending. Extended shared profile checks opening the nineteenth cabinet, firing via actual input, scoring the first target, pause/resume and restart. No hardware rendering or full playthrough coverage of all cabinets is claimed.
+
+Drive-first audit: catalog and workflow documents inspected; manifest reports 886 assets across 145 categories. Two archives retrieved and locally SHA-256 matched. Kenney Prototype Textures 1.0 includes explicit CC0 and its dark grid texture was resized to 128 px for the board; fishing_free.zip explicitly forbids redistribution, including modifications, and was excluded. No private locators published. Advanced third-party physics engines, animal rigs, combat, shader/music scope, full master-library coverage and subjective/hardware QA remain incomplete.
+
+## Previous v0.4 baseline
 # Status — v0.4.0-dev
 
 Local final private and public editions passed 28/28 checks each in headless Chromium: ten original 2D checks, six 3D/audio checks, seven previous expansion checks, five new checks. Gatekeeper, Warehouse and Knight Quest completed in scripted input tests; other cabinets received selected interaction coverage, not certified full playthroughs. Public build Git blob: `e699797aba041b7b174694e9279a38ef367600f8`. Software rendering fallback was used in the constrained local environment; hardware WebGL, mobile hardware performance, subjective visual quality and full playthroughs are not certified. CI and live Pages verification must be checked independently after this commit. Public art substitutions are recorded in ASSETS.md; all original private artwork remains outside the public repo. External package dependency resolution remains limited by local network access; no unverified physics engine claims.

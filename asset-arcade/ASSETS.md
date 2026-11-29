@@ -14,3 +14,5 @@ Public build integrates selected derivatives from the following source packs. Ke
 - 0x72 16x16+ Robot Tileset — original robot idle/walk sprites cropped; jump and sword swing frames adapted for the platformer.
 
 Public-only equivalents: original generated pixel planets and Kenney asteroid tiles replace Norma 2D art; 0x72 robot replaces the private Hooded Seeker; Kenney skater replaces the private mannequin; original synthesized game feedback replaces JDSherbert sounds. Private files and restricted render captures are not included. Credit Kenney (https://kenney.nl), GGBotNet and 0x72. CC0: https://creativecommons.org/publicdomain/zero/1.0/.
+
+- Kenney Prototype Textures 1.0 — `PNG/Dark/texture_01.png` resized to 128×128, embedded on Impulse Table playing surface. Archive SHA-256 `a1d3e0ea60194b3fc3cc95b9d296af6551e879eef8a9497c914cc85705326cb6`; verified against master index; included License.txt declares CC0. Source: https://kenney.nl/assets/prototype-textures . Fishing pack excluded from public builds because its license prohibits redistribution, even after modification.
