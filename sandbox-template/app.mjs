@@ -1,6 +1,6 @@
 import {clock,clampNumber} from './core.mjs';
 import {radial,stickAxes} from '../ginput/core.mjs';
-import {experiment} from './experiment.mjs';
+import {experiment} from './experiment.mjs?v=021';
 const $=id=>document.getElementById(id), keys=new Set(),timer=clock();let backend,paused=false,mode='first',selected=null,padButtons=[],last=0,frame=0,frames=0,avg=0,drag=null,alive=true;let panelOpen=false,dockOpen=false,uiUntil=0,walkUntil=0;
 const num=(id,min,max,fallback)=>clampNumber($(id).value,min,max,fallback);
 const settings=()=>({width:num('width',6,60,20),depth:num('depth',6,60,20),height:num('height',4,20,8)});
@@ -14,7 +14,7 @@ function setPanel(open){panelOpen=open;$('inspector').inert=!open;$('inspector')
 function setDock(open){dockOpen=open;document.querySelector('footer').inert=!open;document.querySelector('footer').setAttribute('aria-hidden',String(!open));$('dock').setAttribute('aria-expanded',String(open));document.body.classList.toggle('dock-open',open);if(open)uiUntil=performance.now()+5000}
 function setMode(next){mode=next;$('camera').value=next;$('viewMode').textContent=next==='first'?'Walk':next==='free'?'Spectator':'Orbit';document.body.dataset.mode=next;backend.resetCamera(next);if(document.pointerLockElement)document.exitPointerLock();$('hint').textContent=next==='first'?'Click to capture mouse · WASD walk · V spectator · Tab tools':next==='free'?'WASD fly · Q/E descend/ascend · V walk':'Drag to orbit · scroll or pinch to zoom · V walk';uiUntil=performance.now()+4000}
 function toggleMode(){setMode(mode==='first'?'free':'first')}
-async function start(){const {createBackend}=await import('./backend.mjs');backend=await createBackend($('viewport'));$('title').textContent=experiment.title;$('version').textContent=experiment.version;$('loading').hidden=true;
+async function start(){const {createBackend}=await import('./backend.mjs?v=021');backend=await createBackend($('viewport'));$('title').textContent=experiment.title;$('version').textContent=experiment.version;$('loading').hidden=true;
  setPanel(false);setDock(false);setMode('first');$('panel').onclick=()=>{if(document.pointerLockElement)document.exitPointerLock();setPanel(!panelOpen)};$('closePanel').onclick=()=>setPanel(false);$('dock').onclick=()=>{if(document.pointerLockElement)document.exitPointerLock();setDock(!dockOpen)};$('viewMode').onclick=toggleMode;
  $('preset').onchange=()=>{if($('preset').value!=='custom'){const [w,d,h]=$('preset').value.split(',');$('width').value=w;$('depth').value=d;$('height').value=h;reset()}};for(const id of ['width','depth','height'])$(id).addEventListener('input',()=>$('preset').value='custom');
  for(const el of [document.querySelector('header'),document.querySelector('footer'),$('inspector')]){el.addEventListener('pointerdown',()=>{uiUntil=performance.now()+5000});el.addEventListener('focusin',()=>{uiUntil=performance.now()+5000})}

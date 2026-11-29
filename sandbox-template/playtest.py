@@ -5,7 +5,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"shared"/"playtest"))
 import run
 run.PROFILES.clear()
 run.PROFILES["sandbox-template"]={"route":"sandbox-template/","ready":"typeof window.sandboxAudit==='function'","steps":[
-{"op":"expect","js":"window.sandboxAudit().mode==='first' && window.sandboxAudit().walkCollider && window.sandboxAudit().visibleFaces===6 && window.sandboxAudit().objects.length===0"},
+{"op":"expect","js":"window.sandboxAudit().mode==='first' && window.sandboxAudit().walkCollider && window.sandboxAudit().visibleFaces===6 && window.sandboxAudit().objects.length===0 && window.sandboxAudit().roomMaterials===1 && !window.sandboxAudit().roomTextured && window.sandboxAudit().pointLights===0 && !window.sandboxAudit().gridVisible"},
 {"op":"checkpoint","name":"enclosed-walk","sample":"window.sandboxAudit()"},
 {"op":"click","target":"#viewMode"},
 {"op":"expect","js":"window.sandboxAudit().mode==='free' && !window.sandboxAudit().walkCollider"},
