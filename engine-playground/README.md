@@ -21,3 +21,7 @@ Snake and original maze chase each run in three genuine native rendering backend
 ## 0.5 expanded arcade backends
 
 Both reference games now have five genuine renderer paths: native Canvas 2D, DOM/CSS, raw WebGL 2, PixiJS 8.6.6 graphics and Phaser 3.90 graphics. Five selectable palette treatments are available on each. The game rules remain shared; these are renderer comparisons, not independent language implementations. See STATUS for limitations.
+
+## 0.6 independent logic and native exhibits
+
+C/WASM Snake uses compiled independent rules with a Canvas 2D presentation. Rebuild flags are in snake-wasm.mjs. New analytic IK and procedural connected caves use native Canvas 2D without a 3D engine. See STATUS for tests and limitations.
