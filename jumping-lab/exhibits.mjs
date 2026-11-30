@@ -1,0 +1,30 @@
+import {release,touch,finish} from './physics.mjs';
+export const exhibits=[
+{label:'Balance',title:'The still body',time:0,range:[0,.3],eye:[2.0,1.20,2.85],target:[0,.91,0],intro:'Gravity acts downward. A stationary body has equal upward and downward external force. The support geometry changes when weight shifts.',items:[
+['Center of mass','Hip','Mass, not a joint','The approximate weighted segment point changes as the body moves. The reference point-mass curve remains a separate idealization.','Find the projection of the mass estimate relative to the support polygon.'],
+['Ankle stabilizers','L_Calf','Postural control','Soleus and tibialis anterior regulate the ankle moment during small balance corrections.','Compare the shank orientation with the foot.'],
+['Foot arch','L_ToeBase','A compliant structure','Plantar fascia, intrinsic muscles and bones support the longitudinal arch.','The near-floor geometry does not measure arch strain or pressure.']]},
+{label:'Loading',title:'Load before lift',time:.75,range:[.3,.9],eye:[2.75,.96,.65],target:[0,.70,0],intro:'The countermovement starts with unweighting, then brakes the downward velocity before propulsion. Hip and knee flex while the ankle dorsiflexes.',items:[
+['Gluteus maximus','L_Thigh','Hip extension','The posterior hip extensor controls flexion eccentrically on descent and contributes to extension in ascent.','Track the hip angle as the body loads.'],
+['Quadriceps','L_Calf','Knee extension','The anterior thigh extensors act through the patella and patellar tendon; eccentric action helps control descent.','The knee angle closes during loading and opens during propulsion.'],
+['Achilles tendon','L_Foot','Elastic transmission','The tendon transmits calf muscle force. Elastic energy storage depends on tendon strain, not simply ankle angle.','Observe dorsiflexion before heel rise.']]},
+{label:'Power',title:'Three joints, one push',time:1.07,range:[.9,release],eye:[1.9,.95,2.3],target:[0,.82,0],intro:'Hip, knee and ankle extension coordinate to produce a net upward impulse. Arm motion contributes during ground contact. The reference force returns to zero at lift-off.',items:[
+['Hip extensors','L_Thigh','Proximal drive','Gluteus maximus and hamstrings contribute to hip extension; hamstrings also cross the knee.','Watch how the hip and knee extend together.'],
+['Knee extensors','L_Calf','Transfer through the knee','Quadriceps transmit extension moment through the extensor mechanism.','Compare knee angle and reference external power.'],
+['Plantar flexors','L_Foot','Distal push','Soleus and gastrocnemius transmit plantarflexion moment through the Achilles tendon.','Observe rising heel and forefoot support.'],
+['Arm swing','L_Upperarm','Whole-body coordination','Arm motion changes the distribution of segment mass and may assist vertical impulse during ground contact.','Compare the estimated center of mass and pelvis.']]},
+{label:'Foot / toes',title:'The last contact',time:1.08,range:[.9,release],eye:[.48,.29,.78],target:[0,.11,.025],intro:'As heels rise, contact shifts toward the metatarsal heads and toes. Ten separately weighted toe joints receive geometric contact corrections. Individual toe pressure is not inferred.',items:[
+['Heel lift','L_Foot','From full foot to forefoot','Plantarflexion raises the heel as the metatarsophalangeal region becomes the final support.','Inspect the remaining near-floor area.'],
+['Ball of foot','L_ToeBase','Metatarsal heads','The forefoot is the last broad support region; individual loading cannot be inferred from the rig.','The gold samples are actual weighted vertices within 12 mm of the floor.'],
+['Great toe','L_BigToe1','Hallux','The great toe assists forefoot stability and may stay in contact during heel lift.','Observe the independent joint and its nearby vertices.'],
+['Lesser toes','L_MidToe1','Independent digits','Lesser toes assist balance and share support; forces vary by task and anatomy.','Markers show geometric proximity only, not measured pressure.']]},
+{label:'Flight',title:'Gravity takes over',time:1.42,range:[release,touch],eye:[2.0,1.55,2.9],target:[0,1.16,0],intro:'After takeoff, gravity is the principal external vertical force. At 3 m/s launch speed the ideal reference rises 0.459 m above takeoff and returns to the same reference height after 0.612 s.',items:[
+['Takeoff velocity','Hip','Impulse and momentum','Net vertical impulse before lift equals mass times takeoff velocity.','At takeoff the reference ground force is zero.'],
+['Apex','Spine02','Zero speed, not zero acceleration','Vertical velocity is zero at the apex; gravity continues accelerating downward.','Select displacement or velocity to see the ballistic trajectory.'],
+['Tuck','L_Calf','Internal motion','Changing limb posture redistributes mass and can alter rotation, but cannot increase the ballistic whole-body center-of-mass trajectory.','Separate the displayed pose geometry from the idealized trajectory.']]},
+{label:'Landing',title:'Absorb the return',time:1.86,range:[touch,finish],eye:[2.3,.90,1.15],target:[0,.64,0],intro:'Landing removes downward momentum. Longer deceleration generally reduces average net force for the same velocity change. The two reference force curves share momentum change but do not represent two measured performances.',items:[
+['Ankle','L_Foot','Control on return','Plantar flexors help control dorsiflexion after impact.','Track ankle angle through landing.'],
+['Knee','L_Calf','Eccentric braking','Quadriceps help absorb mechanical energy as the knee bends.','Compare negative external reference power with knee flexion.'],
+['Hip','L_Thigh','Hip and trunk coordination','Extensors help control flexion and return the body upright.','Observe hip flexion during braking.'],
+['Stopping time','Hip','Equal momentum change','Both reference stops remove 195 N·s of downward momentum. A shorter brake increases average net force; the peak depends on the chosen profile.','Compare the two reference curves. The original animation stays controlled.']]}
+];

@@ -1,0 +1,9 @@
+{
+  "id": 13,
+  "title": "JUMP",
+  "category": "Biomechanics",
+  "version": "0.2.0-dev",
+  "description": "Six interactive human-motion exhibits; original Adriana 3D requires the existing private model cache.",
+  "color": "#28342e",
+  "ink": "#e9e7e0"
+}
