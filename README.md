@@ -19,6 +19,7 @@ The project index below is generated from registered project manifests.
 - [ECHO](echo/README.md) — 0.8.0-dev · [Spec](echo/SPEC.md) · [Roadmap](echo/ROADMAP.md) · [Status](echo/STATUS.md)
 - [UNIVERSAL SANDBOX](sandbox-template/README.md) — 0.3.1-dev · [Spec](sandbox-template/SPEC.md) · [Roadmap](sandbox-template/ROADMAP.md) · [Status](sandbox-template/STATUS.md)
 - [DRIVETRAIN LAB](drivetrain-lab/README.md) — 0.1.0-dev · [Spec](drivetrain-lab/SPEC.md) · [Roadmap](drivetrain-lab/ROADMAP.md) · [Status](drivetrain-lab/STATUS.md)
+- [FOOT POSE LAB](foot-pose-lab/README.md) — 0.2.2-dev · [Spec](foot-pose-lab/SPEC.md) · [Roadmap](foot-pose-lab/ROADMAP.md) · [Status](foot-pose-lab/STATUS.md)
 <!-- PROJECT INDEX END -->
 
 ## Development

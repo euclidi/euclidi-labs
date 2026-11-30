@@ -1,0 +1,7 @@
+# Foot Pose Lab — 0.2.2-dev
+
+## Current state
+The previous Pages entry was a ZIP import wrapper. It now prefers the existing cached editor and automatically opens a verified local Model Archive candidate if the cached editor is absent or fails. Missing assets are reported without prompting the owner to import or install anything. The canonical route is registered with a manifest and documentation. Existing archive and original package data are not deleted.
+
+## Evidence (2026-11-29)
+Recovered original v0.2.0 conversion from the private ChatGPT file library. Executed `node test.mjs` and `node audit-poses.mjs` against the actual package: eight poses, ten toe names, interpolation, textures and weighted vertex displacement checks passed. Chromium navigation returned ERR_BLOCKED_BY_ADMINISTRATOR; WebGL2 context creation was unavailable. No rendered browser, touch, timeline or recording verification is claimed. The private master Drive search for Adriana returned no matching file; original recovered from Library. Container GitHub network access and binary upload from container to GitHub were unavailable. The original package includes a prior distribution restriction record for model constituents/third-party animations; no private binary was published in this source-only repair. Fresh-browser direct asset delivery remains unresolved. The new launcher smoke test covers empty storage and cached archive routing only, not the actual rig. CI and live deployment require independent confirmation.

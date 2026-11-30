@@ -100,3 +100,5 @@ await import('./skin-studio-smoke.mjs');
 await import('./keyblade-viewer-smoke.mjs');
 
 await import('./asset-arcade-smoke.mjs');
+
+await import('./foot-pose-launch-smoke.mjs');

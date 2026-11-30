@@ -1,0 +1,3 @@
+# Foot Pose Lab
+
+Canonical browser route: https://euclidi.github.io/euclidi-labs/foot-pose-lab/ . The editor uses the existing Adriana conversion (102 joints, 11 meshes and 74,784 triangles) with independent toe posing, full-body joints, camera/photo controls and a keyframe timeline. The saved full editor is preferred; the shared Model Archive is an automatic secondary workspace, not equivalent to the full editor. The current route cannot launch on a fresh browser without a connected model source. No manual installation or package import is the supported delivery workflow. See [status](STATUS.md) for current blockers and verification.

@@ -1,0 +1,9 @@
+{
+  "id": 12,
+  "title": "FOOT POSE LAB",
+  "category": "Tools",
+  "version": "0.2.2-dev",
+  "description": "Articulated character pose and photo editor. Automatically resumes the existing private model or shared archive workspace; fresh-browser asset delivery remains unresolved.",
+  "color": "#303030",
+  "ink": "#dedede"
+}
