@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {tubeFlow,advanceTank,waveStep} from './fluid.mjs';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -6,13 +7,13 @@ import {Reflector} from 'three/addons/objects/Reflector.js';
 import {PointerLockControls} from 'three/addons/controls/PointerLockControls.js';
 const $=id=>document.getElementById(id),view=$('view');
 document.querySelector('header strong').textContent='EQUINE / COOPERATIVE';
-document.querySelector('header .muted').textContent='Establishment · development';
+document.querySelector('header .muted').textContent='Establishment · 0.2 development';
 document.querySelector('#layout').style.gridTemplateColumns='1fr';document.querySelector('#layout').style.gridTemplateRows='1fr';
 document.querySelector('aside').style.display='none';
 document.querySelector('#toolbar').innerHTML='<button id="walk">Enter / mouse look</button><button id="pump">Water: on</button><button id="fluid">Flow test</button><a href="?mode=clinical" style="background:#222527;padding:9px 12px">Clinical wing study</a>';
 $('status').style.maxWidth='min(620px,calc(100% - 24px))';
-const panel=document.createElement('section');panel.style.cssText='position:absolute;right:12px;top:60px;background:#171a18ed;border:1px solid #666b64;padding:14px;width:min(300px,calc(100% - 24px));display:none;color:#e8e9df;z-index:3';
-panel.innerHTML='<strong>REFERENCE FLUID STATION</strong><p>Independent closed-loop test; no biological material.</p><label>Dynamic viscosity <output id="muOut">1.0 mPa·s</output><input id="mu" type="range" min="0" max="3" value="0" step=".01" style="width:100%"></label><p id="flowOut"></p><button id="resetFlow">Reset reference</button><p style="font-size:11px;color:#b7b9b1">Ideal pressure-driven tube model, not a calibrated veterinary assay.</p>';
+const panel=document.createElement('section');panel.style.cssText='position:absolute;right:12px;top:96px;max-height:calc(100% - 160px);overflow:auto;background:#171a18ed;border:1px solid #666b64;padding:14px;width:min(300px,calc(100% - 24px));display:none;color:#e8e9df;z-index:3';
+panel.innerHTML='<strong>REFERENCE FLUID STATION</strong><p>Independent closed-loop test; no biological material.</p><label>Dynamic viscosity <output id="muOut">1.0 mPa·s</output><input id="mu" type="range" min="0" max="3" value="0" step=".01" style="width:100%"></label><p id="flowOut"></p><label>Supply pressure <output id="pressureOut">1200 Pa</output><input id="pressure" type="range" min="0" max="1200" step="50" value="1200" style="width:100%"></label><p id="tankOut"></p><button id="refRun">Pause transfer</button> <button id="resetFlow">Refill / reset</button><p style="font-size:11px;color:#b7b9b1">Ideal pressure-driven tube model, not a calibrated veterinary assay.</p>';
 view.append(panel);$('fluid').onclick=()=>panel.style.display=panel.style.display==='none'?'block':'none';
 const S=new T.Scene();S.background=new T.Color(0xa1afa4);S.fog=new T.FogExp2(0xa1afa4,.018);
 const camera=new T.PerspectiveCamera(65,1,.035,125);camera.position.set(0,1.68,16);
@@ -30,10 +31,18 @@ async function surface(mat,name,repeat){
  try{const res=await fetch('https://api.polyhaven.com/files/'+name);if(!res.ok)throw Error(res.status);const data=await res.json();
  const get=(type)=>{const q=data[type]?.['1k'];return q?.jpg?.url||q?.png?.url||q?.webp?.url};
  const maps=await Promise.all(['diff','nor_gl','rough'].map(async(type)=>{const u=get(type);if(!u)return null;const t=await tx.loadAsync(u);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(repeat,repeat);t.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());if(type==='diff')t.colorSpace=T.SRGBColorSpace;return t}));
- if(!maps[0])throw Error('missing diffuse');mat.map=maps[0];mat.normalMap=maps[1];mat.roughnessMap=maps[2];mat.color.set(0xffffff);mat.needsUpdate=true;loadState[name]='loaded';
+ if(!maps[0])throw Error('missing diffuse');mat.map=maps[0];mat.normalMap=maps[1];mat.roughnessMap=maps[2];mat.bumpMap=null;mat.color.set(0xffffff);mat.needsUpdate=true;loadState[name]='loaded';
  }catch(e){loadState[name]='unavailable';}
 }
-surface(concrete,'concrete_wall_008',1);surface(stone,'concrete_floor_02',2);surface(soil,'brown_mud_leaves_01',3);
+// Authored formwork material is a deliberate architectural finish, not a downloaded scan.
+function architecturalFinish(mat,kind){
+ const n=512,cv=document.createElement('canvas');cv.width=cv.height=n;const ctx=cv.getContext('2d');const im=ctx.createImageData(n,n);
+ let state=1337;const noise=()=>((state=Math.imul(state,1664525)+1013904223|0)>>>0)/4294967296;
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){const i=(y*n+x)*4;const seam=kind==='board'&&y%128<2?-.13:0;const grain=kind==='board'?Math.sin(y*.37+Math.sin(x*.026)*1.6)*.028:0;const broad=Math.sin(x*.025+y*.031)*.035+Math.sin(x*.061-y*.018)*.025;const v=Math.max(0,Math.min(255,195+(seam+grain+broad+(noise()-.5)*.12)*255));im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;}ctx.putImageData(im,0,0);
+ const t=new T.CanvasTexture(cv);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;mat.map=t;mat.bumpMap=t;mat.bumpScale=kind==='board'?.018:.008;mat.needsUpdate=true;
+}
+architecturalFinish(concrete,'board');architecturalFinish(stone,'stone');
+surface(concrete,'concrete_wall_005',1);surface(stone,'concrete_floor_02',2);surface(soil,'brown_mud_03',3);
 const colliders=[];const group=new T.Group();S.add(group);const geoCache=new Map();
 function slab(w,h,d,x,y,z,mat,solid=false,edge=.025){
  const key=[w,h,d,edge].join('/');let g=geoCache.get(key);if(!g){g=new RoundedBoxGeometry(w,h,d,1,Math.min(edge,w/3,h/3,d/3));geoCache.set(key,g)}
@@ -52,7 +61,12 @@ for(let x=-13;x<=13;x+=2)for(let z=-17;z<=20;z+=2){slab(1.98,.028,1.98,x,.013,z,
 run(-14,-2,5);run(2,14,5);run(-14,14,5,1.15,4.2);side(-17,5,-14);side(-17,5,14);run(-14,14,-17);
 slab(29,.55,5,0,4.72,4.1,concrete);slab(29,.42,8,0,4.95,-13,concrete);slab(8,.42,15,-10,4.95,-5,concrete);slab(8,.42,15,10,4.95,-5,concrete);
 for(const x of [-13,-8,-3,3,8,13]){slab(.62,4.7,.72,x,2.35,5.2,concrete,true);for(let y=.65;y<4.5;y+=.86){slab(.63,.012,.73,x,y,5.2,seal)}}
-for(let x=-13;x<14;x+=1.35){slab(.018,4.05,.018,x,2.05,5.18,seal);for(let y=.75;y<4;y+=1.45){const pin=new T.Mesh(new T.CircleGeometry(.026,12),seal);pin.position.set(x+.48,y,5.18);group.add(pin)}}
+for(let x=-13;x<14;x+=1.35){if(Math.abs(x)<2.05)continue;slab(.018,4.05,.018,x,2.05,5.18,seal);for(let y=.75;y<4;y+=1.45){if(Math.abs(x+.48)<2.05)continue;const pin=new T.Mesh(new T.CircleGeometry(.026,12),seal);pin.position.set(x+.48,y,5.18);group.add(pin)}}
+ // Deep, walkable entrance reveal with steel threshold, glazing and roof drainage.
+ for(const x of [-2.05,2.05]){slab(.18,4.18,.8,x,2.09,5.08,metal,true);slab(.09,4.2,.17,x+(x<0?-.5:.5),2.1,5.23,metal);}
+ slab(4.12,.08,.8,0,.045,5.05,metal);slab(4.15,.12,.8,0,4.08,5.05,metal);
+ for(const x of [-11.5,11.5]){slab(3.8,.08,.72,x,.48,2.6,wood,true);for(const dx of [-1.55,1.55])slab(.14,.45,.55,x+dx,.225,2.6,dark,true);}
+ for(const x of [-12,12]){slab(.13,3.8,.13,x,1.9,4.66,metal);slab(.29,.13,.3,x,.09,4.66,metal);}
 slab(8.25,1.14,.17,0,4.83,6.54,dark);sign('EQUINE COOPERATIVE','REPRODUCTIVE SERVICES  /  MEMBER OWNED',0,4.83,6.64,8.1,1.05);
 sign('01  /  RECEPTION','ORDERS · STALLION CATALOGUE',-7,3.15,-16.79,5,1.05);
 sign('02  /  ANALYTICAL SERVICES','SAMPLE PROCESSING · COLD CHAIN',7,3.15,-16.79,5,1.05);
@@ -71,11 +85,15 @@ function pipe(points,r,mat=metal){const curve=new T.CatmullRomCurve3(points.map(
 const spouts=[];
 for(const x of [-3,-1,1,3]){pipe([[x,.99,-1.9],[x,1.28,-1.9],[x,1.46,-1.79],[x,1.43,-1.45],[x,1.34,-1.38]],.027);slab(.13,.07,.12,x,1.07,-1.76,brass);spouts.push({x,y:1.34,z:-1.38,end:.99})}
 // Long architectural water feature, separate from both service loops.
+const pools=[];
 for(const x of [-9,9]){slab(4.6,.35,5.8,x,.175,11,concrete,true);slab(4.15,.045,5.35,x,.37,11,dark);
- const ref=new Reflector(new T.PlaneGeometry(4.03,5.23),{textureWidth:512,textureHeight:512,color:0x748e83,clipBias:.003});ref.rotation.x=-Math.PI/2;ref.position.set(x,.399,11);S.add(ref);
+ const ref=new Reflector(new T.PlaneGeometry(4.03,5.23),{textureWidth:384,textureHeight:384,color:0x748e83,clipBias:.003});ref.rotation.x=-Math.PI/2;ref.position.set(x,.399,11);S.add(ref);
+ const n=33,g=new T.PlaneGeometry(4.03,5.23,n-1,n-1);g.rotateX(-Math.PI/2);
+ const water=new T.Mesh(g,new T.MeshPhysicalMaterial({color:0x6d9d94,roughness:.17,metalness:.16,transparent:true,opacity:.27,depthWrite:false,clearcoat:1}));water.position.set(x,.409,11);S.add(water);
+ pools.push({x,n,h:new Float64Array(n*n),v:new Float64Array(n*n),mesh:water,ref});
  for(const z of [8.5,13.5])slab(4.55,.14,.16,x,.44,z,stone);
  for(const dx of [-2.18,2.18])slab(.16,.14,5.65,x+dx,.44,11,stone);
- for(const z of [9.3,11,12.7]){pipe([[x,.36,z],[x,.68,z],[x,.83,z]],.035);spouts.push({x,y:.83,z,end:.4})}
+ for(const z of [9.3,11,12.7]){pipe([[x,.36,z],[x,.68,z],[x,.83,z]],.035);spouts.push({x,y:.83,z,end:.409,up:2.7,pool:true})}
 }
 // Custom botanical geometry: individual curved leaf blades, branching vines and clustered undergrowth.
 const leafGeo=new T.BufferGeometry();leafGeo.setAttribute('position',new T.Float32BufferAttribute([0,0,0,-.055,.065,.014,-.07,.135,0,0,.22,.025,.07,.135,0,.055,.065,.014,0,.11,.04],3));leafGeo.setIndex([0,1,6,1,2,6,2,3,6,3,4,6,4,5,6,5,0,6]);leafGeo.computeVertexNormals();
@@ -89,8 +107,8 @@ for(let x=-13;x<=13;x+=.72){if(Math.abs(x)<2.4)continue;const length=1.2+rand()*
 leaves.count=count;leaves.instanceMatrix.needsUpdate=true;
 // Real-model candidates, loaded independently from the existing clinical study.
 const modelLoader=new GLTFLoader();
-async function prop(name,x,z,h,y=0){loadState[name]='loading';try{const res=await fetch('https://api.polyhaven.com/files/'+name);if(!res.ok)throw Error(res.status);const json=await res.json();const url=json.gltf?.['1k']?.gltf?.url;if(!url)throw Error('missing gltf');const o=(await modelLoader.loadAsync(url)).scene;const b=new T.Box3().setFromObject(o),v=b.getSize(new T.Vector3()),c=b.getCenter(new T.Vector3());if(v.y<=0)throw Error('bounds');const scale=h/v.y;o.scale.setScalar(scale);o.position.set(x-c.x*scale,y-b.min.y*scale,z-c.z*scale);o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});S.add(o);loadState[name]='loaded'}catch{loadState[name]='unavailable'}}
-prop('industrial_microscope',8.1,-14.85,.42,.88);prop('metal_stool_01',-8,-13.4,.73);prop('steel_frame_shelves_01',12,-12,1.9);prop('potted_plant_01',-12,-3,1.25);
+async function prop(name,x,z,h,y=0){loadState[name]='loading';try{const res=await fetch('https://api.polyhaven.com/files/'+name);if(!res.ok)throw Error(res.status);const json=await res.json();const url=json.gltf?.['1k']?.gltf?.url;if(!url)throw Error('missing gltf');const o=(await modelLoader.loadAsync(url)).scene;const b=new T.Box3().setFromObject(o),v=b.getSize(new T.Vector3()),c=b.getCenter(new T.Vector3());if(v.y<=0)throw Error('bounds');const scale=h/v.y;o.scale.setScalar(scale);o.position.set(x-c.x*scale,y-b.min.y*scale,z-c.z*scale);o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});S.add(o);o.updateMatrixWorld(true);if(y===0){const bb=new T.Box3().setFromObject(o);colliders.push([bb.min.x,bb.max.x,bb.min.z,bb.max.z]);}loadState[name]='loaded'}catch{loadState[name]='unavailable'}}
+prop('industrial_microscope',8.1,-14.85,.42,.88);prop('metal_stool_01',-8,-13.4,.73);prop('steel_frame_shelves_01',12,-12,1.9);prop('potted_plant_01',-12,-3,1.25);prop('metal_office_desk',-11.7,-10.8,.78);prop('industrial_wall_lamp',11.9,-15.8,.5,2.6);
 // Separate fluid-reference rig: ideal pressure-driven tube with fixed geometry.
 slab(2.1,.85,1.1,10,.425,1.4,dark,true);slab(2.25,.1,1.2,10,.9,1.4,stone,true);
 pipe([[10,1.0,1.65],[10,1.45,1.65],[10,1.54,1.4],[10,1.45,1.19]],.023);
@@ -99,10 +117,22 @@ const reference={x:10,y:1.45,z:1.19,end:.995};spouts.push(reference);
 const fluidMat=new T.MeshPhysicalMaterial({color:0x9abcc1,roughness:.075,metalness:.05,transparent:true,opacity:.73,clearcoat:1,depthWrite:false});
 const drops=new T.InstancedMesh(new T.SphereGeometry(1,8,6),fluidMat,spouts.length*28);S.add(drops);
 const jets=[];for(const s of spouts){const g=new T.CylinderGeometry(1,1,1,12);const o=new T.Mesh(g,fluidMat);o.position.set(s.x,(s.y+s.end)/2,s.z);o.scale.set(.009,s.y-s.end,.009);S.add(o);jets.push(o)}
-let pump=true,mu=1,rate=0,refVolume=0,steps=0;const gravity=9.81,dP=1200,r=.0008,L=.10;
-const flow=()=>Math.PI*r**4*dP/(8*(mu/1000)*L)*1e6; // mL/s
-function updateFluid(){mu=10**Number($('mu').value);rate=flow();$('muOut').value=mu.toFixed(1)+' mPa·s';$('flowOut').textContent='Predicted flow '+rate.toFixed(3)+' mL/s · fixed pressure and tube radius'}
-$('mu').oninput=updateFluid;$('resetFlow').onclick=()=>{$('mu').value='0';refVolume=0;updateFluid()};updateFluid();$('pump').onclick=()=>{pump=!pump;$('pump').textContent='Water: '+(pump?'on':'off')};
+let pump=true,mu=1,rate=0,refVolume=0,remaining=100,refRunning=true,steps=0,pressure=1200,waveClock=0;const gravity=9.81;
+const flow=()=>tubeFlow(mu,pressure).rate;
+function updateFluid(){mu=10**Number($('mu').value);pressure=Number($('pressure').value);const f=tubeFlow(mu,pressure);rate=f.rate;$('muOut').value=mu.toFixed(1)+' mPa·s';$('pressureOut').value=pressure+' Pa';$('flowOut').textContent='Ideal flow '+rate.toFixed(3)+' mL/s · Reynolds '+f.reynolds.toFixed(0)+' · '+(f.reynolds<2300?'laminar range':'outside laminar range');}
+$('mu').oninput=$('pressure').oninput=updateFluid;
+$('refRun').onclick=()=>{refRunning=!refRunning;$('refRun').textContent=refRunning?'Pause transfer':'Resume transfer'};
+$('resetFlow').onclick=()=>{$('mu').value='0';$('pressure').value='1200';refVolume=0;remaining=100;refRunning=true;$('refRun').textContent='Pause transfer';updateFluid()};
+updateFluid();$('pump').onclick=()=>{pump=!pump;$('pump').textContent='Water: '+(pump?'on':'off')};
+// Make the accumulated volume visible as actual changing liquid heights in two sight glasses.
+const vessel=new T.MeshPhysicalMaterial({color:0xd3eeea,roughness:.1,transparent:true,opacity:.3,depthWrite:false,side:T.DoubleSide});
+const levels=[];
+for(const x of [9.55,10.45]){const body=new T.Mesh(new T.CylinderGeometry(.105,.105,.4,32,1,true),vessel);body.position.set(x,1.17,1.6);S.add(body);const level=new T.Mesh(new T.CylinderGeometry(.098,.098,1,32),fluidMat);level.position.set(x,.98,1.6);S.add(level);levels.push(level);slab(.25,.035,.25,x,.963,1.6,metal);}
+function tankLevels(){[remaining,refVolume].forEach((v,i)=>{const h=.37*v/100;levels[i].scale.y=Math.max(.0001,h);levels[i].position.y=.98+h/2;levels[i].visible=h>0;});}
+tankLevels();
+// Batch repeated architectural meshes (same geometry and material) without altering collision data.
+const bins=new Map();for(const o of [...group.children]){if(!o.isMesh||!o.geometry||o.material.transparent||!Array.from(geoCache.values()).includes(o.geometry))continue;const k=o.geometry.uuid+'/'+o.material.uuid;if(!bins.has(k))bins.set(k,[]);bins.get(k).push(o);}
+let batchSavings=0;for(const items of bins.values()){if(items.length<4)continue;const first=items[0],batch=new T.InstancedMesh(first.geometry,first.material,items.length);batch.castShadow=first.castShadow;batch.receiveShadow=first.receiveShadow;items.forEach((o,i)=>{o.updateMatrix();batch.setMatrixAt(i,o.matrix);group.remove(o);});batch.instanceMatrix.needsUpdate=true;group.add(batch);batchSavings+=items.length-1;}
 const control=new PointerLockControls(camera,R.domElement);$('walk').onclick=()=>{$('walk').blur();try{control.lock()}catch{}};control.addEventListener('lock',()=>{$('walk').textContent='Esc to release'});control.addEventListener('unlock',()=>{$('walk').textContent='Enter / mouse look'});
 const keys=new Set();window.addEventListener('keydown',e=>{if(e.target?.matches?.('input,textarea,select'))return;if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft'].includes(e.code)){keys.add(e.code);e.preventDefault()}if(e.code==='KeyE'&&Math.hypot(camera.position.x-10,camera.position.z-1.4)<2.5)$('fluid').click()});window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>keys.clear());
 let drag=null;R.domElement.addEventListener('pointerdown',e=>{if(!control.isLocked){drag=[e.clientX,e.clientY];R.domElement.setPointerCapture(e.pointerId)}});R.domElement.addEventListener('pointermove',e=>{if(!drag||control.isLocked)return;const q=new T.Euler().setFromQuaternion(camera.quaternion,'YXZ');q.y-=(e.clientX-drag[0])*.004;q.x=T.MathUtils.clamp(q.x-(e.clientY-drag[1])*.004,-1.45,1.45);camera.quaternion.setFromEuler(q);drag=[e.clientX,e.clientY]});R.domElement.addEventListener('pointerup',()=>drag=null);R.domElement.addEventListener('pointercancel',()=>drag=null);
@@ -112,10 +142,14 @@ const dir=new T.Vector3(),right=new T.Vector3(),delta=new T.Vector3();let simTim
 new ResizeObserver(()=>{const w=view.clientWidth,h=view.clientHeight;if(w&&h){R.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}}).observe(view);
 function frame(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;simTime+=dt;steps++;
  camera.getWorldDirection(dir);dir.y=0;dir.normalize();right.crossVectors(dir,new T.Vector3(0,1,0));delta.set(0,0,0);if(keys.has('KeyW')||keys.has('ArrowUp'))delta.add(dir);if(keys.has('KeyS')||keys.has('ArrowDown'))delta.sub(dir);if(keys.has('KeyD')||keys.has('ArrowRight'))delta.add(right);if(keys.has('KeyA')||keys.has('ArrowLeft'))delta.sub(right);if(delta.lengthSq()){delta.normalize().multiplyScalar(dt*(keys.has('ShiftLeft')?4.5:2.65));if(free(camera.position.x+delta.x,camera.position.z))camera.position.x+=delta.x;if(free(camera.position.x,camera.position.z+delta.z))camera.position.z+=delta.z}
- let index=0;for(let j=0;j<spouts.length;j++){const s=spouts[j],isRef=s===reference,on=isRef||pump,relative=isRef?Math.min(1,rate/flowAtWater):1;const duration=Math.sqrt(2*(s.y-s.end)/gravity);jets[j].visible=on&&relative>.035;jets[j].scale.x=jets[j].scale.z=(isRef?.004:.010)*Math.sqrt(relative);for(let i=0;i<28;i++){const phase=(simTime*(isRef?Math.max(.06,relative):1)*2+i/28)%1,t=phase*duration;temp.position.set(s.x+Math.sin(i*11.3)*.004,s.y-.5*gravity*t*t,s.z+Math.cos(i*13.2)*.004);const scale=on&&(!isRef||relative>.003)?(isRef?.004:.011)*Math.max(.35,Math.sqrt(relative)):0;temp.scale.set(scale,scale*(1+2*phase),scale);temp.rotation.set(0,0,0);temp.updateMatrix();drops.setMatrixAt(index++,temp.matrix)}}
- refVolume+=rate*dt;drops.instanceMatrix.needsUpdate=true;
+ let index=0;for(let j=0;j<spouts.length;j++){const s=spouts[j],isRef=s===reference,on=isRef?(refRunning&&remaining>0&&rate>0):pump,relative=isRef?Math.min(1,rate/flowAtWater):1;const up=s.up||0,duration=(up+Math.sqrt(up*up+2*gravity*(s.y-s.end)))/gravity;jets[j].visible=on&&relative>.035&&!s.pool;jets[j].scale.x=jets[j].scale.z=(isRef?.004:.010)*Math.sqrt(relative);for(let i=0;i<28;i++){const phase=(simTime*(isRef?Math.max(.06,relative):1)*2+i/28)%1,t=phase*duration;temp.position.set(s.x+Math.sin(i*11.3)*(s.pool?.075:.004)*phase,s.y+up*t-.5*gravity*t*t,s.z+Math.cos(i*13.2)*.004);const scale=on&&(!isRef||relative>.003)?(isRef?.004:.011)*Math.max(.35,Math.sqrt(relative)):0;temp.scale.set(scale,scale*(1+2*phase),scale);temp.rotation.set(0,0,0);temp.updateMatrix();drops.setMatrixAt(index++,temp.matrix)}}
+ if(refRunning&&remaining>0){const tank=advanceTank(remaining,100,rate,dt);remaining=tank.remaining;refVolume=tank.received;}
+ tankLevels();drops.instanceMatrix.needsUpdate=true;
+ waveClock+=dt;while(waveClock>=1/60){waveClock-=1/60;for(const p of pools){if(pump){for(const z of [7,16,25])p.v[z*p.n+16]+=.0006*Math.sin(simTime*19+z);}waveStep(p.h,p.v,p.n,.125,1/60,.55,2.4);}}
+ for(const p of pools){const a=p.mesh.geometry.attributes.position;for(let i=0;i<a.count;i++)a.setY(i,p.h[i]);a.needsUpdate=true;p.mesh.geometry.computeVertexNormals();}
+ if(steps%15===0)$('tankOut').textContent='Supply '+remaining.toFixed(1)+' mL · collected '+refVolume.toFixed(1)+' mL';
  if(steps%20===1){const n=Object.values(loadState).filter(x=>x==='loaded').length,failed=Object.values(loadState).filter(x=>x==='unavailable').length;$('status').textContent='WASD / drag or mouse lock · E near reference station · '+n+' assets loaded, '+failed+' unavailable · reference volume '+refVolume.toFixed(1)+' mL';}
  R.render(S,camera)}
 const flowAtWater=flow();
-window.__equineEstablishment=()=>({ready:steps>0,x:camera.position.x,z:camera.position.z,mu,rate,refVolume,pump,assets:{...loadState},steps,leafCount:count});
+window.__equineEstablishment=()=>({ready:steps>0,x:camera.position.x,z:camera.position.z,mu,pressure,rate,refVolume,remaining,refRunning,pump,batchSavings,assets:{...loadState},steps,leafCount:count});
 R.setAnimationLoop(frame);
