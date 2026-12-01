@@ -1,0 +1,5 @@
+export function tubeFlow(mu,pressure=1200,radius=.0008,length=.1,density=998){if(![mu,pressure,radius,length,density].every(Number.isFinite)||mu<=0||pressure<0||radius<=0||length<=0||density<=0)throw new RangeError('Invalid fluid parameters');const viscosity=mu/1000,q=Math.PI*radius**4*pressure/(8*viscosity*length),velocity=q/(Math.PI*radius**2);return {rate:q*1e6,velocity,reynolds:density*velocity*2*radius/viscosity};}
+
+export function advanceTank(volume,capacity,rate,dt){const transfer=Math.min(Math.max(0,volume),Math.max(0,rate)*Math.max(0,dt));return {remaining:Math.max(0,volume-transfer),received:Math.min(capacity,Math.max(0,capacity-volume)+transfer),transfer};}
+
+export function waveStep(h,v,n,dx,dt,c,damping){if(dt*c/dx>Math.SQRT1_2)throw new RangeError('Unstable wave timestep');const next=new Float64Array(v.length);for(let y=1;y<n-1;y++)for(let x=1;x<n-1;x++){const i=y*n+x;next[i]=(v[i]+dt*c*c*(h[i-1]+h[i+1]+h[i-n]+h[i+n]-4*h[i])/(dx*dx))*Math.exp(-damping*dt);}for(let i=0;i<h.length;i++){v[i]=next[i];h[i]+=v[i]*dt;}}
