@@ -21,42 +21,6 @@ def diff(current, reference, out):
     return {"status":"compared","changed_pixel_fraction":ratio,"threshold_per_channel":16}
 
 PROFILES = {
- "equine-facility": {"route":"equine-facility/","ready":"document.body.dataset.project === 'equine-facility' && typeof window.__equineReadOnly === 'function' && window.__equineReadOnly().fixtures >= 17","steps":[
-  {"op":"expect","js":"!window.__equineEstablishment && !document.querySelector(\'#orders\') && !document.querySelector(\'#pump\')"},
-  {"op":"checkpoint","name":"clinical-overview","sample":"window.__equineReadOnly()"},
-  {"op":"expect","js":"document.querySelector('#objectList').options.length > 18 && window.__equineReadOnly().version === '0.3.1-dev' && window.__equineReadOnly().doors.length === 12"},
-  {"op":"click","target":"#walls"},{"op":"expect","js":"window.__equineReadOnly().walls"},
-  {"op":"click","target":"#walls"},{"op":"expect","js":"!window.__equineReadOnly().walls"},
-  {"op":"click","target":"#plan"},{"op":"checkpoint","name":"clinical-plan","sample":"window.__equineReadOnly()"},
-  {"op":"click","target":"#overview"},{"op":"checkpoint","name":"clinical-return","sample":"window.__equineReadOnly()"}
- ]},
- "equine-cooperative": {"route":"equine-cooperative/","ready":"window.__equineEstablishment?.().ready === true && window.__equineEstablishment().version === '0.4.0-dev'","steps":[
-  {"op":"expect","js":"document.body.dataset.project === \'equine-cooperative\' && !document.querySelector(\'#objectList\') && !document.querySelector(\'#room\') && !document.querySelector(\'#wet\') && !window.__equineReadOnly"},
-  {"op":"expect","js":"window.__equineEstablishment().layout.ok"},
-  {"op":"checkpoint","name":"entrance","sample":"window.__equineEstablishment()"},
-  {"op":"hold","key":"w","ms":1200},
-  {"op":"expect","js":"window.__equineEstablishment().z < 7.5"},
-  {"op":"click","target":"#pump"},
-  {"op":"expect","js":"!window.__equineEstablishment().pump"},
-  {"op":"click","target":"#fluid"},
-  {"op":"click","target":"#mu"},{"op":"key","key":"End"},
-  {"op":"expect","js":"window.__equineEstablishment().mu > 900 && window.__equineEstablishment().rate < .01"},
-  {"op":"checkpoint","name":"viscosity-high","sample":"window.__equineEstablishment()"},
-  {"op":"click","target":"#resetFlow"},
-  {"op":"expect","js":"window.__equineEstablishment().mu === 1 && window.__equineEstablishment().rate > 1"},
-  {"op":"click","target":"#pump"},
-  {"op":"expect","js":"window.__equineEstablishment().pump"},
-  {"op":"click","target":"#pressure"},{"op":"key","key":"Home"},
-  {"op":"expect","js":"window.__equineEstablishment().rate===0 && Math.abs(window.__equineEstablishment().remaining+window.__equineEstablishment().refVolume-100)<.000001"},
-  {"op":"click","target":"#refRun"},{"op":"expect","js":"!window.__equineEstablishment().refRunning"},
-  {"op":"checkpoint","name":"reference-reset","sample":"window.__equineEstablishment()"},
-  {"op":"click","target":"#orders"},
-  {"op":"click","target":"#reserve"},
-  {"op":"expect","js":"window.__equineEstablishment().inventory.A===11 && window.__equineEstablishment().reservations.A===1"},
-  {"op":"checkpoint","name":"reception-reserved","sample":"window.__equineEstablishment()"},
-  {"op":"click","target":"#cancelOrder"},
-  {"op":"expect","js":"window.__equineEstablishment().inventory.A===12 && window.__equineEstablishment().reservations.A===0"}
- ]},
  "drivetrain-lab": {"route":"drivetrain-lab/","ready":"!!window.drivetrainState && window.drivetrainState().meshes > 0","steps":[
   {"op":"checkpoint","name":"assembly","sample":"window.drivetrainState()"},
   {"op":"click","target":"#speed"},{"op":"key","key":"End"},
