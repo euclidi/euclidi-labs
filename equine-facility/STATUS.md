@@ -1,4 +1,4 @@
-# Status — 0.2.1-dev
+# Status — 0.3.0-dev
 
 Clinical facility: 40 × 40 ft arena, orbit/plan and room focus, full-wall toggle, independent object registry, selected object wetness appearance preview. Revision 2 added authored wash basins, plumbing, drainage, drying rack, hose reel, lab bench, microscope, centrifuge, specimen rack, clean storage, prep counter, briefing furniture, lockers, changing bench, handwash vanity, WC and shower. Five procedural normal-map treatments for rubber, resin, steel, vinyl and wall coating. No external equipment requests in this clinical mode; Three.js and addons still load from CDN. No private anatomical source assets published.
 
@@ -11,3 +11,7 @@ Validation: source compatibility checks and Git readback; browser/CI/Pages verif
 ## Project boundary
 
 Clinical route and source remain independent of the Cooperative storefront. No storefront UI, inventory, water bar or reference-flow scripts belong in this project. The Cooperative entrypoint was separately corrected to remove its inherited clinical markup.
+
+## Environmental refinement — 0.3.0-dev
+
+Full-height sliding door leaves, frames, rails, rollers and handles; six hinged room doors, staff entrance and three access doors. Door operation and close-up focus in inspector. Reduced lighting intensity, basin support rims, corrected hose mounting and vanity height. Authored geometry, not manufacturer models. Prior asset discovery identified hospital/lab and adjacent office/PBR candidates; conversion of large Blender pack remains unavailable. No private meshes published. Source-level checks only; browser, visual and Pages verification pending.

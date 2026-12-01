@@ -24,7 +24,7 @@ PROFILES = {
  "equine-facility": {"route":"equine-facility/","ready":"document.body.dataset.project === 'equine-facility' && typeof window.__equineReadOnly === 'function' && window.__equineReadOnly().fixtures >= 17","steps":[
   {"op":"expect","js":"!window.__equineEstablishment && !document.querySelector(\'#orders\') && !document.querySelector(\'#pump\')"},
   {"op":"checkpoint","name":"clinical-overview","sample":"window.__equineReadOnly()"},
-  {"op":"expect","js":"document.querySelector('#objectList').options.length > 18"},
+  {"op":"expect","js":"document.querySelector('#objectList').options.length > 18 && window.__equineReadOnly().version === '0.3.0-dev' && window.__equineReadOnly().doors.length === 12"},
   {"op":"click","target":"#walls"},{"op":"expect","js":"window.__equineReadOnly().walls"},
   {"op":"click","target":"#walls"},{"op":"expect","js":"!window.__equineReadOnly().walls"},
   {"op":"click","target":"#plan"},{"op":"checkpoint","name":"clinical-plan","sample":"window.__equineReadOnly()"},
