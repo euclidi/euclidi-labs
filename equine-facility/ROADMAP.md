@@ -11,3 +11,11 @@
 - Verify real architectural PBR maps, furniture, clinical equipment and botanical model appearance; acquire compatible high-detail source assets and replace unverified authored stand-ins.
 - Add calibrated surface-tension, contact angle, liquid cohesion, splashing, drainage and experimentally measured reference-fluid behavior; support non-Newtonian rheology only with adequate measured data.
 - Complete operational sales/cold-chain interactions and physically separated clinical access, audio, room detail and browser playtesting.
+
+
+### Remaining after 0.2
+
+- Render and inspect imported assets and architecture at walking scale; replace development geometry with verified high-detail assets where appropriate.
+- Calibrate basin wave dimensions and liquid emission, implement surface tension/contact angle, impact-driven spray, drain/wetting coupling and measured material properties.
+- Verify desktop/mobile browser, test screenshots, sound, storage guard, catalog and Pages revision; assess true performance and asset availability.
+- Extend the clinical wing with verified detailed equipment and separated access; preserve the existing study. Add durable local fictional inventory and expanded cold-chain visualization only as appropriate.
