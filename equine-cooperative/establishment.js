@@ -71,8 +71,8 @@ const paving=M(0x909087,.9),interiorFloor=M(0xa5a29a,.65);
 architecturalFinish(paving,'stone');architecturalFinish(interiorFloor,'stone');
 slab(14,.22,15,0,-.15,1.5,soil);
 slab(9.34,.22,7.34,0,-.09,-.5,interiorFloor);
-slab(10.4,.20,6.2,0,-.08,6.1,paving);
-slab(3.2,.015,6.12,0,.027,6.12,stone);
+slab(10.4,.20,6.03,0,-.08,6.185,paving);
+slab(3.2,.015,6.03,0,.027,6.185,stone);
 for(let x=-4.8;x<=4.8;x+=1.2){if(Math.abs(x)<1.65)continue;for(let z=3.8;z<9.15;z+=1.2)slab(1.17,.018,1.17,x,.031,z,paving,false,.006);}
 for(const x of [-5.2,5.2])slab(.12,.1,5.9,x,.04,6.25,concrete,true);
 slab(10.4,.1,.12,0,.04,9.2,concrete);
@@ -112,7 +112,7 @@ slab(.08,2.65,.2,F.partition.x-F.partition.w/2,1.325,F.partition.z,metal);
 // Wall-mounted water bar: customer faces the left wall from the central aisle.
 const wx=F.water.x,wz=F.water.z;
 slab(.75,.83,1.65,wx,.415,wz,concrete,true);slab(F.water.w,.08,F.water.d,wx,.87,wz,stone,true);
-sign('WATER','POTABLE',wx+.427,.45,wz,1.45,.4,Math.PI/2);
+sign('WATER','POTABLE',wx+.378,.45,wz,1.45,.4,Math.PI/2);
 slab(.35,.055,1.52,wx+.16,.935,wz,metal);
 for(let i=0;i<25;i++)slab(.31,.009,.009,wx+.16,.967,wz-.72+i*.06,seal);
 function pipe(points,r,mat=metal){const curve=new T.CatmullRomCurve3(points.map(v=>new T.Vector3(...v)));const o=new T.Mesh(new T.TubeGeometry(curve,32,r,12,false),mat);o.castShadow=true;group.add(o);return o}
@@ -148,7 +148,7 @@ prop('metal_stool_01',-2.1,-3.05,.68);prop('potted_plant_01',-3.9,2.25,.65);prop
 const rx=F.reference.x,rz=F.reference.z;slab(1.65,.85,.75,rx,.425,rz,dark,true);slab(F.reference.w,.1,F.reference.d,rx,.9,rz,stone,true);
 pipe([[rx-.33,1.1,rz-.2],[rx-.33,1.24,rz-.2],[rx,1.26,rz-.2],[rx+.33,1.24,rz-.2],[rx+.33,1.14,rz-.2]],.006);
 slab(.78,.035,.45,rx,.978,rz-.05,metal);
-sign('REFERENCE TEST','REFERENCE FLUID',rx-.88,.45,rz,.77,.4,-Math.PI/2);
+sign('REFERENCE TEST','REFERENCE FLUID',rx-.828,.45,rz,.77,.4,-Math.PI/2);
 const reference={x:rx+.33,y:1.14,z:rz-.2,end:1.0};spouts.push(reference);
 const fluidMat=new T.MeshPhysicalMaterial({color:0x9abcc1,roughness:.075,metalness:.05,transparent:true,opacity:.73,clearcoat:1,depthWrite:false});
 const drops=new T.InstancedMesh(new T.SphereGeometry(1,8,6),fluidMat,spouts.length*28);S.add(drops);
