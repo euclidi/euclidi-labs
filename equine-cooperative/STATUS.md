@@ -7,3 +7,5 @@ Executed exact numerical function definitions before migration: water 1.93019452
 ## Entrypoint isolation
 
 Removed the copied clinical HTML shell (room selector, surface inspector, clinical status text) and its runtime hiding/replacement code. Cooperative now boots directly into its storefront-specific controls and error handling. Retained storefront scene, fluid module, inventory, audio and navigation unchanged. No cross-project script imports. Browser profile asserts no clinical DOM or global. Source checks and repository readback only; browser/Pages verification pending.
+
+Route isolation guard: each renderer rejects the other project's HTML identity. Both entrypoints use distinct versioned module paths; clinical controls are absent from storefront HTML and vice versa. Verified source-level separation and catalog references, not deployed browser output.

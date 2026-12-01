@@ -2,6 +2,7 @@ import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {furnish} from './fixtures.js?v=0.2.1';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+if(document.body.dataset.project!=='equine-facility')throw Error('Wrong project: clinical renderer requires its own entrypoint');
 const $=id=>document.getElementById(id), view=$('view');
 const S=new T.Scene();S.background=new T.Color(0x272b2c);
 const camera=new T.PerspectiveCamera(41,1,.035,100);

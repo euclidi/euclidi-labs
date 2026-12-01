@@ -21,7 +21,7 @@ def diff(current, reference, out):
     return {"status":"compared","changed_pixel_fraction":ratio,"threshold_per_channel":16}
 
 PROFILES = {
- "equine-facility": {"route":"equine-facility/","ready":"typeof window.__equineReadOnly === 'function' && window.__equineReadOnly().fixtures >= 17","steps":[
+ "equine-facility": {"route":"equine-facility/","ready":"document.body.dataset.project === 'equine-facility' && typeof window.__equineReadOnly === 'function' && window.__equineReadOnly().fixtures >= 17","steps":[
   {"op":"expect","js":"!window.__equineEstablishment && !document.querySelector(\'#orders\') && !document.querySelector(\'#pump\')"},
   {"op":"checkpoint","name":"clinical-overview","sample":"window.__equineReadOnly()"},
   {"op":"expect","js":"document.querySelector('#objectList').options.length > 18"},

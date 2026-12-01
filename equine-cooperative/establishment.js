@@ -5,6 +5,7 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {Reflector} from 'three/addons/objects/Reflector.js';
 import {PointerLockControls} from 'three/addons/controls/PointerLockControls.js';
+if(document.body.dataset.project!=='equine-cooperative')throw Error('Wrong project: storefront requires its own entrypoint');
 const $=id=>document.getElementById(id),view=$('view');
 $('status').style.maxWidth='min(620px,calc(100% - 24px))';
 const panel=document.createElement('section');panel.style.cssText='position:absolute;right:12px;top:96px;max-height:calc(100% - 160px);overflow:auto;background:#171a18ed;border:1px solid #666b64;padding:14px;width:min(300px,calc(100% - 24px));display:none;color:#e8e9df;z-index:3';
