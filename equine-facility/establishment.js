@@ -7,7 +7,7 @@ import {PointerLockControls} from 'three/addons/controls/PointerLockControls.js'
 const $=id=>document.getElementById(id),view=$('view');
 document.querySelector('header strong').textContent='EQUINE / COOPERATIVE';
 document.querySelector('header .muted').textContent='Establishment · development';
-document.querySelector('#layout').style.gridTemplateColumns='1fr';
+document.querySelector('#layout').style.gridTemplateColumns='1fr';document.querySelector('#layout').style.gridTemplateRows='1fr';
 document.querySelector('aside').style.display='none';
 document.querySelector('#toolbar').innerHTML='<button id="walk">Enter / mouse look</button><button id="pump">Water: on</button><button id="fluid">Flow test</button><a href="?mode=clinical" style="background:#222527;padding:9px 12px">Clinical wing study</a>';
 $('status').style.maxWidth='min(620px,calc(100% - 24px))';
@@ -53,7 +53,7 @@ run(-14,-2,5);run(2,14,5);run(-14,14,5,1.15,4.2);side(-17,5,-14);side(-17,5,14);
 slab(29,.55,5,0,4.72,4.1,concrete);slab(29,.42,8,0,4.95,-13,concrete);slab(8,.42,15,-10,4.95,-5,concrete);slab(8,.42,15,10,4.95,-5,concrete);
 for(const x of [-13,-8,-3,3,8,13]){slab(.62,4.7,.72,x,2.35,5.2,concrete,true);for(let y=.65;y<4.5;y+=.86){slab(.63,.012,.73,x,y,5.2,seal)}}
 for(let x=-13;x<14;x+=1.35){slab(.018,4.05,.018,x,2.05,5.18,seal);for(let y=.75;y<4;y+=1.45){const pin=new T.Mesh(new T.CircleGeometry(.026,12),seal);pin.position.set(x+.48,y,5.18);group.add(pin)}}
-sign('EQUINE COOPERATIVE','REPRODUCTIVE SERVICES  /  MEMBER OWNED',0,4.83,6.64,8.1,1.05);
+slab(8.25,1.14,.17,0,4.83,6.54,dark);sign('EQUINE COOPERATIVE','REPRODUCTIVE SERVICES  /  MEMBER OWNED',0,4.83,6.64,8.1,1.05);
 sign('01  /  RECEPTION','ORDERS · STALLION CATALOGUE',-7,3.15,-16.79,5,1.05);
 sign('02  /  ANALYTICAL SERVICES','SAMPLE PROCESSING · COLD CHAIN',7,3.15,-16.79,5,1.05);
 sign('03  /  STAFF COMMONS','POTABLE WATER · BREAK AREA',-10,3.5,4.81,5,.9,Math.PI);
@@ -64,7 +64,7 @@ for(const x of [-4.9,4.9]){side(-16.9,-9,x,3.9,0,white);side(-6,0,x,3.9,0,white)
 for(const x of [-9,9]){slab(5.5,.7,1.24,x,.35,-14.9,dark,true);slab(5.75,.12,1.43,x,.82,-14.9,stone,true);for(let i=0;i<4;i++){slab(1.28,.47,.025,x-2.02+i*1.35,.4,-14.265,wood);slab(.32,.035,.045,x-2.02+i*1.35,.57,-14.225,metal)}}
 slab(8,.82,1.3,0,.41,-1.65,concrete,true);slab(8.25,.1,1.48,0,.88,-1.65,stone,true);
 for(let i=0;i<8;i++)slab(.025,.69,1.31,-3.5+i,.38,-1.65,seal);
-sign('WATER BAR','DRINKING WATER ONLY',0,1.65,-2.38,4.8,.65);
+sign('WATER BAR','DRINKING WATER ONLY',0,.43,-.982,4.8,.55);
 slab(8,.07,.36,0,.96,-1.3,metal);
 for(let i=0;i<64;i++)slab(.009,.012,.31,-3.8+i*.12,1.005,-1.3,seal);
 function pipe(points,r,mat=metal){const curve=new T.CatmullRomCurve3(points.map(v=>new T.Vector3(...v)));const o=new T.Mesh(new T.TubeGeometry(curve,32,r,12,false),mat);o.castShadow=true;group.add(o);return o}
@@ -103,8 +103,8 @@ let pump=true,mu=1,rate=0,refVolume=0,steps=0;const gravity=9.81,dP=1200,r=.0008
 const flow=()=>Math.PI*r**4*dP/(8*(mu/1000)*L)*1e6; // mL/s
 function updateFluid(){mu=10**Number($('mu').value);rate=flow();$('muOut').value=mu.toFixed(1)+' mPa·s';$('flowOut').textContent='Predicted flow '+rate.toFixed(3)+' mL/s · fixed pressure and tube radius'}
 $('mu').oninput=updateFluid;$('resetFlow').onclick=()=>{$('mu').value='0';refVolume=0;updateFluid()};updateFluid();$('pump').onclick=()=>{pump=!pump;$('pump').textContent='Water: '+(pump?'on':'off')};
-const control=new PointerLockControls(camera,R.domElement);$('walk').onclick=()=>{try{control.lock()}catch{}};control.addEventListener('lock',()=>{$('walk').textContent='Esc to release'});control.addEventListener('unlock',()=>{$('walk').textContent='Enter / mouse look'});
-const keys=new Set();window.addEventListener('keydown',e=>{if(e.target.matches('input,button'))return;if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft'].includes(e.code)){keys.add(e.code);e.preventDefault()}if(e.code==='KeyE'&&Math.hypot(camera.position.x-10,camera.position.z-1.4)<2.5)$('fluid').click()});window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>keys.clear());
+const control=new PointerLockControls(camera,R.domElement);$('walk').onclick=()=>{$('walk').blur();try{control.lock()}catch{}};control.addEventListener('lock',()=>{$('walk').textContent='Esc to release'});control.addEventListener('unlock',()=>{$('walk').textContent='Enter / mouse look'});
+const keys=new Set();window.addEventListener('keydown',e=>{if(e.target?.matches?.('input,textarea,select'))return;if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft'].includes(e.code)){keys.add(e.code);e.preventDefault()}if(e.code==='KeyE'&&Math.hypot(camera.position.x-10,camera.position.z-1.4)<2.5)$('fluid').click()});window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>keys.clear());
 let drag=null;R.domElement.addEventListener('pointerdown',e=>{if(!control.isLocked){drag=[e.clientX,e.clientY];R.domElement.setPointerCapture(e.pointerId)}});R.domElement.addEventListener('pointermove',e=>{if(!drag||control.isLocked)return;const q=new T.Euler().setFromQuaternion(camera.quaternion,'YXZ');q.y-=(e.clientX-drag[0])*.004;q.x=T.MathUtils.clamp(q.x-(e.clientY-drag[1])*.004,-1.45,1.45);camera.quaternion.setFromEuler(q);drag=[e.clientX,e.clientY]});R.domElement.addEventListener('pointerup',()=>drag=null);R.domElement.addEventListener('pointercancel',()=>drag=null);
 const nav=document.createElement('div');nav.style.cssText='position:absolute;bottom:65px;left:12px;display:none;grid-template-columns:repeat(3,44px);gap:4px;z-index:2';nav.innerHTML='<span></span><button data-key="KeyW">↑</button><span></span><button data-key="KeyA">←</button><button data-key="KeyS">↓</button><button data-key="KeyD">→</button>';view.append(nav);if(matchMedia('(pointer:coarse)').matches)nav.style.display='grid';for(const b of nav.querySelectorAll('button')){b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(b.dataset.key)};b.onpointerup=b.onpointercancel=()=>keys.delete(b.dataset.key)}
 function free(x,z){return Math.abs(x)<23&&Math.abs(z)<25&&!colliders.some(b=>x>b[0]-.28&&x<b[1]+.28&&z>b[2]-.28&&z<b[3]+.28)}
