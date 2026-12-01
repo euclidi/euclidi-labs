@@ -35,7 +35,16 @@ PROFILES = {
   {"op":"expect","js":"window.__equineEstablishment().mu === 1 && window.__equineEstablishment().rate > 1"},
   {"op":"click","target":"#pump"},
   {"op":"expect","js":"window.__equineEstablishment().pump"},
-  {"op":"checkpoint","name":"reference-reset","sample":"window.__equineEstablishment()"}
+  {"op":"click","target":"#pressure"},{"op":"key","key":"Home"},
+  {"op":"expect","js":"window.__equineEstablishment().rate===0 && Math.abs(window.__equineEstablishment().remaining+window.__equineEstablishment().refVolume-100)<.000001"},
+  {"op":"click","target":"#refRun"},{"op":"expect","js":"!window.__equineEstablishment().refRunning"},
+  {"op":"checkpoint","name":"reference-reset","sample":"window.__equineEstablishment()"},
+  {"op":"click","target":"#orders"},
+  {"op":"click","target":"#reserve"},
+  {"op":"expect","js":"window.__equineEstablishment().inventory.A===11 && window.__equineEstablishment().reservations.A===1"},
+  {"op":"checkpoint","name":"reception-reserved","sample":"window.__equineEstablishment()"},
+  {"op":"click","target":"#cancelOrder"},
+  {"op":"expect","js":"window.__equineEstablishment().inventory.A===12 && window.__equineEstablishment().reservations.A===0"}
  ]},
  "drivetrain-lab": {"route":"drivetrain-lab/","ready":"!!window.drivetrainState && window.drivetrainState().meshes > 0","steps":[
   {"op":"checkpoint","name":"assembly","sample":"window.drivetrainState()"},
