@@ -22,6 +22,7 @@ def diff(current, reference, out):
 
 PROFILES = {
  "equine-facility": {"route":"equine-facility/","ready":"typeof window.__equineReadOnly === 'function' && window.__equineReadOnly().fixtures >= 17","steps":[
+  {"op":"expect","js":"!window.__equineEstablishment && !document.querySelector(\'#orders\') && !document.querySelector(\'#pump\')"},
   {"op":"checkpoint","name":"clinical-overview","sample":"window.__equineReadOnly()"},
   {"op":"expect","js":"document.querySelector('#objectList').options.length > 18"},
   {"op":"click","target":"#walls"},{"op":"expect","js":"window.__equineReadOnly().walls"},
@@ -30,6 +31,7 @@ PROFILES = {
   {"op":"click","target":"#overview"},{"op":"checkpoint","name":"clinical-return","sample":"window.__equineReadOnly()"}
  ]},
  "equine-cooperative": {"route":"equine-cooperative/","ready":"window.__equineEstablishment?.().ready === true","steps":[
+  {"op":"expect","js":"document.body.dataset.project === \'equine-cooperative\' && !document.querySelector(\'#objectList\') && !document.querySelector(\'#room\') && !document.querySelector(\'#wet\') && !window.__equineReadOnly"},
   {"op":"checkpoint","name":"entrance","sample":"window.__equineEstablishment()"},
   {"op":"hold","key":"w","ms":1200},
   {"op":"expect","js":"window.__equineEstablishment().z < 8.5"},

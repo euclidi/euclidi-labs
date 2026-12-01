@@ -6,11 +6,6 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {Reflector} from 'three/addons/objects/Reflector.js';
 import {PointerLockControls} from 'three/addons/controls/PointerLockControls.js';
 const $=id=>document.getElementById(id),view=$('view');
-document.querySelector('header strong').textContent='EQUINE / COOPERATIVE';
-document.querySelector('header .muted').textContent='Storefront · 0.2 development';
-document.querySelector('#layout').style.gridTemplateColumns='1fr';document.querySelector('#layout').style.gridTemplateRows='1fr';
-document.querySelector('aside').style.display='none';
-document.querySelector('#toolbar').innerHTML='<button id="walk">Enter / mouse look</button><button id="pump">Water: on</button><button id="fluid">Flow test</button><button id="orders">Reception</button><button id="sound" aria-pressed="false">Sound off</button>';
 $('status').style.maxWidth='min(620px,calc(100% - 24px))';
 const panel=document.createElement('section');panel.style.cssText='position:absolute;right:12px;top:96px;max-height:calc(100% - 160px);overflow:auto;background:#171a18ed;border:1px solid #666b64;padding:14px;width:min(300px,calc(100% - 24px));display:none;color:#e8e9df;z-index:3';
 panel.innerHTML='<strong>REFERENCE FLUID STATION</strong><p>Independent closed-loop test; no biological material.</p><label>Dynamic viscosity <output id="muOut">1.0 mPa·s</output><input id="mu" type="range" min="0" max="3" value="0" step=".01" style="width:100%"></label><p id="flowOut"></p><label>Supply pressure <output id="pressureOut">1200 Pa</output><input id="pressure" type="range" min="0" max="1200" step="50" value="1200" style="width:100%"></label><p id="tankOut"></p><button id="refRun">Pause transfer</button> <button id="resetFlow">Refill / reset</button><p style="font-size:11px;color:#b7b9b1">Ideal pressure-driven tube model, not a calibrated veterinary assay.</p>';
@@ -165,5 +160,5 @@ function frame(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
  if(steps%20===1){const n=Object.values(loadState).filter(x=>x==='loaded').length,failed=Object.values(loadState).filter(x=>x==='unavailable').length;$('status').textContent='WASD / drag or mouse lock · E near counter or reference station · '+n+' assets loaded, '+failed+' unavailable · reference volume '+refVolume.toFixed(1)+' mL';}
  R.render(S,camera)}
 const flowAtWater=tubeFlow(1,1200).rate;
-window.__equineEstablishment=()=>({version:'0.2.0-dev',ready:steps>0,x:camera.position.x,z:camera.position.z,mu,pressure,rate,refVolume,remaining,refRunning,pump,batchSavings,inventory:{...inventory},reservations:{...reservations},soundOn,assets:{...loadState},steps,leafCount:count});
+window.__equineEstablishment=()=>({version:'0.2.1-dev',ready:steps>0,x:camera.position.x,z:camera.position.z,mu,pressure,rate,refVolume,remaining,refRunning,pump,batchSavings,inventory:{...inventory},reservations:{...reservations},soundOn,assets:{...loadState},steps,leafCount:count});
 R.setAnimationLoop(frame);

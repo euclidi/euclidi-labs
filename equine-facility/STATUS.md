@@ -7,3 +7,7 @@ Regression repair: owner screenshot showed old 0.1.0 interface and external asse
 Asset-first discovery already performed during preceding development: lab and hospital packs inspected; high-fidelity Blender source conversion unavailable. Authored fixtures are conceptual, not scanned/manufacturer-calibrated. No new cover art. This repair targets compatibility and deployment visibility, not a claim of final visual quality.
 
 Validation: source compatibility checks and Git readback; browser/CI/Pages verification pending. User screenshot is evidence of the OLD revision only. No current rendered screenshot claimed.
+
+## Project boundary
+
+Clinical route and source remain independent of the Cooperative storefront. No storefront UI, inventory, water bar or reference-flow scripts belong in this project. The Cooperative entrypoint was separately corrected to remove its inherited clinical markup.
