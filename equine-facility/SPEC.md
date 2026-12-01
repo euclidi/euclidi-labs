@@ -1,0 +1,3 @@
+# Specification
+
+40 x 40 ft clear arena, 16 ft minimum target overhead clearance, two 10 ft minimum horse access openings, enclosed low-distraction layout, charcoal flooring, separated dirty wash, sample laboratory, clean preparation, staff briefing, lockers, WC and staff entrance. Three.js renderer, GLTF asset hierarchy, orbit and plan views, selectable objects, independent material states, no floating text. Match close-up fidelity of the owner's anatomical master using approved detailed meshes and PBR channels. Avoid full fluid/soft-body simulation; wetness is initially visual only. Veterinary validation is separate from visual development.
