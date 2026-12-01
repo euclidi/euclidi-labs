@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {furnish} from './fixtures.js';
+import {furnish} from './fixtures.js?v=0.2.1';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 const $=id=>document.getElementById(id), view=$('view');
 const S=new T.Scene();S.background=new T.Color(0x272b2c);

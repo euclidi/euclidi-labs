@@ -21,6 +21,14 @@ def diff(current, reference, out):
     return {"status":"compared","changed_pixel_fraction":ratio,"threshold_per_channel":16}
 
 PROFILES = {
+ "equine-facility": {"route":"equine-facility/","ready":"typeof window.__equineReadOnly === 'function' && window.__equineReadOnly().fixtures >= 17","steps":[
+  {"op":"checkpoint","name":"clinical-overview","sample":"window.__equineReadOnly()"},
+  {"op":"expect","js":"document.querySelector('#objectList').options.length > 18"},
+  {"op":"click","target":"#walls"},{"op":"expect","js":"window.__equineReadOnly().walls"},
+  {"op":"click","target":"#walls"},{"op":"expect","js":"!window.__equineReadOnly().walls"},
+  {"op":"click","target":"#plan"},{"op":"checkpoint","name":"clinical-plan","sample":"window.__equineReadOnly()"},
+  {"op":"click","target":"#overview"},{"op":"checkpoint","name":"clinical-return","sample":"window.__equineReadOnly()"}
+ ]},
  "equine-cooperative": {"route":"equine-cooperative/","ready":"window.__equineEstablishment?.().ready === true","steps":[
   {"op":"checkpoint","name":"entrance","sample":"window.__equineEstablishment()"},
   {"op":"hold","key":"w","ms":1200},
