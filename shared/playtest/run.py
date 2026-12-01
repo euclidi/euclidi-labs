@@ -21,6 +21,22 @@ def diff(current, reference, out):
     return {"status":"compared","changed_pixel_fraction":ratio,"threshold_per_channel":16}
 
 PROFILES = {
+ "equine-facility": {"route":"equine-facility/","ready":"window.__equineEstablishment?.().ready === true","steps":[
+  {"op":"checkpoint","name":"entrance","sample":"window.__equineEstablishment()"},
+  {"op":"hold","key":"w","ms":1200},
+  {"op":"expect","js":"window.__equineEstablishment().z < 15.5"},
+  {"op":"click","target":"#pump"},
+  {"op":"expect","js":"!window.__equineEstablishment().pump"},
+  {"op":"click","target":"#fluid"},
+  {"op":"click","target":"#mu"},{"op":"key","key":"End"},
+  {"op":"expect","js":"window.__equineEstablishment().mu > 900 && window.__equineEstablishment().rate < .01"},
+  {"op":"checkpoint","name":"viscosity-high","sample":"window.__equineEstablishment()"},
+  {"op":"click","target":"#resetFlow"},
+  {"op":"expect","js":"window.__equineEstablishment().mu === 1 && window.__equineEstablishment().rate > 1"},
+  {"op":"click","target":"#pump"},
+  {"op":"expect","js":"window.__equineEstablishment().pump"},
+  {"op":"checkpoint","name":"reference-reset","sample":"window.__equineEstablishment()"}
+ ]},
  "drivetrain-lab": {"route":"drivetrain-lab/","ready":"!!window.drivetrainState && window.drivetrainState().meshes > 0","steps":[
   {"op":"checkpoint","name":"assembly","sample":"window.drivetrainState()"},
   {"op":"click","target":"#speed"},{"op":"key","key":"End"},
