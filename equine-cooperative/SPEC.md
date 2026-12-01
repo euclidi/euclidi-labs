@@ -1,0 +1,3 @@
+# Specification
+
+Separate canonical project and route. Modest 9 × 7 m independent shop with a sheltered storefront, concrete brutalist facade and overgrowth, modest waiting bench, customer water bar, small exterior basin, sales counter, cold storage and reference bench. Three.js PBR renderer, first-person collision and touch controls, attached signage, light and optional sound. Fictional inventory reservation/cancellation; no hospital, clinical arena, collection equipment or shared project UI. Reference liquids only: 1–1000 mPa·s viscosity, 0–1200 Pa pressure, ideal Newtonian tube-flow and Reynolds number, 100 mL volume conservation, reservoir depletion, gravity particle trajectories and damped basin waves. Distinguish approximations from calibrated physics.

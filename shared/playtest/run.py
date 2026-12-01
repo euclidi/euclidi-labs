@@ -21,10 +21,10 @@ def diff(current, reference, out):
     return {"status":"compared","changed_pixel_fraction":ratio,"threshold_per_channel":16}
 
 PROFILES = {
- "equine-facility": {"route":"equine-facility/","ready":"window.__equineEstablishment?.().ready === true","steps":[
+ "equine-cooperative": {"route":"equine-cooperative/","ready":"window.__equineEstablishment?.().ready === true","steps":[
   {"op":"checkpoint","name":"entrance","sample":"window.__equineEstablishment()"},
   {"op":"hold","key":"w","ms":1200},
-  {"op":"expect","js":"window.__equineEstablishment().z < 15.5"},
+  {"op":"expect","js":"window.__equineEstablishment().z < 8.5"},
   {"op":"click","target":"#pump"},
   {"op":"expect","js":"!window.__equineEstablishment().pump"},
   {"op":"click","target":"#fluid"},

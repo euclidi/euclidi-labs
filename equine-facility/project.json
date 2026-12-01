@@ -2,8 +2,8 @@
   "id": 9002,
   "title": "EQUINE FACILITY",
   "category": "Simulation",
-  "version": "0.2.0-dev",
-  "description": "Overgrown brutalist cooperative with first-person exploration, fluid-reference bench, reception and clinical inspection.",
+  "version": "0.1.0-dev",
+  "description": "Asset-oriented veterinary facility with orbit inspection, separated clinical rooms and independent material state.",
   "color": "#303030",
   "ink": "#dedede"
 }
