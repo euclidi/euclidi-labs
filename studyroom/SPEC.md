@@ -1,0 +1,3 @@
+# Studyroom specification
+
+Minimal reference-first art practice. Browser edition is a design and interaction companion to the native Win32 application, not a replacement. Scope: flexible reference arrangements with individual folder queues; time intervals and optional visual metaphors; raster painting with pressure, stabilization, brushes, layers, colors, editing, export, project persistence and recording. Canvas raster API selected for the browser artwork surface; native DOM controls for interface. Reference images supplied by the user stay local. Default canvas 1200×900, customizable. No telemetry.

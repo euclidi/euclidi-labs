@@ -1,0 +1,9 @@
+{
+  "id": 9001,
+  "title": "STUDYROOM",
+  "category": "Tools",
+  "version": "0.1.0-dev",
+  "description": "Reference-driven painting practice with timed slideshows, adaptive workspace, layers, and recording.",
+  "color": "#303030",
+  "ink": "#dedede"
+}
