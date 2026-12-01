@@ -2,7 +2,7 @@
   "id": 9002,
   "title": "EQUINE FACILITY",
   "category": "Simulation",
-  "version": "0.3.0-dev",
+  "version": "0.3.1-dev",
   "description": "Asset-oriented veterinary facility with orbit inspection, separated clinical rooms and independent material state.",
   "color": "#303030",
   "ink": "#dedede"
