@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {furnish} from './fixtures.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 const $=id=>document.getElementById(id), view=$('view');
 const S=new T.Scene();S.background=new T.Color(0x272b2c);
@@ -15,6 +15,16 @@ const registry=new Map(),walls=new T.Group(),structure=new T.Group(),high=new T.
 function texture(rgb,variation,repeat){const cv=document.createElement('canvas');cv.width=cv.height=256;const ctx=cv.getContext('2d'),im=ctx.createImageData(256,256);let seed=81;for(let i=0;i<65536;i++){seed=(seed*16807)%2147483647;let n=(seed/2147483647-.5)*variation;for(let k=0;k<3;k++)im.data[4*i+k]=Math.max(0,Math.min(255,rgb[k]+n));im.data[4*i+3]=255}ctx.putImageData(im,0,0);const map=new T.CanvasTexture(cv);map.colorSpace=T.SRGBColorSpace;map.wrapS=map.wrapT=T.RepeatWrapping;map.repeat.set(...repeat);map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return map}
 const M=(c,r=.65,m=0,extra={})=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m,...extra});
 const rubber=M(0xffffff,.91,0,{map:texture([48,51,52],9,[15,15])}),resin=M(0xffffff,.76,0,{map:texture([62,65,65],7,[10,28])}),wall=M(0xdedfd8,.68),trim=M(0x4a5051,.43,.48),steel=M(0xc1c9ca,.34,.78),padding=M(0x333a36,.59,0,{map:texture([205,205,205],12,[3,3])}),base=M(0x292d2e,.84),doorMat=M(0xb4bcb9,.48,.2);
+// Coherent procedural microstructure: tileable height and derived normal maps, no fake photographs.
+function surface(kind,repeat){
+const N=256,h=new Float32Array(N*N);let s=kind==='steel'?49:91;
+const rnd=()=>{s=s*16807%2147483647;return s/2147483647};
+for(let y=0;y<N;y++){let line=rnd();for(let x=0;x<N;x++){let r=rnd();h[y*N+x]=kind==='steel'?line*.82+r*.18:kind==='rubber'?r*.7+Math.sin(x*.57)*Math.sin(y*.61)*.15+.15:r*.65+.15*Math.sin(x*.21+y*.15)+.18}}
+const cv=document.createElement('canvas');cv.width=cv.height=N;let c=cv.getContext('2d'),d=c.createImageData(N,N);
+for(let y=0;y<N;y++)for(let x=0;x<N;x++){let i=(y*N+x)*4,dx=(h[y*N+(x+1)%N]-h[y*N+(x+N-1)%N])*.6,dy=(h[((y+1)%N)*N+x]-h[((y+N-1)%N)*N+x])*.6,len=Math.hypot(dx,dy,1);d.data[i]=128-127*dx/len;d.data[i+1]=128-127*dy/len;d.data[i+2]=128+127/len;d.data[i+3]=255}c.putImageData(d,0,0);const t=new T.CanvasTexture(cv);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(...repeat);t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return t;
+}
+rubber.normalMap=surface('rubber',[14,14]);rubber.normalScale.set(.28,.28);resin.normalMap=surface('resin',[10,28]);resin.normalScale.set(.12,.12);steel.normalMap=surface('steel',[4,4]);steel.normalScale.set(.17,.17);padding.normalMap=surface('rubber',[3,3]);padding.normalScale.set(.12,.12);wall.normalMap=surface('resin',[3,3]);wall.normalScale.set(.06,.06);
+
 function box(w,h,d,x,y,z,m,p=structure){const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;p.add(o);return o}
 function register(id,label,material,root,details={}){const meshes=[];root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.userData.assetId=id;o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();for(const m of [].concat(o.material)){if('roughness' in m)m.userData.dryRoughness=m.roughness}meshes.push(o)}});registry.set(id,{id,label,material,root,meshes,wet:0,...details});return root}
 box(19.3,.38,17,-.0,-.23,0,base);
@@ -45,28 +55,16 @@ const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32Buffer
 for(const side of [-1,1]){const curve=new T.CatmullRomCurve3(sections.map(([z,cy,rx,ry])=>new T.Vector3(side*rx*.87,cy-ry*.50,z)));phantom.add(new T.Mesh(new T.TubeGeometry(curve,100,.004,8,false),trim))}
 for(const z of [-.65,.53]){box(.76,.055,.60,0,.027,z,steel,phantom);box(.23,.75,.26,0,.43,z,trim,phantom);box(.18,.38,.19,0,.99,z,steel,phantom);for(const x of [-.29,.29])for(const zz of [-.22,.22]){const bolt=new T.Mesh(new T.CylinderGeometry(.027,.027,.025,6),steel);bolt.position.set(x,.065,z+zz);phantom.add(bolt)}const pin=new T.Mesh(new T.CylinderGeometry(.018,.018,.32,20),steel);pin.rotation.z=Math.PI/2;pin.position.set(0,.99,z);phantom.add(pin)}box(.44,.12,1.48,0,1.15,-.06,trim,phantom);
 register('phantom','Adjustable padded phantom (custom development geometry)','Vinyl / steel',phantom,{validation:'Not manufacturer validated'});
-const loader=new GLTFLoader(),cache=new Map(),loads={};let selected=null;
-const assets=[
-{id:'wash-rack',model:'steel_frame_shelves_01',label:'Equipment shelving',material:'Steel / shelf panels',x:-8.7,z:-7.1,height:1.85,rot:Math.PI/2},
-{id:'wash-cart',model:'industrial_storage_cart',label:'Service cart',material:'Coated metal',x:-5.6,z:-6.9,height:.95},
-{id:'lab-desk',model:'metal_office_desk',label:'Laboratory workbench candidate',material:'Painted metal',x:-6.8,z:-4.85,height:.85},
-{id:'lab-microscope',model:'industrial_microscope',label:'Microscope candidate',material:'Metal / optical glass',x:-7.1,z:-4.85,y:.86,height:.42},
-{id:'prep-rack',model:'steel_frame_shelves_01',label:'Clean supply shelf',material:'Steel / shelf panels',x:-8.6,z:-1.7,height:1.85,rot:Math.PI/2},
-{id:'brief-desk',model:'metal_office_desk',label:'Briefing desk',material:'Painted metal',x:-6.8,z:1.15,height:.78},
-{id:'brief-stool',model:'metal_stool_01',label:'Staff stool',material:'Metal / upholstery',x:-6.7,z:2.15,height:.75},
-{id:'locker-shelf',model:'steel_frame_shelves_02',label:'Staff supply shelving',material:'Steel / shelf panels',x:-8.6,z:4.2,height:1.85,rot:Math.PI/2},
-{id:'bath-plunger',model:'plunger',label:'Janitorial plunger',material:'Rubber / wood',x:-8.5,z:7.6,height:.5}];
-function report(){const done=Object.values(loads).filter(x=>x==='loaded').length;$('loadlist').textContent=assets.map(a=>a.label+': '+(loads[a.id]||'pending')).join('\n');$('status').textContent='Facility / '+done+' of '+assets.length+' external asset instances loaded · click to inspect';}
-async function model(name){if(!cache.has(name))cache.set(name,(async()=>{let url;try{const res=await fetch('https://api.polyhaven.com/files/'+encodeURIComponent(name));if(!res.ok)throw Error(res.status);const j=await res.json();url=j.gltf?.['1k']?.gltf?.url;if(!url)throw Error('No 1k glTF')}catch{url='https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/'+name+'/'+name+'_1k.gltf'}return (await loader.loadAsync(url)).scene})());return cache.get(name)}
-async function place(a){loads[a.id]='loading';report();try{const original=await model(a.model);const o=original.clone(true);o.updateMatrixWorld(true);const bb=new T.Box3().setFromObject(o),size=bb.getSize(new T.Vector3());if(!size.y||!Number.isFinite(size.y))throw Error('Invalid bounds');const factor=a.height/size.y;const g=new T.Group();g.position.set(a.x,a.y||0,a.z);g.rotation.y=a.rot||0;g.add(o);o.scale.multiplyScalar(factor);const center=bb.getCenter(new T.Vector3());o.position.sub(new T.Vector3(center.x,bb.min.y,center.z).multiplyScalar(factor));fixtures.add(g);register(a.id,a.label,a.material,g,{source:'Poly Haven / '+a.model});loads[a.id]='loaded'}catch(e){loads[a.id]='unavailable';console.warn('Asset unavailable',a.model,e.message)}report()}
-for(const a of assets)place(a);
+const items=furnish({parent:fixtures,register,materials:{steel,trim,wall}});let selected=null;
+function report(){$('loadlist').textContent=items.join('\n');$('status').textContent='Clinical facility · '+registry.size+' independently inspectable objects';}
 const presets={overview:[-.2,.2,0,22,24,27],arena:[3.35,.7,0,13,13,18],wash:[-6.8,.8,-6.9,1,5,-1],lab:[-6.8,.8,-4.15,1,5,1],prep:[-6.8,.8,-1.4,1,5,4],brief:[-6.8,.8,1.4,1,5,7],locker:[-6.8,.8,4.15,1,5,10],bath:[-6.8,.8,6.9,1,5,13]};
-function focus(k){const p=presets[k]||presets.overview;controls.target.set(...p.slice(0,3));camera.position.set(...p.slice(3));controls.update()}
-function select(id){selected=registry.get(id)||null;$('selected').textContent=selected?.label||'Select a surface or object';$('properties').textContent=selected?selected.material+(selected.source?' · '+selected.source:'')+(selected.validation?' · '+selected.validation:''):'';$('wet').disabled=$('dry').disabled=!selected;$('wet').value=selected?selected.wet*100:0;$('wetvalue').value=$('wet').value+'%'}
+function focus(k){const p=presets[k]||presets.overview;controls.target.set(...p.slice(0,3));camera.position.set(...p.slice(3));if(k==='overview'&&view.clientWidth/view.clientHeight<.9)camera.position.sub(controls.target).multiplyScalar(1.35).add(controls.target);controls.update()}
+function select(id){selected=registry.get(id)||null;$('objectList').value=selected?.id||'';$('selected').textContent=selected?.label||'Select a surface or object';$('properties').textContent=selected?selected.material+(selected.source?' · '+selected.source:'')+(selected.validation?' · '+selected.validation:''):'';$('wet').disabled=$('dry').disabled=!selected;$('wet').value=selected?selected.wet*100:0;$('wetvalue').value=$('wet').value+'%'}
+$('objectList').innerHTML='<option value="">Select object…</option>'+[...registry.values()].map(o=>'<option value="'+o.id+'">'+o.label+'</option>').join('');$('objectList').onchange=e=>select(e.target.value);
 function setWet(v){if(!selected)return;selected.wet=T.MathUtils.clamp(v,0,1);for(const mesh of selected.meshes)for(const m of [].concat(mesh.material))if('roughness' in m)m.roughness=T.MathUtils.lerp(m.userData.dryRoughness,.16,selected.wet);$('wet').value=selected.wet*100;$('wetvalue').value=Math.round(selected.wet*100)+'%'}
 $('wet').oninput=e=>setWet(Number(e.target.value)/100);$('dry').onclick=()=>setWet(0);
-const ray=new T.Raycaster();let start=null;renderer.domElement.addEventListener('pointerdown',e=>{start=[e.clientX,e.clientY]});renderer.domElement.addEventListener('pointerup',e=>{if(!start||Math.hypot(e.clientX-start[0],e.clientY-start[1])>5)return;const r=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1)),camera);const hits=ray.intersectObjects([fixtures,structure,walls,high],true);const hit=hits.find(h=>h.object.userData.assetId&&h.object.visible);select(hit?.object.userData.assetId)});
+const ray=new T.Raycaster();let start=null;renderer.domElement.addEventListener('pointerdown',e=>{start=[e.clientX,e.clientY]});renderer.domElement.addEventListener('pointerup',e=>{if(!start||Math.hypot(e.clientX-start[0],e.clientY-start[1])>5)return;const r=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1)),camera);const hits=ray.intersectObjects([fixtures,structure,walls,high],true);const visible=o=>{for(let p=o;p;p=p.parent)if(!p.visible)return false;return true};const hit=hits.find(h=>visible(h.object));select(hit?.object.userData.assetId)});
 $('room').onchange=e=>focus(e.target.value);$('overview').onclick=()=>{focus('overview');$('room').value='overview'};$('plan').onclick=()=>{controls.target.set(0,0,0);camera.position.set(0,31,.001);controls.update()};$('walls').onclick=()=>{high.visible=!high.visible;$('walls').setAttribute('aria-pressed',String(high.visible))};
-new ResizeObserver(()=>{const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}).observe(view);
+new ResizeObserver(()=>{const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h);camera.aspect=w/Math.max(1,h);camera.fov=w/h<.9?55:41;camera.updateProjectionMatrix()}).observe(view);
 focus('overview');report();renderer.setAnimationLoop(()=>{controls.update();renderer.render(S,camera)});
-window.__equineReadOnly=()=>({assets:{...loads},objects:registry.size,selected:selected?.id||null,wet:selected?.wet||0,walls:high.visible,room:$('room').value});
+window.__equineReadOnly=()=>({fixtures:items.length,objects:registry.size,selected:selected?.id||null,wet:selected?.wet||0,walls:high.visible,room:$('room').value});
