@@ -71,8 +71,8 @@ const paving=M(0x909087,.9),interiorFloor=M(0xa5a29a,.65);
 architecturalFinish(paving,'stone');architecturalFinish(interiorFloor,'stone');
 slab(14,.22,15,0,-.15,1.5,soil);
 slab(9.34,.22,7.34,0,-.09,-.5,interiorFloor);
-slab(10.4,.20,5.9,0,-.08,6.25,paving);
-slab(3.2,.015,5.85,0,.027,6.225,stone);
+slab(10.4,.20,6.2,0,-.08,6.1,paving);
+slab(3.2,.015,6.12,0,.027,6.12,stone);
 for(let x=-4.8;x<=4.8;x+=1.2){if(Math.abs(x)<1.65)continue;for(let z=3.8;z<9.15;z+=1.2)slab(1.17,.018,1.17,x,.031,z,paving,false,.006);}
 for(const x of [-5.2,5.2])slab(.12,.1,5.9,x,.04,6.25,concrete,true);
 slab(10.4,.1,.12,0,.04,9.2,concrete);
@@ -142,13 +142,13 @@ for(let x=-4.2;x<=4.2;x+=.38){if(Math.abs(x)<1.05)continue;const length=.7+rand(
 leaves.count=count;leaves.instanceMatrix.needsUpdate=true;
 // Real-model candidates, loaded independently from the existing clinical study.
 const modelLoader=new GLTFLoader();
-async function prop(name,x,z,h,y=0){loadState[name]='loading';try{const res=await fetch('https://api.polyhaven.com/files/'+name);if(!res.ok)throw Error(res.status);const json=await res.json();const url=json.gltf?.['1k']?.gltf?.url;if(!url)throw Error('missing gltf');const o=(await modelLoader.loadAsync(url)).scene;const b=new T.Box3().setFromObject(o),v=b.getSize(new T.Vector3()),c=b.getCenter(new T.Vector3());if(v.y<=0)throw Error('bounds');const scale=h/v.y;o.scale.setScalar(scale);o.position.set(x-c.x*scale,y-b.min.y*scale,z-c.z*scale);o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});S.add(o);o.updateMatrixWorld(true);if(y===0){const bb=new T.Box3().setFromObject(o),box=[bb.min.x,bb.max.x,bb.min.z,bb.max.z];if(!routeAudit([...colliders,box]).ok){S.remove(o);loadState[name]='rejected: circulation';return;}colliders.push(box);}loadState[name]='loaded'}catch{loadState[name]='unavailable'}}
+async function prop(name,x,z,h,y=0){loadState[name]='loading';try{const res=await fetch('https://api.polyhaven.com/files/'+name);if(!res.ok)throw Error(res.status);const json=await res.json();const url=json.gltf?.['1k']?.gltf?.url;if(!url)throw Error('missing gltf');const o=(await modelLoader.loadAsync(url)).scene;const b=new T.Box3().setFromObject(o),v=b.getSize(new T.Vector3()),c=b.getCenter(new T.Vector3());if(v.y<=0)throw Error('bounds');const scale=h/v.y;o.scale.setScalar(scale);o.position.set(x-c.x*scale,y-b.min.y*scale,z-c.z*scale);o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});S.add(o);o.updateMatrixWorld(true);if(y===0){const bb=new T.Box3().setFromObject(o),box=[bb.min.x,bb.max.x,bb.min.z,bb.max.z];const audit=routeAudit([...colliders,box]);if(!audit.ok){S.remove(o);loadState[name]='rejected: circulation';return;}colliders.push(box);layoutAudit=audit;}loadState[name]='loaded'}catch{loadState[name]='unavailable'}}
 prop('metal_stool_01',-2.1,-3.05,.68);prop('potted_plant_01',-3.9,2.25,.65);prop('industrial_wall_sconce',-3.7,-3.6,.35,2.6);
 // Separate fluid-reference rig: ideal pressure-driven tube with fixed geometry.
 const rx=F.reference.x,rz=F.reference.z;slab(1.65,.85,.75,rx,.425,rz,dark,true);slab(F.reference.w,.1,F.reference.d,rx,.9,rz,stone,true);
 pipe([[rx-.33,1.1,rz-.2],[rx-.33,1.24,rz-.2],[rx,1.26,rz-.2],[rx+.33,1.24,rz-.2],[rx+.33,1.14,rz-.2]],.006);
 slab(.78,.035,.45,rx,.978,rz-.05,metal);
-sign('REFERENCE TEST','NON-BIOLOGICAL FLUID',rx,.45,rz+.395,1.4,.43);
+sign('REFERENCE TEST','REFERENCE FLUID',rx-.88,.45,rz,.77,.4,-Math.PI/2);
 const reference={x:rx+.33,y:1.14,z:rz-.2,end:1.0};spouts.push(reference);
 const fluidMat=new T.MeshPhysicalMaterial({color:0x9abcc1,roughness:.075,metalness:.05,transparent:true,opacity:.73,clearcoat:1,depthWrite:false});
 const drops=new T.InstancedMesh(new T.SphereGeometry(1,8,6),fluidMat,spouts.length*28);S.add(drops);
@@ -179,7 +179,7 @@ $('sound').onclick=async()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'So
 function footstep(){if(!audio||!soundOn)return;const b=audio.createBuffer(1,Math.floor(audio.sampleRate*.11),audio.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.exp(-i/(a.length*.16));const source=audio.createBufferSource();source.buffer=b;const f=audio.createBiquadFilter();f.type='lowpass';f.frequency.value=480;const g=audio.createGain();g.gain.value=.12;source.connect(f).connect(g).connect(audio.destination);source.start();}
 let drag=null;R.domElement.addEventListener('pointerdown',e=>{if(!control.isLocked){drag=[e.clientX,e.clientY];R.domElement.setPointerCapture(e.pointerId)}});R.domElement.addEventListener('pointermove',e=>{if(!drag||control.isLocked)return;const q=new T.Euler().setFromQuaternion(camera.quaternion,'YXZ');q.y-=(e.clientX-drag[0])*.004;q.x=T.MathUtils.clamp(q.x-(e.clientY-drag[1])*.004,-1.45,1.45);camera.quaternion.setFromEuler(q);drag=[e.clientX,e.clientY]});R.domElement.addEventListener('pointerup',()=>drag=null);R.domElement.addEventListener('pointercancel',()=>drag=null);
 const nav=document.createElement('div');nav.style.cssText='position:absolute;bottom:65px;left:12px;display:none;grid-template-columns:repeat(3,44px);gap:4px;z-index:2;touch-action:none';nav.innerHTML='<span></span><button data-key="KeyW">↑</button><span></span><button data-key="KeyA">←</button><button data-key="KeyS">↓</button><button data-key="KeyD">→</button>';view.append(nav);if(matchMedia('(pointer:coarse)').matches)nav.style.display='grid';for(const b of nav.querySelectorAll('button')){b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(b.dataset.key)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys.delete(b.dataset.key)}
-const doorBounds=new T.Box3();let doorObstacle=null;function free(x,z){return walkable(x,z,colliders)&&(!doorObstacle||walkable(x,z,[doorObstacle]));}
+let layoutAudit=routeAudit(colliders);const doorBounds=new T.Box3();let doorObstacle=null;function free(x,z){return walkable(x,z,colliders)&&(!doorObstacle||walkable(x,z,[doorObstacle]));}
 const dir=new T.Vector3(),right=new T.Vector3(),delta=new T.Vector3(),upAxis=new T.Vector3(0,1,0);let simTime=0,last=performance.now();
 new ResizeObserver(()=>{const w=view.clientWidth,h=view.clientHeight;if(w&&h){R.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}}).observe(view);
 function frame(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;simTime+=dt;steps++;coldAngle+=( (coldOpen?Math.PI*.52:0)-coldAngle)*(1-Math.exp(-dt*8));coldDoor.rotation.y=coldAngle;coldDoor.updateMatrixWorld(true);doorBounds.setFromObject(coldDoor);doorObstacle=[doorBounds.min.x,doorBounds.max.x,doorBounds.min.z,doorBounds.max.z];coldTemp+=( (coldOpen?20:4)-coldTemp)*(1-Math.exp(-dt/(coldOpen?65:120)));if(steps%20===1)updateColdScreen();
@@ -191,8 +191,8 @@ function frame(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
  waveClock+=dt;while(waveClock>=1/120){waveClock-=1/120;for(const p of pools)waveStep(p.h,p.v,p.n,p.width/(p.n-1),1/120,.55,2.4,p.depth/(p.n-1),p.scratch);}
  for(const p of pools){const a=p.mesh.geometry.attributes.position;for(let i=0;i<a.count;i++)a.setY(i,p.h[i]);a.needsUpdate=true;p.mesh.geometry.computeVertexNormals();}
  if(steps%15===0)$('tankOut').textContent='Supply '+remaining.toFixed(1)+' mL · collected '+refVolume.toFixed(1)+' mL';
- if(steps%20===1){const station=nearestStation();$('interact').disabled=!station;$('interact').textContent=station?'Use '+station:'Use / E';const n=Object.values(loadState).filter(x=>x==='loaded').length,failed=Object.values(loadState).filter(x=>x==='unavailable').length;$('status').textContent='WASD / drag or mouse lock · E near counter, cold cabinet or reference station · '+n+' assets loaded, '+failed+' unavailable · reference volume '+refVolume.toFixed(1)+' mL';}
+ if(steps%20===1){const station=nearestStation();$('interact').disabled=!station;$('interact').textContent=station?'Use '+station:'Use / E';const n=Object.values(loadState).filter(x=>x==='loaded').length,failed=Object.values(loadState).filter(x=>x==='unavailable'||x.startsWith('rejected')).length;$('status').textContent='WASD / drag or mouse lock · E near counter, cold cabinet or reference station · '+n+' assets loaded, '+failed+' unavailable · reference volume '+refVolume.toFixed(1)+' mL';}
  R.render(S,camera)}
 const flowAtWater=tubeFlow(1,1200).rate;
-window.__equineEstablishment=()=>({project:'equine-cooperative',version:'0.4.0-dev',ready:steps>0,x:camera.position.x,z:camera.position.z,mu,pressure,rate,refVolume,remaining,refRunning,pump,batchSavings,inventory:{...inventory},reservations:{...reservations},stockPersistent,coldOpen,coldTemp,vesselHeight,poolPeak:Math.max(...pools[0].h.map(Math.abs)),layout:routeAudit(colliders),station:nearestStation(),soundOn,assets:{...loadState},steps,leafCount:count});
+window.__equineEstablishment=()=>({project:'equine-cooperative',version:'0.4.0-dev',ready:steps>0,x:camera.position.x,z:camera.position.z,mu,pressure,rate,refVolume,remaining,refRunning,pump,batchSavings,inventory:{...inventory},reservations:{...reservations},stockPersistent,coldOpen,coldTemp,vesselHeight,poolPeak:Math.max(...pools[0].h.map(Math.abs)),layout:layoutAudit,station:nearestStation(),soundOn,assets:{...loadState},steps,leafCount:count});
 R.setAnimationLoop(frame);

@@ -23,7 +23,7 @@ The project index below is generated from registered project manifests.
 - [JUMP](jumping-lab/README.md) — 0.2.0-dev · [Spec](jumping-lab/SPEC.md) · [Roadmap](jumping-lab/ROADMAP.md) · [Status](jumping-lab/STATUS.md)
 - [STUDYROOM](studyroom/README.md) — 0.1.0-dev · [Spec](studyroom/SPEC.md) · [Roadmap](studyroom/ROADMAP.md) · [Status](studyroom/STATUS.md)
 - [EQUINE FACILITY](equine-facility/README.md) — 0.3.0-dev · [Spec](equine-facility/SPEC.md) · [Roadmap](equine-facility/ROADMAP.md) · [Status](equine-facility/STATUS.md)
-- [EQUINE COOPERATIVE](equine-cooperative/README.md) — 0.3.0-dev · [Spec](equine-cooperative/SPEC.md) · [Roadmap](equine-cooperative/ROADMAP.md) · [Status](equine-cooperative/STATUS.md)
+- [EQUINE COOPERATIVE](equine-cooperative/README.md) — 0.4.0-dev · [Spec](equine-cooperative/SPEC.md) · [Roadmap](equine-cooperative/ROADMAP.md) · [Status](equine-cooperative/STATUS.md)
 <!-- PROJECT INDEX END -->
 
 ## Development

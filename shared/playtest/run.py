@@ -30,11 +30,12 @@ PROFILES = {
   {"op":"click","target":"#plan"},{"op":"checkpoint","name":"clinical-plan","sample":"window.__equineReadOnly()"},
   {"op":"click","target":"#overview"},{"op":"checkpoint","name":"clinical-return","sample":"window.__equineReadOnly()"}
  ]},
- "equine-cooperative": {"route":"equine-cooperative/","ready":"window.__equineEstablishment?.().ready === true && window.__equineEstablishment().version === '0.3.0-dev'","steps":[
+ "equine-cooperative": {"route":"equine-cooperative/","ready":"window.__equineEstablishment?.().ready === true && window.__equineEstablishment().version === '0.4.0-dev'","steps":[
   {"op":"expect","js":"document.body.dataset.project === \'equine-cooperative\' && !document.querySelector(\'#objectList\') && !document.querySelector(\'#room\') && !document.querySelector(\'#wet\') && !window.__equineReadOnly"},
+  {"op":"expect","js":"window.__equineEstablishment().layout.ok"},
   {"op":"checkpoint","name":"entrance","sample":"window.__equineEstablishment()"},
   {"op":"hold","key":"w","ms":1200},
-  {"op":"expect","js":"window.__equineEstablishment().z < 8.5"},
+  {"op":"expect","js":"window.__equineEstablishment().z < 7.5"},
   {"op":"click","target":"#pump"},
   {"op":"expect","js":"!window.__equineEstablishment().pump"},
   {"op":"click","target":"#fluid"},

@@ -4,3 +4,6 @@ An independent small mom-and-pop equine breeding-supply store, not the separate 
 
 ## 0.3 controls
 Use E near the cold cabinet to open or close its door; displayed cabinet temperature is a simple demonstration, not validated cold-chain storage. Fictional reservations persist on the device when browser storage is available. Escape closes panels; movement pauses while a panel is open.
+
+## 0.4 layout
+Clear central entrance, left wall customer water bar, right public reference bench, rear-left reception, rear-right screened staff stock area. Exterior basin and waiting bench sit on opposite sides of the approach. Use the context button or E near stations. Cabinet door participates in collision.
