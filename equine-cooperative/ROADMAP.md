@@ -4,3 +4,5 @@
 - Calibrate wave grid dimensions, add impact coupling, drainage, wettability and measured reference properties; no clinical calibration claims.
 - Complete local fictional stock persistence, cold-storage visualization and accessibility; maintain separate storefront project.
 - Execute browser smoke and interaction tests, inspect screenshots and confirm Pages revision and storage guard.
+
+After 0.3: validate cabinet visuals and reachability, improve true contact-angle, wetting and splash coupling, replace authored props/vegetation with verified high-fidelity models, complete rendering/performance and Pages verification. Local inventory persistence and simplified cabinet simulation are implemented; browser checks pending.
