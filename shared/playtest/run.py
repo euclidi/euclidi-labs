@@ -21,6 +21,7 @@ def diff(current, reference, out):
     return {"status":"compared","changed_pixel_fraction":ratio,"threshold_per_channel":16}
 
 PROFILES = {
+ "light-lab": {"route":"light-lab/","ready":"window.lightLabState?.().models > 0","steps":[{"op":"checkpoint","name":"initial","sample":"window.lightLabState()"},{"op":"click","target":"#orbit"},{"op":"expect","js":"Math.abs(window.lightLabState().yaw)>5"},{"op":"click","target":"#orbit"},{"op":"click","target":"#lightorbit"},{"op":"expect","js":"window.lightLabState().azimuth > -35"},{"op":"click","target":"#lightorbit"},{"op":"checkpoint","name":"light-orbit","sample":"window.lightLabState()"},{"op":"click","target":"#fit"},{"op":"expect","js":"window.lightLabState().yaw===0"}]},
  "drivetrain-lab": {"route":"drivetrain-lab/","ready":"!!window.drivetrainState && window.drivetrainState().meshes > 0","steps":[
   {"op":"checkpoint","name":"assembly","sample":"window.drivetrainState()"},
   {"op":"click","target":"#speed"},{"op":"key","key":"End"},

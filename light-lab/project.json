@@ -1,0 +1,9 @@
+{
+  "id": 14,
+  "title": "LIGHT LAB",
+  "category": "Tools",
+  "version": "0.1.0-dev",
+  "description": "Universal model and portrait lighting workstation with a categorized asset browser, synchronized comparison, directional shadows and material studies.",
+  "color": "#303030",
+  "ink": "#dedede"
+}

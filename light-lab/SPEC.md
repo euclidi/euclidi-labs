@@ -1,0 +1,3 @@
+# Specification
+
+Maintain two adult reference heads with shared orthographic framing, directional light, cast shadows, model/light orbit, daylight timeline, presets, material overrides and diagnostic render modes. Preserve original materials and local imports (GLB/glTF, OBJ/MTL, FBX, STL, PLY, DAE, basic VRM). Desktop-first utilitarian grayscale workstation: library left, pitch-black viewport center, inspector right, transport below; responsive mobile layout. Categorize all accessible models; reuse browser-local Model Archive storage and published compatible assets. Do not expose private Drive locators or duplicate model binaries. No player telemetry.
