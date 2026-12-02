@@ -8,3 +8,5 @@
 
 - 0.3: custom grid, reference pan and intervals, trace alignment, rectangle selection transforms, blend modes, procedural textured brushes, local recovery; dedicated browser CI.
 - Remaining: free floating docking, brush library and authentic timer art, true masks and advanced color operations, recording streaming and endurance, native parity, visual QA.
+
+- 0.4: routine/archives, reference library, paper/comparison, brush controls, view transforms and recovery history. Remaining from quality audit: independently named sessions and exact complete project portability; reference history/bookmarks and content-hash deduplication; customizable shortcuts/radial menus/physical pen mapping; true clipping masks; custom imported brushes; genuine edge/palette analysis and measuring; authentic timer assets; long-duration disk recording; tile undo; unrestricted docking; offline native parity; cross-browser/hardware tests.

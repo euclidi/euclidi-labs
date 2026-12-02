@@ -11,3 +11,7 @@ Study keeps references stationary; Slideshow advances unpinned panels at each ti
 ## 0.3 workspace
 
 Custom reference desk (1–8 panels, columns and per-panel spans), panel ordering, panning, independent slideshow intervals, guide positioning/rotation/scale, selection transforms, textured procedural brushes, pressure response presets, blend modes, layer naming/duplication and local IndexedDB recovery. Browser recovery is opt-in through Recover, not automatic replacement. Private files are not uploaded.
+
+## 0.4 workbench
+
+Practice routines with timed stages and archive-first progression, local study archive and contact sheets, reference thumbnails/favorites/exclusions and metadata duplicate removal, paper and comparison views, non-destructive rotation/mirror/pan/grid, brush cursor and presets, alpha lock, recent/custom colors, keyboard gestures and optional quiet notification. Workbench preferences are local; no telemetry. Use Recover for latest session, Workbench > Recovery history for bounded previous snapshots.

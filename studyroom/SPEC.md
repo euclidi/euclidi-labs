@@ -9,3 +9,7 @@ Manual study, timed slideshows, non-destructive trace overlay, reference-only li
 ### 0.3 extension
 
 Custom grid arrangement and per-panel timing; reference panning; independently movable and lockable trace guide; selection transforms; pressure response; blend modes; device-local recoverable artwork and reference session. Layout is a configurable grid, not arbitrary floating windows. Maintain independent browser and native implementations.
+
+## Approved workbench quality-of-life direction
+
+Utilitarian, affordable, local-first studio: routine builder, archive/contact sheets, reference library, presentation-only analysis, drawing ergonomics, compact optional controls, recovery history. No compulsory cloud, social reward systems, subscription, or decorative distractions. Preserve actual artwork independent of visual modes. Full approved audit remains the backlog, not all implemented in 0.4.

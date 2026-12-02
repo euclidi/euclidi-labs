@@ -21,7 +21,7 @@ The project index below is generated from registered project manifests.
 - [DRIVETRAIN LAB](drivetrain-lab/README.md) — 0.1.0-dev · [Spec](drivetrain-lab/SPEC.md) · [Roadmap](drivetrain-lab/ROADMAP.md) · [Status](drivetrain-lab/STATUS.md)
 - [FOOT POSE LAB](foot-pose-lab/README.md) — 0.2.2-dev · [Spec](foot-pose-lab/SPEC.md) · [Roadmap](foot-pose-lab/ROADMAP.md) · [Status](foot-pose-lab/STATUS.md)
 - [JUMP](jumping-lab/README.md) — 0.2.0-dev · [Spec](jumping-lab/SPEC.md) · [Roadmap](jumping-lab/ROADMAP.md) · [Status](jumping-lab/STATUS.md)
-- [STUDYROOM](studyroom/README.md) — 0.3.0-dev · [Spec](studyroom/SPEC.md) · [Roadmap](studyroom/ROADMAP.md) · [Status](studyroom/STATUS.md)
+- [STUDYROOM](studyroom/README.md) — 0.4.0-dev · [Spec](studyroom/SPEC.md) · [Roadmap](studyroom/ROADMAP.md) · [Status](studyroom/STATUS.md)
 <!-- PROJECT INDEX END -->
 
 ## Development
