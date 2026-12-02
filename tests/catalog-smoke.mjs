@@ -60,7 +60,7 @@ try {
     assert.equal(await page.locator('#os-boot-title').textContent(),'Euclidi OS');
     assert.equal(await page.locator('header').isVisible(),true);
     assert.equal(await page.locator('#search').isVisible(),true);
-    assert.equal(await page.locator('dialog').count(),0);
+    assert.equal(await page.locator('dialog[open]').count(),0,'boot must not open a modal');
     assert.ok(await page.locator('#os-boot').evaluate(e=>e.clientWidth<=innerWidth&&e.scrollWidth<=e.clientWidth));
     const toolbar=await page.locator('.toolbar').boundingBox();
     await page.locator('#boot-replay').click();
