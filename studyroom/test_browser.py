@@ -95,6 +95,23 @@ def run(browser,name,w,h,touch):
         page.locator("#workArchive").click()
         expect("routine archived","document.querySelectorAll('#archiveList .archive-item').length===2")
         page.locator("#archiveClose").click()
+        page.locator("#workbench").click()
+        page.locator("#workSessions").click()
+        page.locator("#namedTitle").fill("CI workspace")
+        page.locator("#namedSave").click()
+        expect("named session saved","document.querySelectorAll('#namedList .named-row').length===1")
+        page.locator("#namedClose").click()
+        page.locator("#workbench").click()
+        with page.expect_download() as event:
+            page.locator("#portableSave").click()
+        exported=dest/"workspace.studyroompack"
+        event.value.save_as(str(exported))
+        page.locator("#layout").select_option("1")
+        page.locator("#portableFile").set_input_files(str(exported))
+        expect("portable layout restored","document.querySelectorAll('#refgrid .ref').length===4")
+        expect("portable reference restored","document.querySelector('.ref img').naturalWidth===96")
+        exported.unlink()
+        snap("portable-workspace")
         expect("no page overflow","document.documentElement.scrollWidth<=innerWidth+1")
         assert not errors,errors
         status="passed"

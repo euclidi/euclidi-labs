@@ -1,4 +1,4 @@
-# Status — 0.4.0-dev
+# Status — 0.5.0-dev
 
 Browser prototype: functional preset reference layouts, split resizing, input/drop files, timer, raster brush and fill, layers, color wheel, undo/redo, PNG and JSON project export, MediaRecorder artwork capture. Timer artwork is preliminary, not final high-fidelity art. Recording codec and hardware pen support depend on browser. Save project preserves artwork layers, not references or settings. No free docking or independent timer intervals yet.
 
@@ -21,3 +21,7 @@ First dedicated CI attempt failed at browser installation (Ubuntu 26.04 incompat
 ## 0.4 workbench implementation
 
 Previous 0.3 dedicated desktop/mobile browser tests and Pages deployment passed (run 46801486470 and 46801483890). New source: local archive/routine workflow, contact sheets, reference list/favorites/exclusions, metadata-only dedup, paper/comparison modes, view transforms, guides, brush presets/cursor/alpha lock, recent/custom colors, keyboard controls, local recovery history and preferences. New JS syntax checked; browser test and Pages verification pending. Archive uses flattened artwork PNG and retains up to 36 recent images per contact sheet; recovery retains latest plus up to three periodic backups. No subscription/telemetry. Asset-first catalog and rules reviewed; wooden UI sound pack, palette archive and paper UI packs identified, not imported (no verified compatible extracted files); interval sound is a quiet procedural tone, not authentic mechanical sound. High fidelity timer/texture work remains. Native build unchanged, long-duration recording and true clipping still outstanding.
+
+## 0.5 portability
+
+0.4 browser validation passed (run 46825215052) and Pages deployed (46825212038). Added versioned portable workspace format, independent named local snapshots, validated metadata and exact image dimensions, shuffle order persistence, and test coverage for round-trip export/import and named sessions. JS syntax passed, runtime tests pending. Portable archives are capped at 512 MiB; local sessions at 20, quota dependent. Routine execution state, library archive, and all global preferences are not included. No new external artwork needed for this storage-focused pass; current Drive catalog and rules reviewed, relevant brush/palette/anatomy categories checked. No native build changes.

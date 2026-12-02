@@ -13,3 +13,5 @@ Custom grid arrangement and per-panel timing; reference panning; independently m
 ## Approved workbench quality-of-life direction
 
 Utilitarian, affordable, local-first studio: routine builder, archive/contact sheets, reference library, presentation-only analysis, drawing ergonomics, compact optional controls, recovery history. No compulsory cloud, social reward systems, subscription, or decorative distractions. Preserve actual artwork independent of visual modes. Full approved audit remains the backlog, not all implemented in 0.4.
+
+Portable workspace format v1: UTF-8 magic `STUDYROOM-PACK-1` plus newline, little-endian unsigned 32-bit JSON header length, UTF-8 JSON metadata, then layer PNG blobs and reference file blobs in header order. Metadata includes lengths, filenames, reference queues, layout, view, active layer, blend and alpha-lock state and practice settings. No arbitrary executable content. Limits: 512 MiB total, 8 MiB header, 4096² artwork, eight layers/panels. Independent named local sessions are separate from rolling recovery.

@@ -15,3 +15,7 @@ Custom reference desk (1–8 panels, columns and per-panel spans), panel orderin
 ## 0.4 workbench
 
 Practice routines with timed stages and archive-first progression, local study archive and contact sheets, reference thumbnails/favorites/exclusions and metadata duplicate removal, paper and comparison views, non-destructive rotation/mirror/pan/grid, brush cursor and presets, alpha lock, recent/custom colors, keyboard gestures and optional quiet notification. Workbench preferences are local; no telemetry. Use Recover for latest session, Workbench > Recovery history for bounded previous snapshots.
+
+## 0.5 portable workspaces
+
+Workbench > Named sessions saves independent local workspaces (up to 20, subject to available browser storage). Export complete workspace produces a documented binary `.studyroompack` containing layered PNG artwork, reference files and workspace metadata. Open complete workspace restores it. Original artwork-only `.studyroom` files remain supported. Portable limit: 512 MiB. No upload or remote account.
