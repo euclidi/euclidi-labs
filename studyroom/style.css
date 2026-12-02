@@ -14,3 +14,17 @@ header,.session{overflow-x:auto;flex-wrap:wrap}.session{flex-shrink:0}header{fle
 
 /* Scale compact controls and labels along with the base UI font. */
 button,select{font-size:calc(13px * var(--ui-scale));padding:calc(7px * var(--ui-scale)) calc(10px * var(--ui-scale))}#tools button,.refbar button,#inspect .row button,.layer button{font-size:calc(11px * var(--ui-scale));padding:calc(5px * var(--ui-scale)) calc(7px * var(--ui-scale))}label,h3,.panelheading b{font-size:calc(12px * var(--ui-scale))}small,#message{font-size:calc(11px * var(--ui-scale))}@media(max-width:800px){button,select{font-size:calc(11px * var(--ui-scale));padding:calc(5px * var(--ui-scale)) calc(7px * var(--ui-scale))}.refbar button{font-size:calc(9px * var(--ui-scale));padding:4px}}
+
+/* 0.3: flexible arrangement and non-destructive guide alignment */
+#refgrid[data-layout="6"],#refgrid[data-layout="8"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+#refgrid[data-layout="custom"]{grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));grid-auto-rows:minmax(65px,1fr);overflow:auto}
+#refgrid[data-layout="custom"] .ref{grid-column:span var(--span,1);grid-row:span var(--rows,1)}
+#refgrid[data-layout="custom"] .ref:first-child{grid-column:span min(var(--cols,2),max(var(--span,1),var(--primary,1)))}
+.refbody{touch-action:none;cursor:grab}.refbody:active{cursor:grabbing}
+#paper{overflow:hidden}#selectionRect{position:absolute;border:1px dashed #1c7be4;outline:1px dashed #fff;z-index:3;pointer-events:none}#selectionRect[hidden]{display:none}
+#selectionControls{display:flex;gap:4px;flex-wrap:wrap;background:var(--panel);padding:5px;border-bottom:1px solid var(--line)}#selectionControls[hidden]{display:none}
+#selectionControls button,#deskSettings{font-size:11px;padding:4px 6px}
+#refgrid .refbar{flex-shrink:0}#refgrid .refbar button{flex-shrink:0}
+#inspect select{width:100%;display:block;margin-top:4px}
+#recover[data-available="true"]{border-color:var(--accent)}
+@media(max-width:800px){#refs .panelheading{flex-wrap:wrap}.refbar{flex-wrap:wrap;overflow-y:auto;max-height:65px}#traceControls{flex-shrink:0}#selectionControls{flex-shrink:0}}

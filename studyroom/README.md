@@ -7,3 +7,7 @@ See [SPEC](SPEC.md), [ROADMAP](ROADMAP.md), [STATUS](STATUS.md).
 ## Practice modes (0.2)
 
 Study keeps references stationary; Slideshow advances unpinned panels at each timer interval; Trace overlays a selected reference with opacity and grayscale without changing the artwork; Lightbox enlarges a selected reference with display-only brightness and grayscale. Shuffle permutes each folder without duplicate images inside its cycle. Appearance has dark/light/system, accent, workspace lighting and interface scale controls, persisted locally.
+
+## 0.3 workspace
+
+Custom reference desk (1–8 panels, columns and per-panel spans), panel ordering, panning, independent slideshow intervals, guide positioning/rotation/scale, selection transforms, textured procedural brushes, pressure response presets, blend modes, layer naming/duplication and local IndexedDB recovery. Browser recovery is opt-in through Recover, not automatic replacement. Private files are not uploaded.

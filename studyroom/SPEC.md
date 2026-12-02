@@ -5,3 +5,7 @@ Minimal reference-first art practice. Browser edition is a design and interactio
 ## Practice modes and appearance
 
 Manual study, timed slideshows, non-destructive trace overlay, reference-only lightbox, shuffled folder cycles, individual pin controls, dark/light/system themes, accent presets, workspace lighting and interface scale. Appearance and trace guides must never change exported/recorded artwork. Browser implementation first; port approved behavior to native Windows after playtesting.
+
+### 0.3 extension
+
+Custom grid arrangement and per-panel timing; reference panning; independently movable and lockable trace guide; selection transforms; pressure response; blend modes; device-local recoverable artwork and reference session. Layout is a configurable grid, not arbitrary floating windows. Maintain independent browser and native implementations.
