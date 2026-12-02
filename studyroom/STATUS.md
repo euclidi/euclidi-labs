@@ -9,3 +9,5 @@ JS syntax checked via parser. Full browser input, screenshots, shared CI profile
 ## 0.2 changes
 
 Added explicit Study, Slideshow, Trace and Lightbox modes; folder shuffle permutation and pinning; opacity/grayscale trace guide excluded from artwork canvas; lightbox brightness, grayscale, flip and navigation; persisted appearance settings. Trace uses a fitted image overlay rather than a transformable reference layer. Lightbox is a reference viewer, not hardware brightness control. Asset manifest category inventory already available from prior pass; no new external assets required for these UI features. JS parse and shuffle permutation invariants (1–30 images, all starting positions) passed. Browser interaction, screenshot, storage guard and live Pages verification not run. Native executable unchanged.
+
+Follow-up static correction: lighting above 100% mixes toward white, and interface scale applies to compact controls and labels. Live route verification attempted but inaccessible from this environment.
