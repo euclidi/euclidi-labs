@@ -118,7 +118,8 @@ def run(browser,name,w,h,touch):
         expect("invalid import preserves references","document.querySelectorAll('#refgrid .ref').length===4&&document.querySelector('.ref img').naturalWidth===96")
         bad.unlink()
         # A corrupt layer decode must not replace the existing workspace.
-        expect("invalid layer preserves workspace","(async()=>{const p=await window.studyroomSession.capture();p.layers[0].blob=new Blob(['invalid'],{type:'image/png'});try{await window.studyroomSession.apply(p);return false}catch(e){return document.querySelectorAll('#refgrid .ref').length===4&&document.querySelector('.ref img').naturalWidth===96}})()")
+        assert page.evaluate("""async()=>{const p=await window.studyroomSession.capture();p.layers[0].blob=new Blob(['invalid'],{type:'image/png'});try{await window.studyroomSession.apply(p);return false}catch(e){return e.message.includes('Invalid layer image')&&document.querySelectorAll('#refgrid .ref').length===4&&document.querySelector('.ref img').naturalWidth===96}}""")
+        results.append("invalid layer preserves workspace")
         exported.unlink()
         snap("portable-workspace")
         expect("no page overflow","document.documentElement.scrollWidth<=innerWidth+1")
