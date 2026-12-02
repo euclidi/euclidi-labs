@@ -33,3 +33,27 @@ button,select{font-size:calc(13px * var(--ui-scale));padding:calc(7px * var(--ui
 @media(max-width:800px){.left-hand #inspect{left:0;right:auto}.compact-tools header,.compact-tools .session{gap:4px;padding:5px}.compact-tools #tools button{padding:4px 6px}.paper-mode #refgrid{min-height:0}.library-item button,.archive-item button{padding:4px;font-size:10px}}
 
 #namedList{display:flex;flex-direction:column;gap:6px;max-height:45dvh;overflow:auto;margin:12px 0}.named-row{display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}.named-row span{flex:1;min-width:0;overflow-wrap:anywhere;font-size:12px}#namedStatus{font-size:12px;color:var(--muted)}
+
+/* 0.6 workbench: free reference desk, analysis preview and compact advanced controls. */
+#refgrid.floating-desk{display:block;position:relative;overflow:hidden;min-height:140px}
+#refgrid.floating-desk .ref{position:absolute;min-width:0;min-height:0;margin:0;box-sizing:border-box;border:1px solid var(--line);background:var(--panel);overflow:hidden}
+.dock-move,.dock-resize{display:none}
+.floating-desk .dock-move,.floating-desk .dock-resize{display:inline-block;touch-action:none;cursor:move}
+.floating-desk .dock-resize{cursor:nwse-resize}
+#analysisPreview{display:block;max-width:100%;max-height:30dvh;margin:10px auto;object-fit:contain;cursor:crosshair;background:var(--well)}
+#analysisPalette{display:flex;gap:5px;flex-wrap:wrap}
+#analysisPalette button{width:27px;height:27px;padding:0;border:1px solid var(--line)}
+#analysisMeasure{font-size:11px;color:var(--muted)}
+#stampPreview{display:block;margin:8px auto;border:1px solid var(--line)}
+#advancedBrushDialog input[type=file]{max-width:100%;font-size:12px}
+#shortcutFields{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#shortcutFields label{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#shortcutFields input{width:35px;text-align:center;margin:0}
+#shortcutStatus{font-size:11px;color:var(--muted)}
+.radial-ring{position:relative;width:min(230px,72vw);height:min(230px,72vw);margin:0 auto}
+.radial-ring button{position:absolute;left:50%;top:50%;min-width:60px;transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-78px) rotate(calc(-1 * var(--angle)))}
+.archive-controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;align-items:end}
+.archive-controls select{width:100%;margin-top:5px}
+#archiveSearch,#archiveTag{min-width:0;box-sizing:border-box}
+#inspect #advancedBrush,#inspect #colorAdjust{width:100%;margin-top:5px;white-space:normal}
+@media(max-width:800px){.archive-controls{grid-template-columns:1fr 1fr}.archive-controls label:first-child{grid-column:1/-1}#analysisPreview{max-height:22dvh}.archive-item{flex-wrap:wrap}.archive-item span{min-width:80px}}
