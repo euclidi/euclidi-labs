@@ -31,8 +31,9 @@ def run(browser,name,w,h,touch):
         expect("shuffle toggled","document.querySelector('#shuffle').getAttribute('aria-pressed')==='true'")
         names=[]
         for i in range(3):
-            names.append(page.locator(".ref img").get_attribute("src"))
+            names.append(page.locator(".refbar small").text_content())
             page.locator("#nextAll").click()
+        assert len(set(names))==3,names
         expect("folder count","document.querySelector('.refbar small').textContent.endsWith('/3')")
         page.locator("#practiceMode").select_option("trace")
         expect("trace shown","!document.querySelector('#traceImage').hidden")
@@ -66,7 +67,7 @@ def run(browser,name,w,h,touch):
         page.locator("#deskDialog button[value=apply]").click()
         expect("custom layout","document.querySelector('#refgrid').dataset.layout==='custom'&&document.querySelectorAll('#refgrid .ref').length===4")
         snap("custom-light")
-        expect("recovery saved","document.querySelector('#recover').dataset.available==='true'")
+        expect("recovery saved","document.querySelector('#recover').dataset.available==='true' && document.querySelector('#recover').dataset.savedLayout==='custom' && document.querySelector('#recover').dataset.savedCount==='4'")
         page.on("dialog",lambda d:d.accept())
         page.reload()
         page.wait_for_function("document.querySelector('#recover').dataset.available==='true'")
@@ -86,6 +87,10 @@ try:
     with sync_playwright() as p:
         b=p.chromium.launch()
         try:
-            for args in [("desktop",1280,850,False),("mobile",390,844,True)]:run(b,*args)
+            failures=[]
+            for args in [("desktop",1280,850,False),("mobile",390,844,True)]:
+                try: run(b,*args)
+                except Exception as e: failures.append(f"{args[0]}: {e}")
+            assert not failures, failures
         finally:b.close()
 finally:srv.shutdown();srv.server_close()
