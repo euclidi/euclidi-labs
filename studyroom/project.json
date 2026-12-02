@@ -2,7 +2,7 @@
   "id": 9001,
   "title": "STUDYROOM",
   "category": "Tools",
-  "version": "0.5.0-dev",
+  "version": "0.6.0-dev",
   "description": "Reference-first painting, trace overlays, lightbox, shuffled slideshows, customizable workspace and recording.",
   "color": "#303030",
   "ink": "#dedede"
