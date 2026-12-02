@@ -110,6 +110,15 @@ def run(browser,name,w,h,touch):
         page.locator("#portableFile").set_input_files(str(exported))
         expect("portable layout restored","document.querySelectorAll('#refgrid .ref').length===4")
         expect("portable reference restored","document.querySelector('.ref img').naturalWidth===96")
+        # Malformed packages must leave current artwork and reference desk intact.
+        bad=dest/"invalid.studyroompack"
+        bad.write_bytes(b"STUDYROOM-PACK-1\n\xff\xff\xff\xff")
+        page.locator("#portableFile").set_input_files(str(bad))
+        expect("invalid workspace rejected","document.querySelector('#message').textContent.includes('Workspace not opened')")
+        expect("invalid import preserves references","document.querySelectorAll('#refgrid .ref').length===4&&document.querySelector('.ref img').naturalWidth===96")
+        bad.unlink()
+        # A corrupt layer decode must not replace the existing workspace.
+        expect("invalid layer preserves workspace","(async()=>{const p=await window.studyroomSession.capture();p.layers[0].blob=new Blob(['invalid'],{type:'image/png'});try{await window.studyroomSession.apply(p);return false}catch(e){return document.querySelectorAll('#refgrid .ref').length===4&&document.querySelector('.ref img').naturalWidth===96}})()")
         exported.unlink()
         snap("portable-workspace")
         expect("no page overflow","document.documentElement.scrollWidth<=innerWidth+1")
