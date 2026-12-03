@@ -24,7 +24,7 @@ The project index below is generated from registered project manifests.
 - [LIGHT LAB](light-lab/README.md) — 0.1.0-dev · [Spec](light-lab/SPEC.md) · [Roadmap](light-lab/ROADMAP.md) · [Status](light-lab/STATUS.md)
 - [PHAGE LAB](phage-lab/README.md) — 0.2.0-dev · [Spec](phage-lab/SPEC.md) · [Roadmap](phage-lab/ROADMAP.md) · [Status](phage-lab/STATUS.md)
 - [STUDYROOM](studyroom/README.md) — 0.6.0-dev · [Spec](studyroom/SPEC.md) · [Roadmap](studyroom/ROADMAP.md) · [Status](studyroom/STATUS.md)
-- [MYCELIUM](mycelium/README.md) — 0.1.0-dev · [Spec](mycelium/SPEC.md) · [Roadmap](mycelium/ROADMAP.md) · [Status](mycelium/STATUS.md)
+- [MYCELIUM](mycelium/README.md) — 0.1.1-dev · [Spec](mycelium/SPEC.md) · [Roadmap](mycelium/ROADMAP.md) · [Status](mycelium/STATUS.md)
 <!-- PROJECT INDEX END -->
 
 ## Development

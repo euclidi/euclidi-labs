@@ -24,6 +24,9 @@ jobs:
           npx playwright install --with-deps chromium
           python3 -m http.server 8123 --directory /tmp/labs-site > /tmp/labs-http.log 2>&1 &
           node tests/catalog-smoke.mjs
+          node mycelium/test-model.cjs
+          node --check mycelium/root-art.js
+          node mycelium/smoke.mjs
           node phage-lab/test.mjs
           node tests/phage-lab-smoke.mjs
           node jumping-lab/test-core.mjs

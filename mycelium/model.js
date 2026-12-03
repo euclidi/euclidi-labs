@@ -3,13 +3,47 @@ function buildNetwork(seed=217,env={moisture:65,minerals:40,sun:80,disturbance:"
  const clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
  const hosts=[{x:150,y:72,name:"Douglas-fir A",type:"ecto"},{x:485,y:72,name:"Douglas-fir B",type:"ecto"},{x:824,y:72,name:"Grass",type:"am"}];
  const roots=[],edges=[],nodes=[],sources=[];
- function root(x,y,a,len,w,depth,host){const pts=[[x,y]];for(let i=0;i<8;i++){a+=(rand()-.5)*.37;x=clamp(x+Math.cos(a)*len/8,14,986);y=clamp(y+Math.sin(a)*len/8,75,481);pts.push([x,y]);}roots.push({pts,w,host});if(depth>0){for(let k=0;k<3;k++){const at=pts[2+k*2],ang=a+(k%2?1:-1)*(.45+rand()*.9);root(at[0],at[1],ang,len*(.45+rand()*.18),w*.53,depth-1,host)}}else if(rand()<.44)sources.push({x,y,host});}
- hosts.forEach((h,i)=>{for(let j=0;j<(i===2?7:5);j++)root(h.x+(rand()-.5)*18,h.y,.38+j*(2.38/(i===2?6:4)),i===2?75+rand()*44:123+rand()*78,i===2?3.2:9+rand()*5,3,i)});
+ // Roots use a continuous, tapered hierarchy, with shallow woody laterals and
+ // fine absorbing branches. The scale is illustrative, not an excavation survey.
+ function root(x,y,a,len,w,depth,host,parent=-1,attach=0){
+   const pts=[[x,y]], widths=[w];const id=roots.length;
+   const steps=Math.max(6,Math.ceil(len/6)), bend=(rand()-.5)*.34;
+   const terminal=depth===0;
+   for(let i=1;i<=steps;i++){
+     const t=i/steps;
+     a+=(rand()-.5)*(.32+(terminal?.30:0))+bend/steps;
+     if(host!==2&&depth>=2&&y>160&&Math.sin(a)>.45)a+=(Math.cos(a)>=0?-1:1)*.045;
+     x=clamp(x+Math.cos(a)*len/steps,9,991);
+     y=clamp(y+Math.sin(a)*len/steps,73,486);
+     pts.push([x,y]);
+     widths.push(Math.max(.055,w*Math.pow(1-t,.82)*(1+.12*Math.sin(t*18+id))+.065*(1-t)));
+   }
+   roots.push({pts,widths,w,host,parent,attach,depth});
+   if(depth>0){
+     const count=depth>=3?3+Math.floor(rand()*3):2+Math.floor(rand()*4);
+     for(let k=0;k<count;k++){
+       const t=.17+.69*(k+rand()*.68)/count;
+       const j=Math.max(1,Math.min(steps-2,Math.round(t*steps)));
+       const p=pts[j],q=pts[j+1],dir=Math.atan2(q[1]-p[1],q[0]-p[0]);
+       const angle=dir+(k%2===0?1:-1)*(.38+rand()*.98);
+       const childWidth=Math.max(.13,widths[j]*(.26+rand()*.28));
+       const childLen=len*(depth>=3?.30+rand()*.43:.30+rand()*.52);
+       root(p[0],p[1],angle,childLen,childWidth,depth-1,host,id,j);
+     }
+   }else if(rand()<.56)sources.push({x,y,host});
+ }
+ hosts.forEach((h,i)=>{
+   if(i===2){for(let j=0;j<13;j++)root(h.x+(rand()-.5)*17,h.y,.28+j*2.55/12+(rand()-.5)*.3,48+rand()*83,.75+rand()*.65,3,i);}
+   else{
+     const directions=[.14,.38,.73,1.34,2.13,2.68,2.99];
+     directions.forEach((a,j)=>root(h.x+(rand()-.5)*7,h.y,a+(rand()-.5)*.23,(j===3?110:150)+rand()*76,j===3?5+rand()*2:4+rand()*3.6,4,i));
+   }
+ });
  const compatible=hosts.map((h,i)=>h.type===env.association?i:-1).filter(i=>i>=0);
  const wet=env.moisture/100,light=env.sun/100,minerals=env.minerals/100;
  const stress=env.disturbance==="drought"?.38:env.disturbance==="flood"?.52:env.disturbance==="compaction"?.58:1;
  const vigor=clamp((.18+.65*(1-Math.abs(wet-.65)))*(.2+.8*light)*(1-.32*minerals)*stress,.035,1);
- const selected=sources.filter(s=>compatible.includes(s.host)).filter((s,i)=>i%3===0).slice(0,55);
+ const selected=compatible.flatMap(host=>{const pool=sources.filter(s=>s.host===host);const count=Math.min(28,pool.length);return Array.from({length:count},(_,i)=>pool[Math.floor((i+.5)*pool.length/count)]);});
  const tips=[];
  function add(x,y,parent,host,birth,a){const n={x,y,parent,host,birth,a};const id=nodes.push(n)-1;if(parent>=0)edges.push({a:parent,b:id,birth,host});return id;}
  for(const s of selected){const id=add(s.x,s.y,-1,s.host,0,rand()*Math.PI*2);tips.push(id)}

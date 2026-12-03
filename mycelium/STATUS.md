@@ -1,3 +1,10 @@
+# Status — 2026-12-03 / 0.1.1-dev
+
+Owner feedback: coarse roots looked like brown tubes. Replaced uniform-width strokes and centered highlight with tapered asymmetric hierarchical root silhouettes, nonuniform bark flecks, thin laterals and a dense fine-root hierarchy, rendered as high-resolution cached raster layers. Fir roots favor lateral expansion and grass uses a fibrous habit. The same root geometry supplies fungal attachment points; source allocation covers both compatible tree hosts. Canvas resolution increased without mobile aspect distortion. No primitive model placeholders added. Root structure reference: USDA Forest Service Douglas-fir silvics, https://research.fs.usda.gov/silvics/douglas-fir . Artist-authored procedural anatomy, not measured excavation data. Drive filename recheck for root/bark returned no entries; prior master catalog includes tree bark textures but no suitable root cutaway. No binary asset acquired.
+
+Executed model invariants: {"deterministic":true,"taper":true,"joined":true,"fineRoots":true,"bothHosts":true,"edges":true,"drought":true,"am":true}. Root paths: 5131; fine root paths (model base width <0.45): 4992; fungal nodes 2463. Added desktop/mobile browser smoke with root-only and network-detail screenshots, queued through catalog workflow; actual render not verified until run completes. Full forest backdrop and independently reviewed anatomical realism still outstanding. No claim of photorealism or empirical calibration.
+
+## Previous release
 # Status — 2026-12-03 / 0.1.0-dev
 
 Implemented: connected deterministic procedural roots and hyphal branching; host filtering; potential cross-host joins; timeline, pause, restart, speed, sliders and disturbances; resource layer direction; root/fungus toggle, zoom, host isolation, interface hiding; microscope with two public-domain specimen images; six-step tour; glossary and evidence ledger.
