@@ -1,3 +1,10 @@
+# Status • 0.2.0-dev
+
+Implemented: 20-face prolate shell, 155 facet-constrained capsomer proxies, 930 gp23 proxies, eleven vertex pentamers, paired Soc proxies and Hoc projections; measured sheath geometry (92.5 to 42 nm, 24 to 33 nm, rise 4.06 to 1.64 nm, twist 17.2 to 32.9 degrees); coupled 345-degree head/tube rotation and hollow 9/4 nm tube. Six fixed-length two-link long fibers (70/75 nm), illustrative 17/17 nm short-fiber links, seeded stochastic approach bridge, stationary curved host layers and toggle. The lattice is not the true T=13/Tmid=20 registry; molecular surfaces, host, short-fiber lengths, timings, receptor binding, lysis and progeny are still schematic. No calibrated Brownian, membrane or force dynamics; no experimental coordinates aligned into overview. Mol* retained.
+
+Asset library catalog, README and rules reread; no molecular matches, structured manifest unavailable. No private assets used. Pure-function geometry sampled in JS runtime; 155 centers and six fibers passed fixed segment length assertions. Browser smoke extended and wired into CI; browser and deployed revision not verified at commit. Sources: https://pmc.ncbi.nlm.nih.gov/articles/PMC395913/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC2670864/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC4568249/ ; https://pubmed.ncbi.nlm.nih.gov/16116440/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC3004832/ .
+
+## Previous version
 # Status • 0.1.0-dev
 
 Implemented source: genuine Three.js scene with procedural educational geometry and nine illustrative stages; separate Mol* viewer links to nine documented PDB entries. Capsid placements are count-matched approximations, not a crystallographic lattice. Some proteins are grouped, Hoc/Soc occupancy is idealized, host geometry and timing are schematic. Experimental coordinates are not yet imported into or aligned within the Three.js scene. No atomically accurate full virion or validated molecular dynamics is claimed.
