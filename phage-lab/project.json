@@ -1,0 +1,9 @@
+{
+  "id": 15,
+  "title": "PHAGE LAB",
+  "category": "Research",
+  "version": "0.1.0-dev",
+  "description": "Three.js T4 anatomy and infection-cycle exhibit with experimental PDB structures in Mol* and explicit scientific uncertainty labels.",
+  "color": "#303030",
+  "ink": "#dedede"
+}

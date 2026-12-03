@@ -1,0 +1,5 @@
+# Status • 0.1.0-dev
+
+Implemented source: genuine Three.js scene with procedural educational geometry and nine illustrative stages; separate Mol* viewer links to nine documented PDB entries. Capsid placements are count-matched approximations, not a crystallographic lattice. Some proteins are grouped, Hoc/Soc occupancy is idealized, host geometry and timing are schematic. Experimental coordinates are not yet imported into or aligned within the Three.js scene. No atomically accurate full virion or validated molecular dynamics is claimed.
+
+Asset-first discovery: master catalog (886 assets) searched for molecular, virus, bacteria and PDB/CIF terms; no matching entries. Root asset rules and README inspected; structured manifest search returned no result. Public PDB entries selected. Private assets not copied. Connector-only writes; catalog regions updated programmatically to match the generator's format, Python generator and browser tests not executed in this session. Browser smoke test source added, external network and deployment unverified. No new artwork.
