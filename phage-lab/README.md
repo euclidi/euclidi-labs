@@ -6,3 +6,6 @@ References: [head review](https://pmc.ncbi.nlm.nih.gov/articles/PMC9958956/), [s
 
 
 0.2.0: measured sheath rise/twist, fixed-length fiber articulation, rotating hollow tube, stationary curved host and seeded diffusion bridge. Experimental coordinates remain separate.
+
+
+0.3.0: [Physics sandbox](https://euclidi.github.io/euclidi-labs/phage-lab/#sandbox) reuses the same specimen. Drag a visible part in Grab mode; release to retain momentum. Nudge applies an off-center impulse; empty space orbits. Choose passive diffusion, artificial roaming, or no ambient motion. Adjust drag, agitation, restitution, optional fictional gravity and impulse strength. Pause, single-step, reset and follow. Model-scale units, arbitrary demo time, no calibrated molecular dynamics.

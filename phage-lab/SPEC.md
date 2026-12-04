@@ -4,3 +4,6 @@ Approved scope: T4-specific anatomically rigorous viewer, individual structures,
 
 
 Refinement: preserve Three.js controls, use measured geometry, fixed segment lengths and stationary host coordinates. Distinguish prescribed transitions from solved molecular forces.
+
+
+0.3 user addition: same specimen in a sandbox model viewer with basic wandering, direct grabbing and nudging, translation, angular reaction, boundary collisions and adjustable medium. Default passive diffusion; optional fictional target-seeking AI clearly labeled. Retain existing anatomy and experimental tabs; no new canonical project route. Model viewer uses orbit rather than human first person.

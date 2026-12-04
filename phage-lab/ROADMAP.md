@@ -5,3 +5,6 @@
 
 
 0.2.0 implemented facet-constrained proxies, fixed-length articulation, measured helical endpoints, hollow tube and stationary host. Remaining: actual coordinate registration, true capsomer lattice, contact/collision validation, calibrated force and stochastic dynamics, host-scale assembly.
+
+
+0.3: implement fixed-step sandbox, compound approximate collision spheres, off-center impulses, spring grabbing, passive noise and artificial roaming. Further work: calibrate hydrodynamics, replace coarse collision proxies with shape-resolved contacts, validate pointer/mobile interaction and render captures; retain existing experimental-coordinate backlog.
