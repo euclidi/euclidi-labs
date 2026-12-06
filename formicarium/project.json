@@ -1,0 +1,9 @@
+{
+  "id": 16,
+  "title": "FORMICARIUM",
+  "category": "Simulation",
+  "version": "0.4.0-dev",
+  "description": "Naturalist macro cutaway of individual cohesive soil particles and a founding ant. Inspect contacts, excavation and aggregate transport.",
+  "color": "#303030",
+  "ink": "#dedede"
+}
