@@ -19,19 +19,22 @@ function geometry(){let g=new T.IcosahedronGeometry(1,1);let p=g.attributes.posi
 const rockGeo=geometry(),baseColors=[0x76563e,0x8b6a4d,0x6b4e37,0x9a7f5d,0x5a4333,0xa18b70,0x81654d];
 function build(){seed=1942;grains.length=0;bonds.length=0;let row=0;
 for(let y=-.24;y>-B+.22;y-=.43,row++)for(let z=-D/2+.26;z<D/2-.2;z+=.53)for(let x=-W/2+.25+(row%2)*.26;x<W/2-.2;x+=.53){let r=.245+rnd()*.065,xx=x+(rnd()-.5)*.075,yy=y+(rnd()-.5)*.07,zz=z+(rnd()-.5)*.08;grains.push({x:xx,y:yy,z:zz,px:xx,py:yy,pz:zz,r,im:1/(r*r*r),rx:rnd()*6,ry:rnd()*6,rz:rnd()*6,load:0,moved:false,links:[]})}
-links=new Int32Array(grains.length);rebuild();for(let i=0;i<grains.length;i++){let p=grains[i];near(p.x,p.y,p.z,.66,(g,j)=>{if(j<=i)return;let d=Math.hypot(p.x-g.x,p.y-g.y,p.z-g.z);if(d<p.r+g.r+.10){let b={i,j,d,on:true};bonds.push(b);p.links.push(b);g.links.push(b)}})}
+// Interstitial fine sand is represented by persistent physical particles, not texture.
+const coarseCount=grains.length;links=new Int32Array(coarseCount);rebuild();
+for(let i=0;i<coarseCount;i+=3){let p=grains[i],x=p.x+.265,y=p.y-.19,z=p.z+.265,r=.105+rnd()*.045;if(x>W/2-r||z>D/2-r||y<-B+r)continue;let clear=true;near(x,y,z,.56,g=>{if(Math.hypot(x-g.x,y-g.y,z-g.z)<r+g.r-.035)clear=false});if(!clear)continue;grains.push({x,y,z,px:x,py:y,pz:z,r,im:1/(r*r*r),rx:rnd()*6,ry:rnd()*6,rz:rnd()*6,load:0,moved:false,links:[]})}
+links=new Int32Array(grains.length);rebuild();for(let i=0;i<grains.length;i++){let p=grains[i];near(p.x,p.y,p.z,.66,(g,j)=>{if(j<=i)return;let d=Math.hypot(p.x-g.x,p.y-g.y,p.z-g.z);if(d<p.r+g.r+Math.min(.10,Math.min(p.r,g.r)*.35)){let b={i,j,d,on:true};bonds.push(b);p.links.push(b);g.links.push(b)}})}
 if(mesh){scene.remove(mesh);mesh.dispose()}mesh=new T.InstancedMesh(rockGeo,soilMat,grains.length);mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);mesh.frustumCulled=false;mesh.receiveShadow=true;mesh.castShadow=true;for(let i=0;i<grains.length;i++){col.setHex(baseColors[Math.floor(rnd()*baseColors.length)]);col.multiplyScalar(.80+rnd()*.32);mesh.setColorAt(i,col)}scene.add(mesh);
 ant.p.set(-3,1.7,0);ant.ang=-.48;ant.heading=-.48;ant.step=0;sim=0;delivered=0;held=-1;target=-1;phase='survey';work=0;trail=[ant.p.clone()];selected=-1;blocked=0;tickCount=0;for(let i=0;i<12;i++)physics(false);upload()}
 function world(x,y=0,z=0){let a=ant.ang;return V(ant.p.x+x*Math.cos(a)-y*Math.sin(a),ant.p.y+x*Math.sin(a)+y*Math.cos(a),ant.p.z+z)}
 const jaw=()=>world(3.45,-.12,0);
 function physics(withAnt=true){
 for(const p of grains){let vx=(p.x-p.px)*.83,vy=(p.y-p.py)*.83,vz=(p.z-p.pz)*.83;p.px=p.x;p.py=p.y;p.pz=p.z;p.x+=clamp(vx,-.18,.18);p.y+=clamp(vy,-.18,.18)-.009;p.z+=clamp(vz,-.18,.18);p.load=0}
-const jawPos=jaw(),body=withAnt?[[world(-2.1),.95],[world(-.9),.67],[world(.5),.58],[world(1.8),.62],[world(2.65),.68]]:[];
+const jawPos=jaw(),body=withAnt?[[world(-3.45),.60],[world(-2.80),.84],[world(-2.1),.95],[world(-1.35),.72],[world(-.45),.36],[world(.5),.58],[world(1.65),.62],[world(2.35),.60]]:[];
 for(let pass=0;pass<2;pass++){
 for(const b of bonds){if(!b.on)continue;let p=grains[b.i],g=grains[b.j],dx=g.x-p.x,dy=g.y-p.y,dz=g.z-p.z,d=Math.sqrt(dx*dx+dy*dy+dz*dz)||.0001,stretch=d/b.d-1;if(stretch>.07+cohesion*.24){b.on=false;continue}if(stretch<0)continue;let f=(d-b.d)/d*(.10+cohesion*.62),wi=p.im/(p.im+g.im);p.x+=dx*f*wi;p.y+=dy*f*wi;p.z+=dz*f*wi;g.x-=dx*f*(1-wi);g.y-=dy*f*(1-wi);g.z-=dz*f*(1-wi)}
 rebuild();
 for(let i=0;i<grains.length;i++){let p=grains[i];near(p.x,p.y,p.z,.69,(g,j)=>{if(j<=i)return;let dx=g.x-p.x,dy=g.y-p.y,dz=g.z-p.z,rr=p.r+g.r,d2=dx*dx+dy*dy+dz*dz;if(d2>=rr*rr)return;let d=Math.sqrt(d2)||.0001,k=(rr-d)*.80,ax=dx/d,ay=dy/d,az=dz/d,w=p.im/(p.im+g.im);p.x-=ax*k*w;p.y-=ay*k*w;p.z-=az*k*w;g.x+=ax*k*(1-w);g.y+=ay*k*(1-w);g.z+=az*k*(1-w);p.load+=k;g.load+=k;let vx=(g.x-g.px)-(p.x-p.px),vy=(g.y-g.py)-(p.y-p.py),vz=(g.z-g.pz)-(p.z-p.pz),vn=vx*ax+vy*ay+vz*az,tx=vx-vn*ax,ty=vy-vn*ay,tz=vz-vn*az,tl=Math.hypot(tx,ty,tz)||1,f=Math.min(.40,k*.55/tl);p.px-=tx*f*w;p.py-=ty*f*w;p.pz-=tz*f*w;g.px+=tx*f*(1-w);g.py+=ty*f*(1-w);g.pz+=tz*f*(1-w)});
-if(withAnt&&i!==held){for(const [v,r] of body){let dx=p.x-v.x,dy=p.y-v.y,dz=p.z-v.z,rr=p.r+r,d2=dx*dx+dy*dy+dz*dz;if(d2<rr*rr){let d=Math.sqrt(d2)||.001,k=(rr-d)/d*.6;p.x+=dx*k;p.y+=dy*k;p.z+=dz*k}}}
+if(withAnt&&i!==held&&Math.abs(p.x-ant.p.x)<5.2&&Math.abs(p.y-ant.p.y)<5.2&&Math.abs(p.z-ant.p.z)<2){for(const [v,r] of body){let dx=p.x-v.x,dy=p.y-v.y,dz=p.z-v.z,rr=p.r+r,d2=dx*dx+dy*dy+dz*dz;if(d2<rr*rr){let d=Math.sqrt(d2)||.001,k=(rr-d)/d*.6;p.x+=dx*k;p.y+=dy*k;p.z+=dz*k}}}
 p.x=clamp(p.x,-W/2+p.r,W/2-p.r);p.y=Math.max(-B+p.r,p.y);p.z=clamp(p.z,-D/2+p.r,D/2-p.r)}
 if(withAnt&&held>=0){let p=grains[held],dx=jawPos.x-p.x,dy=jawPos.y-p.y,dz=jawPos.z-p.z,d=Math.hypot(dx,dy,dz)||1,force=Math.min(phase==='pull'?.055:.15,d*.65)/d;p.x+=dx*force;p.y+=dy*force;p.z+=dz*force}
 }
@@ -49,7 +52,7 @@ const feelers=[],mandibles=[];for(let s of [-1,1]){feelers.push({s,segs:[segment
 const up=V(0,1,0);function setSeg(m,a,b,r){let v=b.clone().sub(a);m.position.copy(a).addScaledVector(v,.5);m.quaternion.setFromUnitVectors(up,v.clone().normalize());m.scale.set(r,v.length(),r)}
 function local(v){return v.clone().sub(ant.p).applyAxisAngle(V(0,0,1),-ant.ang)}
 function footSurface(x,y,z){let best=null,ds=1.3;near(x,y,z,1.2,(g)=>{let d=Math.hypot(g.x-x,g.y-y,g.z-z);if(d<ds){ds=d;best=g}});if(!best)return null;let d=V(x-best.x,y-best.y,z-best.z).normalize();return V(best.x,best.y,best.z).addScaledVector(d,best.r)}
-function renderAnt(){model.position.copy(ant.p);model.rotation.z=ant.ang;for(let l of limbs){let {side:s,k,base:a,segs}=l,sw=Math.sin(ant.step+k*Math.PI+(s>0?Math.PI:0)),b=V(a.x+(k-1)*.43,-.43,s*1.15),c=V(a.x+(k-1)*.95+sw*.38,-.97,s*1.60),d=V(c.x+(k-1)*.35,-1.13+Math.max(0,sw)*.16,s*1.94);let wp=world(d.x,d.y,d.z),hit=footSurface(wp.x,wp.y,wp.z);if(hit&&sw<.2)d.lerp(local(hit),.65);setSeg(segs[0],a,b,.095);setSeg(segs[1],b,c,.067);setSeg(segs[2],c,d,.035)}
+function renderAnt(){model.position.copy(ant.p);model.rotation.z=ant.ang;for(let l of limbs){let {side:s,k,base:a,segs}=l,sw=Math.sin(ant.step+k*Math.PI+(s>0?Math.PI:0)),b=V(a.x+(k-1)*.43,-.43,s*1.15),c=V(a.x+(k-1)*.95+sw*.38,-.97,s*1.60),d=V(c.x+(k-1)*.35,-1.13+Math.max(0,sw)*.16,s*1.94);let wp=world(d.x,d.y,d.z),hit=footSurface(wp.x,wp.y,wp.z);if(hit&&sw<.2)d.lerp(local(hit),.90);setSeg(segs[0],a,b,.095);setSeg(segs[1],b,c,.067);setSeg(segs[2],c,d,.035)}
 for(let a of feelers){let s=a.s,b=V(2.57,.27,s*.36),c=V(3.12,.34+Math.sin(sim*5+s)*.17,s*.97),d=V(3.95,.10+Math.sin(sim*6+s)*.22,s*1.10);setSeg(a.segs[0],b,c,.046);setSeg(a.segs[1],c,d,.028)}
 for(let m of mandibles){let s=m.s,opening=held>=0?.20:phase==='approach'?.43:.30,a=V(2.64,-.09,s*.38),b=V(3.08,-.16,s*opening),d=V(3.45,-.12,s*(held>=0?.13:.22));setSeg(m.segs[0],a,b,.115);setSeg(m.segs[1],b,d,.064)}
 }
