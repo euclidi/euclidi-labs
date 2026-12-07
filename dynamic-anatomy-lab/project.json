@@ -1,0 +1,9 @@
+{
+  "id": 9010,
+  "title": "DYNAMIC ANATOMY LAB",
+  "category": "Tools",
+  "version": "0.1.0-dev",
+  "description": "Anatomical drawing reference with real muscle and bone meshes, experimental joint posing and imported animation study.",
+  "color": "#232323",
+  "ink": "#eeeeee"
+}

@@ -1,0 +1,2 @@
+# Model attribution
+Écorché (https://github.com/Charleeh/ecorche), CC BY-SA 4.0. Based on BodyParts3D © The Database Center for Life Science, CC BY 4.0, and Z-Anatomy by Gauthier Kervyn, CC BY-SA 4.0. Runtime deformation is an experimental derivative and any shared derived mesh remains CC BY-SA 4.0. See https://github.com/Charleeh/ecorche/blob/main/ATTRIBUTION.md and https://creativecommons.org/licenses/by-sa/4.0/. Three.js MIT. No Spider-Man model or clips included.
