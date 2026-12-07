@@ -25,7 +25,7 @@ The project index below is generated from registered project manifests.
 - [PHAGE LAB](phage-lab/README.md) — 0.3.0-dev · [Spec](phage-lab/SPEC.md) · [Roadmap](phage-lab/ROADMAP.md) · [Status](phage-lab/STATUS.md)
 - [STUDYROOM](studyroom/README.md) — 0.6.0-dev · [Spec](studyroom/SPEC.md) · [Roadmap](studyroom/ROADMAP.md) · [Status](studyroom/STATUS.md)
 - [MYCELIUM](mycelium/README.md) — 0.1.1-dev · [Spec](mycelium/SPEC.md) · [Roadmap](mycelium/ROADMAP.md) · [Status](mycelium/STATUS.md)
-- [DYNAMIC ANATOMY LAB](dynamic-anatomy-lab/README.md) — 0.1.0-dev · [Spec](dynamic-anatomy-lab/SPEC.md) · [Roadmap](dynamic-anatomy-lab/ROADMAP.md) · [Status](dynamic-anatomy-lab/STATUS.md)
+- [DYNAMIC ANATOMY LAB](dynamic-anatomy-lab/README.md) — 0.2.0-dev · [Spec](dynamic-anatomy-lab/SPEC.md) · [Roadmap](dynamic-anatomy-lab/ROADMAP.md) · [Status](dynamic-anatomy-lab/STATUS.md)
 <!-- PROJECT INDEX END -->
 
 ## Development
