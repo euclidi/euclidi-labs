@@ -1,0 +1,1 @@
+# Roadmap\n\nVerify touch usability and rendered layering, deepen template variety and catalog coverage, add true room/wall opening topology, collision and accessibility audit, richer floor metadata, reusable saved assemblies, and independent repository/Pages when provisioning available.\n

@@ -1,0 +1,1 @@
+# Euclidi Experiences / Blueprint Studio\n\n[Launch](https://euclidi.github.io/euclidi-labs/experiences/?studio=1). Independent branded route, hosted temporarily within the existing Labs Pages repository. Canvas plan and orthographic 2.5D, nested objects, explicit overhead/hidden-content visibility, multiple floors and furnished templates. No telemetry.\n
