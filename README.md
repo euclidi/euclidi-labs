@@ -23,6 +23,7 @@ The project index below is generated from registered project manifests.
 - [JUMP](jumping-lab/README.md) — 0.2.0-dev · [Spec](jumping-lab/SPEC.md) · [Roadmap](jumping-lab/ROADMAP.md) · [Status](jumping-lab/STATUS.md)
 - [LIGHT LAB](light-lab/README.md) — 0.1.0-dev · [Spec](light-lab/SPEC.md) · [Roadmap](light-lab/ROADMAP.md) · [Status](light-lab/STATUS.md)
 - [PHAGE LAB](phage-lab/README.md) — 0.3.0-dev · [Spec](phage-lab/SPEC.md) · [Roadmap](phage-lab/ROADMAP.md) · [Status](phage-lab/STATUS.md)
+- [FORMICARIUM](formicarium/README.md) — 0.4.0-dev · [Spec](formicarium/SPEC.md) · [Roadmap](formicarium/ROADMAP.md) · [Status](formicarium/STATUS.md)
 - [STUDYROOM](studyroom/README.md) — 0.6.0-dev · [Spec](studyroom/SPEC.md) · [Roadmap](studyroom/ROADMAP.md) · [Status](studyroom/STATUS.md)
 - [MYCELIUM](mycelium/README.md) — 0.1.1-dev · [Spec](mycelium/SPEC.md) · [Roadmap](mycelium/ROADMAP.md) · [Status](mycelium/STATUS.md)
 - [DYNAMIC ANATOMY LAB](dynamic-anatomy-lab/README.md) — 0.2.0-dev · [Spec](dynamic-anatomy-lab/SPEC.md) · [Roadmap](dynamic-anatomy-lab/ROADMAP.md) · [Status](dynamic-anatomy-lab/STATUS.md)

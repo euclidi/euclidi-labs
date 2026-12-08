@@ -1,0 +1,27 @@
+name: Observation Lab smoke
+on:
+  push:
+    paths:
+      - 'observation-lab/**'
+      - '.github/workflows/observation-lab.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check observation-lab/lab.mjs
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8124 > /tmp/observation-lab-http.log 2>&1 &
+          node observation-lab/smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: observation-lab-evidence
+          path: playtest-results/observation-lab/
+          retention-days: 14
