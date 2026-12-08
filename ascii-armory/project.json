@@ -2,8 +2,8 @@
   "id": 10002,
   "title": "ASCII ARMORY",
   "category": "Tools",
-  "version": "0.1.0-dev",
-  "description": "Interactive Three.js gallery of 16 stylized firearm-family silhouettes, rendered as live monochrome ASCII.",
+  "version": "0.2.0-dev",
+  "description": "Interactive Three.js gallery of 16 individually sculpted firearm-family display forms with high-detail ASCII lighting and label-free inspection.",
   "color": "#000000",
   "ink": "#eeeeee"
 }

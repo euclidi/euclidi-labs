@@ -28,7 +28,7 @@ The project index below is generated from registered project manifests.
 - [MYCELIUM](mycelium/README.md) — 0.1.1-dev · [Spec](mycelium/SPEC.md) · [Roadmap](mycelium/ROADMAP.md) · [Status](mycelium/STATUS.md)
 - [DYNAMIC ANATOMY LAB](dynamic-anatomy-lab/README.md) — 0.2.0-dev · [Spec](dynamic-anatomy-lab/SPEC.md) · [Roadmap](dynamic-anatomy-lab/ROADMAP.md) · [Status](dynamic-anatomy-lab/STATUS.md)
 - [OBSERVATION LAB](observation-lab/README.md) — 0.10.1-dev · [Spec](observation-lab/SPEC.md) · [Roadmap](observation-lab/ROADMAP.md) · [Status](observation-lab/STATUS.md)
-- [ASCII ARMORY](ascii-armory/README.md) — 0.1.0-dev · [Spec](ascii-armory/SPEC.md) · [Roadmap](ascii-armory/ROADMAP.md) · [Status](ascii-armory/STATUS.md)
+- [ASCII ARMORY](ascii-armory/README.md) — 0.2.0-dev · [Spec](ascii-armory/SPEC.md) · [Roadmap](ascii-armory/ROADMAP.md) · [Status](ascii-armory/STATUS.md)
 <!-- PROJECT INDEX END -->
 
 ## Development

@@ -45,6 +45,9 @@ jobs:
         run: |
           node sandbox-template/test.mjs
           python sandbox-template/playtest.py --selftest --out playtest-results/sandbox --baseline /tmp/playtest-baseline/sandbox
+      - name: ASCII Armory desktop and mobile render verification
+        if: always()
+        run: python ascii-armory/playtest.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
