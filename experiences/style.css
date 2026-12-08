@@ -4,3 +4,16 @@
 #studio header{min-height:44px}#studio .toolbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;min-width:0}#studio .toolbar>*{flex:none}#studio .toolbar #search{flex:1;min-width:120px}#studio .toolbar select{max-width:48vw}#studio .levels{gap:6px}#levelTitle{display:none}#levels{flex:1;min-width:0}#crumb{padding:4px 7px;min-height:30px}#crumb button{padding:5px 8px}#viewTools{display:none}#viewBar{display:flex}#work{height:clamp(350px,56dvh,680px)}#studio .toolbar button,#studio .toolbar select{white-space:nowrap}#studio .toolbar button:focus-visible{outline-offset:-2px}
 @media(max-width:600px){#studio header{font-size:10px;letter-spacing:.4px;min-height:40px}#studio header button{padding:6px;font-size:11px}#studio .toolbar{padding:5px;gap:4px}#studio .toolbar button,#studio .toolbar select{font-size:12px;padding:6px 7px;min-height:31px}#studio .toolbar:first-of-type select{max-width:140px}#studio .toolbar.levels{padding:4px 5px}#viewTools{display:block}#viewBar{display:none}#viewBar.open{display:flex}#work{height:clamp(345px,54dvh,560px)}#studio .nav{top:7px;right:6px}#studio .nav button{width:32px;height:32px}#studio .tabs button{padding:9px 4px}#studio #items{max-height:250px}}
 @media(min-width:601px){#studio .toolbar{flex-wrap:wrap}#studio .toolbar #search{min-width:180px}#viewBar{display:flex!important}}
+
+/* AMOLED workspace and persistent, touch-first camera controls. */
+body{background:#000;color:#e8e8e8;--bg:#000;--panel:#080808;--ink:#e8e8e8;--muted:#999;--line:#3a3a3a;--active:#ededed;--grid:#181818;--fill:#303030;color-scheme:dark}
+#landing{background:#000}#cameraBar{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;z-index:3;max-width:calc(100% - 20px);white-space:nowrap}
+#cameraBar button,#cameraAdjust button{background:var(--panel);color:var(--ink);border:1px solid var(--line);min-height:36px;padding:6px 9px;font-size:12px;touch-action:manipulation}
+#cameraBar button.active{background:var(--active);color:var(--bg)}
+.cameraModes{display:flex}.cameraModes button{border-radius:0}.cameraModes button:first-child{border-radius:4px 0 0 4px}.cameraModes button:last-child{border-radius:0 4px 4px 0}
+#cameraAdjust{position:absolute;top:50px;left:50%;transform:translateX(-50%);display:flex;gap:4px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:3px;z-index:2}
+#cameraAdjust input{width:100px;padding:0;accent-color:var(--active)}#gestureHint{position:absolute;bottom:8px;right:9px;max-width:70%;font:10px system-ui;color:var(--muted);background:var(--bg);padding:4px;pointer-events:none;text-align:right}
+#hud{bottom:29px;max-width:calc(100% - 55px)}#studio .nav{top:94px}
+#studio #work{height:clamp(370px,61dvh,740px)}
+@media(max-width:600px){#cameraBar{left:6px;transform:none;max-width:calc(100% - 12px);gap:3px}#cameraBar button{font-size:11px;min-height:35px;padding:5px 7px}#cameraAdjust{left:6px;transform:none}#studio #work{height:clamp(310px,57dvh,620px)}#studio .nav button{width:37px;height:37px}#gestureHint{font-size:9px}#studio #work:fullscreen{height:100dvh}}
+@media(orientation:landscape) and (max-height:500px){#studio #work{height:clamp(245px,72dvh,420px)}#studio .nav{top:50px;right:6px}#studio .nav button{width:30px;height:30px}}
