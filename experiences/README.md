@@ -1,1 +1,3 @@
-# Euclidi Experiences / Blueprint Studio\n\n[Launch](https://euclidi.github.io/euclidi-labs/experiences/?studio=1). Independent branded route, hosted temporarily within the existing Labs Pages repository. Canvas plan and orthographic 2.5D, nested objects, explicit overhead/hidden-content visibility, multiple floors and furnished templates. No telemetry.\n
+# Euclidi Experiences / Blueprint Studio 0.3.1-dev
+
+[Launch](https://euclidi.github.io/euclidi-labs/experiences/?studio=1). Symbolic floor planning and orthographic tilt, nested objects, floor/ceiling visibility, X-ray, 11 furnished or blank templates. Inspect/Audit reports footprint and structural issues, not code compliance. No telemetry. See SPEC.md and STATUS.md.
