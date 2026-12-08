@@ -1,0 +1,3 @@
+# Specification
+
+Featureless clinical chamber with an opaque reflective chamber-side window, transmissive observation-side pane, spiral variable-length overhead LED strips, furnished warm observation suite, concealed connecting door, rear vestibule, sliding storage, powered-off desktop displays, shaped furniture and continuous walking with gait and breathing. Directional world-space spotlights, cached shadow maps and low-energy bounced fill. Keyboard, pointer lock, touch and standard mapped gamepads. Event-triggered footsteps, caster rolling, door, boot and continuous room tone. Four UI themes. No telemetry. Preserve the prior in-chat design intent.

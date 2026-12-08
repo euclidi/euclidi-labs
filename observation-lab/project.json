@@ -1,0 +1,9 @@
+{
+  "id": 10001,
+  "title": "OBSERVATION LAB",
+  "category": "Simulation",
+  "version": "0.10.0-dev",
+  "description": "Explore a furnished observation suite and empty clinical chamber with a spiral LED ceiling, directional lighting, reflective privacy glazing, interactive equipment and controller input.",
+  "color": "#303330",
+  "ink": "#e0e5df"
+}
