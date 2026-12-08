@@ -1,3 +1,3 @@
-# Euclidi Experiences / Blueprint Studio 0.3.2-dev
+# Euclidi Experiences / Blueprint Studio 0.3.3-dev
 
-[Launch](https://euclidi.github.io/euclidi-labs/experiences/?studio=1). Symbolic floor planning and orthographic tilt, nested objects, floor/ceiling visibility, X-ray, 11 furnished or blank templates. Inspect/Audit reports footprint and structural issues, not code compliance. No telemetry. See SPEC.md and STATUS.md.
+[Launch](https://euclidi.github.io/euclidi-labs/experiences/?studio=1). 2D symbolic editor, orthographic tilt, nested objects, multi-floor layouts, and real perspective 3D playtest with walking and spectator flight. No telemetry. See SPEC.md and STATUS.md.
