@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {Reflector} from 'three/addons/objects/Reflector.js';
-import {radial} from '../ginput/core.mjs';
+import {defaultMap,readPads,choosePad,validMap,input,learnAxis} from './controller.mjs';
 const $=x=>document.getElementById(x), C=T.MathUtils.clamp, damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
 const scene=new T.Scene(), cam=new T.PerspectiveCamera(62,innerWidth/innerHeight,.045,45), renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;document.body.prepend(renderer.domElement);
@@ -51,7 +51,79 @@ bounce(0,.30,5,0xe2e9e9,7);bounce(0,.30,-3.5,0xd4c9b5,2);
 function screenMap(on,boot=false){let c=document.createElement('canvas');c.width=1280;c.height=720;let g=c.getContext('2d');g.fillStyle=on?'#273b37':'#080a09';g.fillRect(0,0,1280,720);if(boot){g.fillStyle='#c9d0ca';g.font='24px Arial';g.textAlign='center';g.fillText('Facility Systems',640,350);g.fillRect(570,377,140,3)}else if(on){g.fillStyle='#e7eae5';g.fillRect(150,70,970,550);g.fillStyle='#ccd4cd';g.fillRect(150,70,970,32);g.fillRect(150,102,170,518);g.fillStyle='#35463e';g.font='14px Arial';g.fillText('Facility Manager — Chamber 01',166,91);['Overview','Environment','Access control','Event log'].forEach((v,i)=>g.fillText(v,165,140+i*34));g.font='24px Arial';g.fillText('Chamber 01',345,153);g.font='14px Arial';g.fillText('No experiment running',345,178);for(let i=0;i<3;i++){g.fillStyle='#fff';g.fillRect(345+i*240,210,220,88);g.fillStyle='#45564d';g.fillText(['Occupancy','Temperature','Access'][i],360+i*240,235);g.font='23px Arial';g.fillText(['0','21.2 °C','Standby'][i],360+i*240,274);g.font='14px Arial'}g.fillStyle='#192924';g.fillRect(0,686,1280,34);g.fillStyle='#e1e8df';g.fillText('Facility Manager',20,708)}let t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t}
 const off=screenMap(false),boot=screenMap(true,true),on=screenMap(true),pcs=[],chairs=[];
 function monitor(p,x,primary){let g=G(x,.76,-.20,p),w=primary?.63:.565,h=primary?.38:.338,d=primary?.06:.035;slab(.30,.022,.23,.035,steel,0,.011,-.035,g);rounded(w,h,d,.014,primary?steel:dark,0,.34,0,g);rod([0,.022,-.09],[0,.31,-d/2-.035],.023,steel,g);rounded(.105,.085,.038,.009,steel,0,.31,-d/2-.013,g);rounded(w-.008,h-.008,.006,.008,dark,0,.34,d/2+.001,g);const sm=new T.MeshBasicMaterial({map:off,toneMapped:false});let display=mesh(new T.PlaneGeometry(w-.034,h-.045),sm,0,.345,d/2+.005,g,false);const led=new T.MeshBasicMaterial({color:0x1b211d});mesh(new T.SphereGeometry(.002,8,6),led,w/2-.034,.34-h/2+.012,d/2+.006,g,false);const pc={sm,led,on:false,until:0};pcs.push(pc);pickable(g,()=>power(pc),'Power computer');const sx=x+.13,sz=-.20-d/2;box(.025,.02,.025,sx,.97,sz-.015,rubber,p);return [sx,.97,sz-.03]}
-function chair(x,z){const p=G(x,0,z);p.rotation.y=Math.PI;let seat=mesh(new T.SphereGeometry(1,24,16),fabric,0,.47,0,p);seat.scale.set(.25,.065,.245);let back=mesh(new T.SphereGeometry(1,24,16),fabric,0,.80,.23,p);back.scale.set(.245,.29,.058);back.rotation.x=.12;slab(.37,.045,.32,.06,dark,0,.405,0,p);rod([0,.085,0],[0,.41,0],.034,steel,p);rod([0,.07,0],[0,.14,0],.065,dark,p);for(let i=0;i<5;i++){let a=i*Math.PI*2/5,xx=.30*Math.sin(a),zz=.30*Math.cos(a);rod([0,.11,0],[xx,.055,zz],.026,dark,p);rod([xx,.025,zz],[xx,.065,zz],.014,steel,p);let w=mesh(new T.CylinderGeometry(.026,.026,.033,16),rubber,xx,.026,zz,p);w.rotation.z=Math.PI/2;w.rotation.y=a}for(let s of [-1,1]){tube([[s*.11,.40,.09],[s*.11,.48,.24],[s*.11,.67,.26]],.022,dark,p);tube([[s*.15,.40,0],[s*.28,.45,0],[s*.28,.65,0]],.018,steel,p);slab(.08,.045,.24,.035,dark,s*.28,.67,0,p)}const o={x,z,hx:.38,hz:.42,p,target:z,home:z};chairs.push(o);obstacles.push(o);pickable(p,()=>pull(o),'Pull / return chair');return o}
+// Closed upholstered shells; restored from the contoured V7–V9 chair design.
+const seatFrameMat=m(0x303735,.65),trimMat=m(0x414a45,.92),armMat=m(0x313735,.82),casterMat=m(0x252a28,.7);
+function cushion(p,back){
+ const nu=24,nv=24,verts=[],idx=[];
+ function point(u,v,k){
+  const t=(u+1)/2;
+  if(!back){
+   const width=.218+.027*Math.sin(Math.PI*t),x=v*width,z=u*.238;
+   const y=.476+.022*v*v+.012*Math.pow(Math.abs(u),4)-.012*Math.exp(-u*u*5);
+   const edge=Math.min(1,Math.max(0,(1-Math.max(Math.abs(u),Math.abs(v)))*6));
+   return [x,y-k*(.037+.026*edge),z];
+  }
+  const width=(.219+.028*Math.sin(Math.PI*t))*Math.sqrt(1-.40*Math.pow(Math.abs(u),8));
+  const z=.205+.091*t-.048*Math.exp(-Math.pow(t-.28,2)*29)-.032*v*v;
+  const edge=Math.min(1,Math.max(0,(1-Math.max(Math.abs(u),Math.abs(v)))*6));
+  return [v*width,.545+.52*t,z+k*(.028+.024*edge)];
+ }
+ for(let k=0;k<2;k++)for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++)verts.push(...point(i/nu*2-1,j/nv*2-1,k));
+ const l=(nu+1)*(nv+1),s=nv+1;
+ for(let k=0;k<2;k++)for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){let a=k*l+i*s+j,b=a+1,c=a+s,d=c+1;idx.push(...(k===0?[a,c,b,b,c,d]:[a,b,c,b,d,c]))}
+ const edge=[];for(let j=0;j<=nv;j++)edge.push(j);for(let i=1;i<=nu;i++)edge.push(i*s+nv);for(let j=nv-1;j>=0;j--)edge.push(nu*s+j);for(let i=nu-1;i>0;i--)edge.push(i*s);
+ for(let i=0;i<edge.length;i++){const a=edge[i],b=edge[(i+1)%edge.length];idx.push(a,b,a+l,b,b+l,a+l)}
+ const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(verts,3));geo.setIndex(idx);geo.computeVertexNormals();
+ const mat=fabric.clone();mat.side=T.DoubleSide;const o=mesh(geo,mat,0,0,0,p);o.name=back?'contoured-lumbar-back':'contoured-seat';
+ // Welt follows the closed perimeter; no disconnected trim.
+ const seam=edge.map(i=>{let a=verts.slice(i*3,i*3+3),b=verts.slice((i+l)*3,(i+l)*3+3);return a.map((x,k)=>(x+b[k])/2)});seam.push(seam[0]);tube(seam,.0025,trimMat,p);
+}
+function screw(p,x,y,z,axis='y'){let o=mesh(new T.CylinderGeometry(.007,.007,.006,8),steel,x,y,z,p);if(axis==='z')o.rotation.x=Math.PI/2;return o}
+function chair(x,z){
+ const p=G(x,0,z);p.name='ergonomic-operator-chair';p.rotation.y=Math.PI;const wheels=[];
+ cushion(p,false);cushion(p,true);
+ // Load path: cushion -> seat pan -> tilt plate -> piston -> hub -> caster fork.
+ slab(.415,.044,.38,.075,seatFrameMat,0,.426,0,p);
+ slab(.30,.050,.28,.035,steel,0,.385,0,p);
+ for(const a of [-.085,.085])for(const b of [-.085,.085])screw(p,a,.359,b);
+ rod([0,.082,0],[0,.29,0],.041,seatFrameMat,p,.037);
+ rod([0,.24,0],[0,.385,0],.023,steel,p);
+ rod([0,.07,0],[0,.13,0],.062,seatFrameMat,p);
+ for(let i=0;i<5;i++){
+  const a=i*Math.PI*2/5,xx=Math.sin(a),zz=Math.cos(a);
+  tube([[xx*.03,.108,zz*.03],[xx*.14,.093,zz*.14],[xx*.27,.069,zz*.27],[xx*.31,.063,zz*.31]],.023,seatFrameMat,p);
+  rod([xx*.31,.035,zz*.31],[xx*.31,.081,zz*.31],.013,steel,p);
+  const caster=G(xx*.31,.027,zz*.31,p);
+  // Aligned twin-wheel casters, connected by visible axles and housings.
+  rounded(.034,.047,.041,.009,casterMat,0,.012,0,caster);
+  rod([-.032,0,0],[.032,0,0],.0065,steel,caster);
+  for(const side of [-1,1]){
+   const rotor=G(side*.022,0,0,caster);
+   const w=mesh(new T.CylinderGeometry(.027,.027,.017,20),rubber,0,0,0,rotor);w.rotation.z=Math.PI/2;
+   const hub=mesh(new T.CylinderGeometry(.013,.013,.018,16),casterMat,0,0,0,rotor);hub.rotation.z=Math.PI/2;
+   for(let j=0;j<4;j++){const t=j*Math.PI/2;box(.003,.004,.004,side*.009,.017*Math.cos(t),.017*Math.sin(t),trimMat,rotor)}
+   wheels.push(rotor);
+  }
+ }
+ // Rear posts terminate inside the seat plate and contoured lumbar attachment.
+ rounded(.30,.115,.050,.025,seatFrameMat,0,.67,.254,p);
+ for(const a of [-.105,.105]){
+  tube([[a,.385,.09],[a,.397,.19],[a,.47,.246],[a,.58,.263],[a,.67,.254]],.022,seatFrameMat,p);
+  screw(p,a,.67,.281,'z');
+ }
+ rounded(.145,.28,.048,.024,seatFrameMat,0,.78,.277,p);
+ for(const a of [-.035,.035])screw(p,a,.84,.304,'z');
+ for(const side of [-1,1]){
+  slab(.112,.026,.15,.012,steel,side*.165,.40,.035,p);
+  screw(p,side*.145,.386,.005);screw(p,side*.145,.386,.065);
+  tube([[side*.17,.40,.035],[side*.245,.405,.035],[side*.29,.475,.035],[side*.29,.646,.035]],.018,steel,p);
+  rounded(.057,.048,.071,.01,seatFrameMat,side*.29,.645,.035,p);
+  slab(.082,.043,.252,.035,armMat,side*.29,.68,.035,p);
+ }
+ rod([.105,.385,.01],[.23,.374,.045],.008,steel,p);
+ rounded(.07,.026,.035,.01,armMat,.25,.374,.045,p);
+ const o={x,z,hx:.38,hz:.42,p,wheels,target:z,home:z};chairs.push(o);obstacles.push(o);pickable(p,()=>pull(o),'Pull / return chair');return o
+}
 function desk(x){let p=G(x,0,-1.62);p.rotation.y=Math.PI;slab(2.32,.044,.735,.025,desktop,0,.738,.0625,p);for(const [cx,w] of [[-.94,.44],[0,1.19],[.94,.44]])slab(w,.044,.125,.008,desktop,cx,.738,-.3675,p);for(let s of [-1,1]){slab(.06,.045,.7,.014,steel,s*1.04,.024,0,p);box(.055,.70,.09,s*1.04,.375,-.04,steel,p);box(.14,.02,.2,s*1.04,.707,-.04,steel,p)}box(2.05,.10,.07,0,.66,-.30,steel,p);box(1.8,.045,.19,0,.60,-.32,dark,p);const a=monitor(p,-.35,true),b=monitor(p,.35,false);for(const [sock,gx] of [[a,-.65],[b,.65]]){const ring=mesh(new T.TorusGeometry(.034,.006,8,24),rubber,gx,.765,-.36,p);ring.rotation.x=Math.PI/2;tube([sock,[sock[0],.83,sock[2]-.04],[gx,.77,-.36],[gx,.61,-.36],[0,.62,-.32]],.004,rubber,p)}box(.35,.06,.09,0,.63,-.32,rubber,p);tube([[a[0]-.035,a[1]-.025,a[2]],[a[0]-.035,.81,a[2]-.04],[-.65,.77,-.36],[-.65,.64,-.36],[.65,.64,-.36],[.65,.77,-.36],[b[0]-.035,.81,b[2]-.04],[b[0]-.035,b[1]-.025,b[2]]],.003,rubber,p);for(const q of [a,b])box(.02,.018,.024,q[0]-.035,q[1]-.025,q[2]+.012,dark,p);tube([[.17,.63,-.32],[.95,.62,-.30],[1.04,.5,-.09],[1.04,.1,-.09],[1.04,.03,-.09]],.005,rubber,p);slab(.15,.02,.12,.01,steel,1.04,.01,-.09,p);
 slab(.432,.018,.15,.012,dark,-.28,.769,.16,p);const caps=new T.InstancedMesh(new T.BoxGeometry(.024,.008,.019),rubber,84),tmp=new T.Object3D();for(let i=0;i<84;i++){tmp.position.set(-.28-.19+(i%14)*.029,.783,.104+Math.floor(i/14)*.022);tmp.updateMatrix();caps.setMatrixAt(i,tmp.matrix)}p.add(caps);slab(.19,.003,.22,.018,rubber,.14,.763,.16,p);let mo=mesh(new T.SphereGeometry(1,20,12),dark,.14,.782,.16,p);mo.scale.set(.031,.022,.059);rod([.133,.804,.143],[.147,.804,.143],.006,rubber,p);obstacles.push({x,z:-1.62,hx:1.16,hz:.43});chair(x,-2.75)}
 desk(-2.45);desk(2.3);
@@ -61,7 +133,7 @@ const cab=G(3.47,0,-6.55), cw=2.28,ch=2.04,cd=.76;
 for(let y of [.035,ch-.035])box(cw,.07,cd,0,y,0,cabinet,cab);for(let x of [-1.1,1.1])box(.08,ch-.14,cd,x,ch/2,0,cabinet,cab);box(cw-.14,ch-.14,.05,0,ch/2,-.35,cabinet,cab);for(let y of [.45,.9,1.35])box(cw-.14,.045,.67,0,y,0,desktop,cab);let slider=G(-.55,0,.37,cab),other=G(.55,0,.41,cab);for(let g of [slider,other]){rounded(1.11,1.89,.03,.01,desktop,0,1.02,0,g);box(.035,.13,.025,-.43,1.03,.025,steel,g)}let slideTarget=-.55;pickable(cab,()=>{slideTarget=slideTarget<0?.55:-.55;sfx('door')},'Slide storage');obstacles.push({x:3.47,z:-6.55,hx:1.14,hz:.41});storage(4.98,-3.75,.83,.74,1.85);
 // Synthesized, event-driven environmental audio. Starts only after user gesture.
 let ctx,master,amb,buzz,noise;
-function audio(){if(ctx){ctx.resume();return}ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=+$('volume').value;master.connect(ctx.destination);noise=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);let a=noise.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;let src=ctx.createBufferSource();src.buffer=noise;src.loop=true;let f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=170;amb=ctx.createGain();amb.gain.value=.055;src.connect(f).connect(amb).connect(master);src.start();let b=ctx.createOscillator();b.type='triangle';b.frequency.value=120;buzz=ctx.createGain();buzz.gain.value=.012;b.connect(buzz).connect(master);b.start();$('audio').textContent='Sound enabled'}
+function audio(){if(ctx){ctx.resume().catch(()=>{});return}const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{ctx=new AC()}catch{return}master=ctx.createGain();master.gain.value=+$('volume').value;master.connect(ctx.destination);noise=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);let a=noise.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;let src=ctx.createBufferSource();src.buffer=noise;src.loop=true;let f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=170;amb=ctx.createGain();amb.gain.value=.055;src.connect(f).connect(amb).connect(master);src.start();let b=ctx.createOscillator();b.type='triangle';b.frequency.value=120;buzz=ctx.createGain();buzz.gain.value=.012;b.connect(buzz).connect(master);b.start();$('audio').textContent='Sound enabled'}
 function burst(dur,freq,vol,delay=0){if(!ctx)return;let n=ctx.createBufferSource();n.buffer=noise;let f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=freq;let g=ctx.createGain(),t=ctx.currentTime+delay;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);n.connect(f).connect(g).connect(master);n.start(t,Math.random());n.stop(t+dur+.01)}
 function tone(freq,dur,vol,delay=0){if(!ctx)return;let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+delay;o.frequency.value=freq;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(master);o.start(t);o.stop(t+dur+.01)}
 function sfx(type){if(type==='step')burst(.15,body.z>0?1450:330,body.z>0?.13:.09);if(type==='door'){burst(.48,480,.09);burst(.09,1300,.12,.48)}if(type==='boot'){tone(392,.18,.055);tone(523,.24,.05,.16);tone(659,.30,.04,.32)}if(type==='wheel')burst(.17,750,.045)}
@@ -76,20 +148,66 @@ function safe(x,z){const r=.22;if(z>10-r||z< -9.8+r||Math.abs(x)>(z< -7?1.4:5.5)
 const ray=new T.Raycaster();function interact(){ray.setFromCamera(new T.Vector2(0,0),cam);const h=ray.intersectObjects(hits,false)[0];if(h&&h.distance<2.6){h.object.userData.action();return}const d=doors.find(d=>Math.hypot(body.x-(d.x-d.w*.5),body.z-d.z)<1.5);if(d)toggle(d)}
 function settings(){ $('panel').hidden=!$('panel').hidden;if(!$('panel').hidden)document.exitPointerLock?.()}
 $('tools').onclick=settings;$('audio').onclick=audio;$('theme').onchange=()=>document.body.dataset.theme=$('theme').value;$('quality').onchange=()=>{renderer.setPixelRatio(Math.min(devicePixelRatio,+$('quality').value));renderer.setSize(innerWidth,innerHeight)};$('volume').oninput=()=>{if(master)master.gain.value=+$('volume').value};$('access').onclick=()=>toggle(hidden);$('rear').onclick=()=>toggle(rear);$('power').onclick=()=>{let v=!pcs.some(p=>p.on);pcs.forEach(p=>{if(p.on!==v)power(p)})};$('chair').onclick=()=>pull(chairs[0]);$('reset').onclick=reset;$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();$('action').onclick=()=>{audio();interact()};
-window.addEventListener('keydown',e=>{if(e.repeat)return;const k=e.key.toLowerCase();keys.add(k);audio();if(k==='e')interact();if(k==='g')grab();if(k==='tab'){e.preventDefault();settings()}});window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>keys.clear());document.addEventListener('pointerdown',()=>audio(),{once:true});const canvas=renderer.domElement;
+window.addEventListener('keydown',e=>{if(e.repeat)return;const k=e.key.toLowerCase();if(['INPUT','SELECT','TEXTAREA'].includes(e.target?.tagName)&&k!=='tab')return;if(k.startsWith('arrow'))e.preventDefault();keys.add(k);audio();if(k==='e')interact();if(k==='g')grab();if(k==='tab'){e.preventDefault();settings()}});window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>keys.clear());document.addEventListener('pointerdown',()=>audio(),{once:true});const canvas=renderer.domElement;
 canvas.onpointerdown=e=>{audio();if(e.pointerType==='mouse'){canvas.requestPointerLock?.()}else{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)}};
 document.addEventListener('mousemove',e=>{if(document.pointerLockElement===canvas){lookX+=e.movementX;lookY+=e.movementY}});
 canvas.onpointermove=e=>{if(drag){lookX+=e.clientX-drag[0];lookY+=e.clientY-drag[1];drag=[e.clientX,e.clientY]}};
 canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
 document.querySelectorAll('[data-key]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(b.dataset.key)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys.delete(b.dataset.key)});
 window.addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-function frame(now){requestAnimationFrame(frame);const dt=C((now-last)/1000,.001,.05);last=now;if(document.hidden)return;let f=Number(keys.has('w'))-Number(keys.has('s')),s=Number(keys.has('d'))-Number(keys.has('a'));let p=Array.from(navigator.getGamepads?.()||[]).find(g=>g&&g.mapping==='standard');padName=p?' • GAMEPAD':'';if(p){let [sx,sy]=radial(p.axes[0]||0,p.axes[1]||0,.15),[rx,ry]=radial(p.axes[2]||0,p.axes[3]||0,.15);s+=sx;f-=sy;yaw-=rx*2.2*dt;pitch-=ry*1.8*dt;for(let i of [0,1,2,3])if(p.buttons[i]?.pressed&&!previousButtons[i]){audio();if(i===0)interact();if(i===1)settings();if(i===2)grab();if(i===3)reset()}previousButtons=p.buttons.map(b=>b.pressed)}else previousButtons=[];
+let selectedSlot=-1,activePad=null,activePadKey='',map=defaultMap(),learn=null,lastPadUpdate=0,padSignature='',lastInput={move:[0,0],look:[0,0],buttons:[]};
+const labels=['Left stick right','Left stick down','Right stick right','Right stick down'];
+function saveMap(){if(!activePad)return;try{localStorage.setItem('observation-pad:'+activePad.id,JSON.stringify(map))}catch{}}
+function readMap(p){try{const saved=JSON.parse(localStorage.getItem('observation-pad:'+p.id));if(validMap(saved,p))return saved}catch{}return defaultMap()}
+function numberOptions(count){return Array.from({length:Math.max(1,count)},(_,i)=>i)}
+function fillSelect(el,values,value){el.replaceChildren(...values.map(i=>{const o=document.createElement('option');o.value=i;o.textContent=i;return o}));el.value=String(value)}
+function syncMap(){
+ const n=activePad?.axes.length||8,b=activePad?.buttons.length||16;
+ for(let i=0;i<4;i++){fillSelect($('axis'+i),numberOptions(n),map.axes[i]);$('invert'+i).checked=map.signs[i]<0;fillSelect($('button'+i),numberOptions(b),map.buttons[i])}
+ $('deadzone').value=map.deadzone;
+}
+function updateDevices(pads,p){
+ const sig=pads.map(x=>x.index+':'+x.id+':'+x.mapping+':'+x.axes.length+':'+x.buttons.length).join('|');
+ if(sig!==padSignature){padSignature=sig;const opt=document.createElement('option');opt.value='-1';opt.textContent='Auto / GameSir preferred';$('padSelect').replaceChildren(opt,...pads.map(x=>{const o=document.createElement('option');o.value=x.index;o.textContent=x.id||('Controller '+x.index);return o}));$('padSelect').value=String(selectedSlot)}
+ const key=p?p.index+':'+p.id:'';
+ if(key!==activePadKey){activePadKey=key;activePad=p;previousButtons=[];learn=null;map=p?readMap(p):defaultMap();syncMap();$('learnState').textContent=''}
+ else activePad=p;
+}
+$('padSelect').onchange=()=>{selectedSlot=Number($('padSelect').value);activePadKey='invalid';lastPadUpdate=0};
+for(let i=0;i<4;i++){
+ $('axis'+i).onchange=()=>{const next=Number($('axis'+i).value);const other=map.axes.indexOf(next);if(other>=0&&other!==i)map.axes[other]=map.axes[i];map.axes[i]=next;syncMap();saveMap()};
+ $('invert'+i).onchange=()=>{map.signs[i]=$('invert'+i).checked?-1:1;saveMap()};
+ $('button'+i).onchange=()=>{map.buttons[i]=Number($('button'+i).value);saveMap()};
+}
+$('deadzone').oninput=()=>{map.deadzone=Number($('deadzone').value);saveMap()};
+$('padReset').onclick=()=>{map=defaultMap();learn=null;syncMap();saveMap();$('learnState').textContent='Default mapping restored'};
+$('padScan').onclick=()=>{window.focus();lastPadUpdate=0;$('learnState').textContent='Press a controller button, then move both sticks.'};
+$('padLearn').onclick=()=>{if(!activePad){$('learnState').textContent='No controller exposed by browser. Press any button first.';return}learn={step:0,used:[],axes:[],signs:[],baseline:Array.from(activePad.axes),phase:'move'};$('learnState').textContent=labels[0]};
+function updatePad(now){
+ const pads=readPads(),p=choosePad(pads,selectedSlot);updateDevices(pads,p);
+ let q=input(p,map);
+ if(learn&&p){
+  if(learn.phase==='return'){if(p.axes.every((v,i)=>Math.abs(v-learn.baseline[i])<.25)){learn.phase='move';$('learnState').textContent=labels[learn.step]}}
+  else {const hit=learnAxis(learn.baseline,p.axes,learn.used);if(hit){learn.used.push(hit.axis);learn.axes.push(hit.axis);learn.signs.push(hit.sign);learn.step++;if(learn.step===4){map.axes=learn.axes;map.signs=learn.signs;learn=null;syncMap();saveMap();$('learnState').textContent='Sticks calibrated — mapping saved'}else{learn.phase='return';$('learnState').textContent='Release stick to center'}}}
+  q={move:[0,0],look:[0,0],buttons:[false,false,false,false]};
+ }
+ if(now-lastPadUpdate>150){
+  $('padStatus').textContent=p?(p.id||'Controller')+' • '+(p.mapping||'raw / non-standard')+' • '+p.axes.length+' axes / '+p.buttons.length+' buttons':(typeof navigator.getGamepads==='function'?'No browser-visible controller. Press a button; if still absent, open in Chrome and use native gamepad mode.':'Gamepad API unavailable in this browser.');
+  $('padRaw').textContent=p?'Axes: '+p.axes.map((v,i)=>i+':'+Number(v).toFixed(2)).join(' ')+'\nPressed: '+p.buttons.map((b,i)=>b.pressed||b.value>.65?i:null).filter(v=>v!==null).join(', '):'';
+  lastPadUpdate=now;
+ }
+ lastInput=q;return {p,q};
+}
+window.addEventListener('gamepadconnected',()=>{lastPadUpdate=0});window.addEventListener('gamepaddisconnected',()=>{lastPadUpdate=0});
+syncMap();
+
+function frame(now){requestAnimationFrame(frame);const dt=C((now-last)/1000,.001,.05);last=now;if(document.hidden)return;let f=Number(keys.has('w')||keys.has('arrowup'))-Number(keys.has('s')||keys.has('arrowdown')),s=Number(keys.has('d')||keys.has('arrowright'))-Number(keys.has('a')||keys.has('arrowleft'));const {p,q}=updatePad(now);padName=p?' • GAMEPAD':'';if(p&&!learn){let [sx,sy]=q.move,[rx,ry]=q.look;if(!$('panel').hidden){sx=sy=rx=ry=0}s+=sx;f-=sy;yaw-=rx*2.2*dt;pitch-=ry*1.8*dt;for(let i=0;i<4;i++)if(q.buttons[i]&&!previousButtons[i]){audio();if(i===0&&$('panel').hidden)interact();if(i===1)settings();if(i===2&&$('panel').hidden)grab();if(i===3)reset()}previousButtons=q.buttons.slice()}else previousButtons=[];
 yaw-=lookX*.0025*+$('sense').value;pitch=C(pitch-lookY*.0025*+$('sense').value,-1.44,1.44);lookX=lookY=0;let max=keys.has('shift')?2.25:1.55,n=Math.max(1,Math.hypot(f,s));let tx=(-Math.sin(yaw)*f+Math.cos(yaw)*s)*max/n,tz=(-Math.cos(yaw)*f-Math.sin(yaw)*s)*max/n;vel.x=damp(vel.x,tx,f||s?5:7,dt);vel.y=damp(vel.y,tz,f||s?5:7,dt);const ox=body.x,oz=body.z;if(safe(ox+vel.x*dt,oz))body.x+=vel.x*dt;else vel.x=0;if(safe(body.x,oz+vel.y*dt))body.z+=vel.y*dt;else vel.y=0;let dist=Math.hypot(body.x-ox,body.z-oz),speed=dist/dt;step+=dist;if(step>.65){step-=.65;sfx('step')}phase+=dist*Math.PI/.65;breath+=dt*1.4;weight=damp(weight,C(speed/.9,0,1),6,dt);let b=$('bob').checked?1:0,lat=Math.sin(phase)*.018*weight*b;cam.position.set(body.x+Math.cos(yaw)*lat,1.68+(Math.cos(phase*2)*.027*weight+Math.sin(breath)*.0035)*b,body.z-Math.sin(yaw)*lat);cam.rotation.set(pitch+Math.sin(phase*2)*.004*weight*b,yaw,Math.sin(phase)*.009*weight*b,'YXZ');
 for(let d of doors){let a=damp(d.angle,d.target,6,dt);let old=d.angle;d.angle=a;if(segmentDistance(body.x,body.z,d)<.27)d.angle=old;else if(Math.abs(a-old)>.0001){d.g.rotation.y=a;shadowDirty=true}}
-if(heldChair){heldChair.target=C(heldChair.target+(body.z-oz),heldChair.home-1.15,heldChair.home);if(Math.hypot(heldChair.x-body.x,heldChair.z-body.z)>2)heldChair=null;}for(let o of chairs){let z=damp(o.z,o.target,5,dt);if(Math.hypot(o.x-body.x,z-body.z)>.65&&Math.abs(z-o.z)>.001){o.z=z;o.p.position.z=z;shadowDirty=true;if(now-lastWheel>170){sfx('wheel');lastWheel=now}}}
+if(heldChair){heldChair.target=C(heldChair.target+(body.z-oz),heldChair.home-1.15,heldChair.home);if(Math.hypot(heldChair.x-body.x,heldChair.z-body.z)>2)heldChair=null;}for(let o of chairs){let z=damp(o.z,o.target,5,dt);if(Math.hypot(o.x-body.x,z-body.z)>.65&&Math.abs(z-o.z)>.001){const delta=z-o.z;o.z=z;o.p.position.z=z;for(const wheel of o.wheels)wheel.rotation.x+=delta/.027;shadowDirty=true;if(now-lastWheel>170){sfx('wheel');lastWheel=now}}}
 let sx=damp(slider.position.x,slideTarget,6,dt);if(Math.abs(sx-slider.position.x)>.001){slider.position.x=sx;shadowDirty=true}
 for(let p of pcs)if(p.on&&p.until&&now>=p.until){p.sm.map=on;p.sm.needsUpdate=true;p.until=0}
 if(ctx&&buzz){buzz.gain.setTargetAtTime(body.z>0?.024:.006,ctx.currentTime,.2);amb.gain.setTargetAtTime(body.z>0?.035:.055,ctx.currentTime,.2)}
 mirror.visible=body.z>=0;glass.visible=body.z<0;renderer.shadowMap.needsUpdate=shadowDirty;shadowDirty=false;renderer.render(scene,cam);$('room').textContent=body.z>0?'TEST CHAMBER':body.z<-7?'VESTIBULE':'OBSERVATION';ray.setFromCamera(new T.Vector2(0,0),cam);let h=ray.intersectObjects(hits,false)[0];$('hint').textContent=heldChair?'G / X · release chair':(h&&h.distance<2.6?'E / A · '+h.object.userData.label:'WASD / sticks · E / A interact')+padName}
-if(new URLSearchParams(location.search).has('test'))window.labState=()=>({position:body.toArray(),powered:pcs.map(p=>p.on),doors:doors.map(d=>d.angle),chairs:chairs.map(c=>c.z),mirror:mirror.visible,frames:renderer.info.render.frame});
+if(new URLSearchParams(location.search).has('test'))window.labState=()=>({position:body.toArray(),powered:pcs.map(p=>p.on),doors:doors.map(d=>d.angle),chairs:chairs.map(c=>c.z),mirror:mirror.visible,frames:renderer.info.render.frame,controller:activePad?{id:activePad.id,mapping:activePad.mapping,axes:map.axes.slice(),move:lastInput.move.slice(),look:lastInput.look.slice()}:null,chairParts:chairs.map(c=>({wheels:c.wheels.length,seat:!!c.p.getObjectByName('contoured-seat'),back:!!c.p.getObjectByName('contoured-lumbar-back')}))});
 reset();requestAnimationFrame(frame);
