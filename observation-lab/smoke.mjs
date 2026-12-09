@@ -6,6 +6,9 @@ await mkdir(out,{recursive:true});
 const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 try{
 const p=await browser.newPage({viewport:{width:1100,height:720}});
+// Verify the lab can boot without any third-party network requests.
+const externalRequests=[];
+await p.route('**/*', route=>{const url=new URL(route.request().url());if(url.protocol.startsWith('http')&&url.origin!=='http://127.0.0.1:8124'){externalRequests.push(url.href);return route.abort()}return route.continue()});
 const errors=[];p.on('pageerror',e=>errors.push(e.message));
 await p.goto('http://127.0.0.1:8124/observation-lab/?test=1');
 await p.waitForFunction(()=>window.labState?.().frames>2,{},{timeout:45000});
@@ -29,5 +32,5 @@ await p.evaluate(()=>{fakePad.axes[1]=-1;fakePad.axes[3]=.5});
 await p.waitForFunction(()=>labState().controller.move[1]<-.8&&labState().controller.look[0]>.2);
 await p.evaluate(()=>{fakePad.axes.fill(0)});
 await p.screenshot({path:out+'/gamesir-mapped.png'});
-assert.deepEqual(errors,[]);console.log('PASS: launch, power default and toggle, theme, door, chair, movement');
+assert.deepEqual(externalRequests,[]);assert.deepEqual(errors,[]);console.log('PASS: launch, power default and toggle, theme, door, chair, movement');
 }finally{await browser.close()}

@@ -1,4 +1,6 @@
-# Status — 0.10.1-dev
+# Status — 0.10.2-dev
+
+0.10.2: addresses owner-reported Firefox dynamic import failure from jsDelivr. The exact upstream r170 minified module and Reflector are served from the same Pages origin with their MIT license. No rendering downgrade or changes to controls, geometry or assets. Smoke test blocks third-party requests to detect a CDN dependency regression. Local browser and storage-guard execution unavailable in this editing environment; CI and Pages deployment must be verified separately.
 
 0.10.1: removed standard-mapping-only filter; accepts raw browser-exposed pads and prioritizes GameSir, live diagnostics, calibration, manual remapping, inversion, deadzone and per-device local preferences. Restored contoured chair geometry, seam, lumbar and seat mounting hardware and twin casters with rotation. No imported assets; deliberately restored earlier approved procedural design rather than replacing it with a new lower-detail model. Controller tests use synthetic fixtures; physical GameSir not verified. 0.10.0 Pages deployment succeeded; catalog manifest validation passed; broader catalog and shared tests failed and prior dedicated smoke failed movement timing assertion. New dedicated unit and browser tests committed; results pending. No claim of independent visual inspection.
 
