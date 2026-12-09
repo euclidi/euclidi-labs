@@ -26,11 +26,11 @@ export function buildWorld(plan){
   if(o.shape==='wall'&&o.mount==='floor')box(o,o.x,o.y,z,o.w,o.d,o.h,o.rot,'partition',true);
   else if(o.mount==='floor'&&!['rug','stairs','spiral','elevator'].includes(o.shape)&&o.h>.35&&o.w>.25&&o.d>.25&&o.link===undefined)solids.push({...q,kind:'furniture'});
  }
- return {rooms,surfaces,solids,portals,props,levels,base};
+ const solidsByFloor=new Map();for(let s of solids){if(!solidsByFloor.has(s.floor))solidsByFloor.set(s.floor,[]);solidsByFloor.get(s.floor).push(s)}return {rooms,surfaces,solids,solidsByFloor,portals,props,levels,base};
 }
 export function blocked(world,x,y,floor,eye=5.5,r=.65,closed=[]){
  const z=world.base(floor),p={x,y};
- return [...world.solids,...closed].some(o=>o.floor===floor&&o.z<z+eye+.3&&o.z+o.h>z+.12&&inside(p,o,r));
+ return [...(world.solidsByFloor.get(floor)||[]),...closed].some(o=>o.floor===floor&&o.z<z+eye+.3&&o.z+o.h>z+.12&&inside(p,o,r));
 }
 export function walkable(world,x,y,floor,eye=5.5,r=.65,closed=[]){
  const rooms=world.rooms.filter(o=>o.floor===floor);
@@ -38,9 +38,9 @@ export function walkable(world,x,y,floor,eye=5.5,r=.65,closed=[]){
  return !blocked(world,x,y,floor,eye,r,closed);
 }
 export function spawn(world,floor,near=null,eye=5.5,closed=[]){
- let rooms=world.rooms.filter(o=>o.floor===floor),orig=near||rooms.find(o=>/observation|entry|lobby|living|corridor/i.test(o.name))||rooms[0]||{x:0,y:0},candidates=[{x:orig.x,y:orig.y}];
+ let rooms=world.rooms.filter(o=>o.floor===floor),orig=(near&&(!rooms.length||rooms.some(o=>inside(near,o))))?near:rooms.find(o=>/observation|entry|lobby|living|corridor/i.test(o.name))||rooms[0]||{x:0,y:0},candidates=[{x:orig.x,y:orig.y}];
  for(let r of [1,2,3,4,6,8,12,18,26])for(let i=0;i<24;i++){let a=i*Math.PI/12;candidates.push({x:orig.x+Math.cos(a)*r,y:orig.y+Math.sin(a)*r})}
  for(let o of rooms)candidates.push({x:o.x,y:o.y});
- return candidates.find(p=>(!rooms.length||rooms.some(o=>inside(p,o,-.15)))&&walkable(world,p.x,p.y,floor,eye,.65,closed))||{x:orig.x,y:orig.y};
+ return candidates.find(p=>(!rooms.length||rooms.some(o=>inside(p,o,-.15)))&&walkable(world,p.x,p.y,floor,eye,.65,closed))||candidates.find(p=>walkable(world,p.x,p.y,floor,eye,.65,closed))||{x:orig.x,y:orig.y};
 }
 export function gait(distance,time,speed,settings){let phase=distance*Math.PI/Math.max(.35,settings.stride),weight=clamp(speed/Math.max(.1,settings.speed),0,1),bob=settings.bob*weight;return {height:Math.cos(phase*2)*bob+Math.sin(time*1.45)*settings.breath,side:Math.sin(phase)*settings.sway*weight,roll:Math.sin(phase)*settings.sway*.035*weight}}
