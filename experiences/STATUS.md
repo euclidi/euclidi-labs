@@ -18,3 +18,5 @@ Replaced ambiguous 3D* label with Tilt+ and added real WebGL perspective playtes
 
 ## 0.3.3.1-dev
 Owner reported FPS broken. Prior 0.3.3 CI passed but substituted npm module for CDN and only checked spectator ascent, not sustained walking or desktop drag look. Exact device failure not reproduced. Vendored upstream Three.js r170 minified ESM + MIT license to eliminate external engine network dependency; same-origin browser test no route mocking. Fixed unconditional mouse pointer-lock dependency, hybrid touchscreen joystick visibility, render resolution and floor culling, stale input, camera orientation on mode changes, off-floor spawn recovery, error/retry UI and WebGL context-loss reporting. Added actual FPS movement, drag-look and re-entry tests. No new visual assets; existing symbolic geometry retained. Physical Android/GameSir verification pending.
+
+Storage guard flagged the identical Three.js file already in the shared assets directory. Removed duplicate engine/license and switched to the existing shared pinned r170 copy (identical Git blob). No external CDN or duplicated engine required.

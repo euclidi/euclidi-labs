@@ -8,7 +8,7 @@ export async function launchPlaytest(plan,floor,near,onExit){
  const token={cancel:false};active=token;
  const leave=()=>{token.cancel=true;active=null;host.hidden=true;onExit()};$('back').onclick=leave;function fail(message){if(token.cancel)return;$('status').textContent='3D unavailable';$('error').textContent=message;$('error').hidden=false;$('retry').hidden=false;$('retry').onclick=()=>{token.cancel=true;active=null;launchPlaytest(plan,floor,near,onExit).catch(e=>{$('error').textContent=e.message;$('error').hidden=false})}}
  let T;
- try{T=await import('./vendor/three-r170.module.min.js')}catch(e){fail('The local 3D engine could not load: '+e.message);return}
+ try{T=await import('../assets/vendor/three-r170/three.module.min.js')}catch(e){fail('The local 3D engine could not load: '+e.message);return}
  if(token.cancel)return;
  let renderer;
  try{renderer=new T.WebGLRenderer({antialias:false,powerPreference:'default',alpha:false,failIfMajorPerformanceCaveat:false})}catch(e){fail('WebGL 2 could not initialize on this browser. '+e.message);return}
