@@ -1,3 +1,7 @@
 # Specification
 
 Maintain two adult reference heads with shared orthographic framing, directional light, cast shadows, model/light orbit, daylight timeline, presets, material overrides and diagnostic render modes. Preserve original materials and local imports (GLB/glTF, OBJ/MTL, FBX, STL, PLY, DAE, basic VRM). Desktop-first utilitarian grayscale workstation: library left, pitch-black viewport center, inspector right, transport below; responsive mobile layout. Categorize all accessible models; reuse browser-local Model Archive storage and published compatible assets. Do not expose private Drive locators or duplicate model binaries. No player telemetry.
+
+## Fundamentals study route
+
+The linked study.html route provides six interactive teaching exercises for form terminators, cast shadows, penumbra, bounce/contact, value grouping and complex forms. The core uses the existing shared pinned Three.js r170 module, mathematical learning primitives, a ground receiver and five directional samples for approximate angular softness. The orientation overlay is not an occlusion classifier. The five-value mode quantizes rendered luminance. Ground bounce is an approximation; no full ambient occlusion or global illumination is claimed. Optional portrait and model loaders depend on their existing source routes and/or CDN; local files are not uploaded. Preserve the existing workstation and model library.
