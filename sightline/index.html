@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sightline · Euclidi Labs</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1012;color:#eee;font: bold clamp(11px,1.15vw,17px) monospace;overflow:hidden;user-select:none}canvas{display:block;cursor:none}header,footer{position:fixed;left:0;right:0;display:flex;align-items:center;gap:2vw;padding:1.6vw 2.4vw;background:#0b0f11ed;z-index:1}footer{bottom:0}b{color:#ff8441}strong{font:900 1.55em Arial;letter-spacing:.04em}small{color:#a3b2b9}button,select{font:inherit;background:#1d282e;color:white;border:1px solid #495459;padding:.7em;cursor:pointer}button:hover{border-color:#ff8140}#code{font-size:1.45em;letter-spacing:.1em}#status{margin-left:auto}#hint{position:fixed;top:18%;text-align:center;left:0;right:0;pointer-events:none;text-shadow:0 2px 4px black}#ret{position:fixed;pointer-events:none;width:17px;height:17px;border:2px solid white;box-shadow:0 0 3px #000,inset 0 0 3px #000;border-radius:100%;transform:translate(-50%,-50%);display:grid;place-items:center}#ret:after{content:'';background:#f73;width:3px;height:3px}#hint:not(:empty){background:#090f13de;padding:.55em;width:fit-content;margin:auto}#result{position:fixed;top:25%;width:100%;text-align:center;font-size:1.7em;color:#ff8b46;text-shadow:0 1px 4px black;pointer-events:none}#score{margin-right:auto}dialog{background:#11191e;color:white;border:1px solid #52646b;max-width:490px;line-height:1.6}dialog::backdrop{background:#0009}a{color:#ff8840}
+</style>
+<header><strong><b>◩</b> SIGHTLINE</strong><small>EUCLIDI LABS &nbsp; / &nbsp; 017</small><span id="status">PHONE CODE</span><b id="code">······</b><button onclick="help.showModal()">Connect phone</button></header>
+<div id="hint">Click to shoot with mouse &nbsp; / &nbsp; Enter the code in Sightline to use your phone</div><div id="result"></div><div id="ret"></div>
+<footer><span id="score"></span><select id="drill"><option>Bench practice</option><option>Moving plates</option><option>30 s sprint</option></select><button id="restart">Reset [R]</button><button id="full">Full screen</button></footer>
+<dialog id="help"><b>01 / LINK</b><p>Install Sightline.apk on Android. Keep both devices online on the same private network. Enter the six digits above in the app. PeerJS handles pairing. Motion and trigger data travel over WebRTC.</p>
+<b>02 / SIGHT</b><p>Go full screen first. Hold the phone sideways with the charging port toward you. Look along the upper long edge toward the PC. Tap the large pad once at screen center, then once at the right edge at the same height. Tap to fire. CENTER repeats calibration.</p>
+<b>03 / MOVE</b><p>Gyro works without camera access. Tap the Gyro button to enable optional AR position tracking. Leave the rear lens clear and face it toward a well-lit, detailed surface. Wait for 6DOF before calibrating. AR uses Google Play Services for AR. <a href="https://policies.google.com/privacy" target="_blank">Google privacy</a></p>
+<button onclick="help.close()">Back to lane</button></dialog>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
+<script type="module">
+import * as T from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js'
+const $=s=>document.getElementById(s),s=new T.Scene(),cam=new T.PerspectiveCamera(52,1,.025,70),r=new T.WebGLRenderer({antialias:true});
+document.body.append(r.domElement);r.setPixelRatio(Math.min(devicePixelRatio,1.6));s.background=new T.Color(0x182328);s.fog=new T.Fog(0x23323a,9,32)
+s.add(new T.HemisphereLight(0xe0f6ff,0x566775,1.65));let light=new T.DirectionalLight(0xffeccf,2);light.position.set(-3,6,4);s.add(light)
+const cube=new T.BoxGeometry(),mats=new Map()
+function mesh(parent,g,color,x,y,z,lit=false){let k=color+':'+lit;if(!mats.has(k))mats.set(k,new (lit?T.MeshBasicMaterial:T.MeshStandardMaterial)({color}));let o=new T.Mesh(g,mats.get(k));o.position.set(x,y,z);parent.add(o);return o}
+function box(p,x,y,z,w,h,d,c,l){let o=mesh(p,cube,c,x,y,z,l);o.scale.set(w,h,d);return o}
+let dark=0x162027,steel=0x47565b,amber=0xff6823,white=0xf2f3db;
+box(s,0,-2.1,-10,22,.2,26,steel);box(s,0,3.6,-10,22,.3,26,dark);box(s,0,0,-19,22,9,1,dark)
+for(let i=-10;i<=10;i++){
+ box(s,i,.6,-18.4,.95,5.6,.4,0x334349);box(s,i,-1.994,-10,.013,.01,24,dark)
+}
+for(let j=0;j<12;j++){
+ let z=-2*j;box(s,0,3.3,z,21,.28,.22,steel);box(s,0,-1.99,z,20,.012,.019,dark)
+ for(let a of [-1,1]){
+ box(s,a*9,.6,z,.5,5.8,1.96,steel);box(s,a*8.7,0,z,.14,.22,2,amber,true)
+ box(s,a*5,3.1,z,6,.07,.27,white,true);box(s,a*8.6,.5,z,.21,5.8,.19,dark)
+ box(s,a*4,-1.98,z,.065,.01,1.3,amber,true)
+ }}
+for(let x of [-6,-2,2,6])box(s,x,-1.96,-10,.05,.06,22,white)
+for(let y=-2;y<3.4;y+=.34)box(s,0,y,-17.9,20,.16,.45,dark).rotation.x=.48
+const targets=[]
+for(let i=-1;i<=1;i++){
+ let g=new T.Group();s.add(g);g.position.set(i*3.75,0,-10);targets.push(g)
+ box(g,0,2.12,0,.065,2.6,.09,steel);box(g,0,1.23,0,1.28,.13,.18,dark);box(g,0,1.24,.1,.43,.05,.02,amber,true)
+ box(g,0,0,0,1.95,2.37,.06,0xd9daca)
+ for(let j=0;j<10;j++)mesh(g,new T.CircleGeometry(.91-j*.091,64),[dark,white,dark,white,dark,steel,dark,amber,white,amber][j],0,0,.04+j*.002,true)
+ for(let a of [-1,1])box(g,a*.64,1.12,.06,.13,.24,.07,steel)
+}
+const gun=new T.Group();s.add(gun)
+function part(x,y,z,w,h,d,c,l){return box(gun,x,y,z,w,h,d,c,l)}
+part(0,-.084,.018,.072,.188,.081,dark).rotation.x=-.22
+part(0,-.022,-.103,.079,.046,.317,0x313b3d)
+part(0,.017,-.11,.073,.055,.326,0x222c32)
+part(0,.046,-.108,.06,.006,.304,steel)
+for(let a of [-1,1]){
+ for(let i=0;i<7;i++)part(.037*a,.019,.035-i*.009,.005,.039,.004,steel)
+ part(a*.022,.057,.028,.017,.02,.025,dark);part(a*.022,.058,.042,.008,.007,.004,white,true)
+}
+part(0,.057,-.242,.01,.022,.017,dark);part(0,.061,-.232,.006,.01,.003,amber,true)
+part(0,.016,.055,.054,.04,.005,steel);part(0,.016,.059,.042,.03,.003,dark)
+let flash=part(0,.016,-.302,.052,.052,.074,0xffb944,true);flash.visible=false
+let x=0,y=0,roll=0,px=0,py=0,pz=0,hits,shots,points,start,end,kick=0,marks=[],conn,stage='',timer,mode=0,turn=1
+function resize(){cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();r.setSize(innerWidth,innerHeight)}
+window.onresize=resize;resize()
+function reset(){hits=shots=points=start=end=0;for(let o of marks)o.removeFromParent();marks=[];$('result').textContent='';turn=1}
+reset();$('restart').onclick=reset;$('drill').onchange=e=>{mode=e.target.selectedIndex;reset()}
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+window.onkeydown=e=>{if(e.key.toLowerCase()==='r')reset()}
+const dot=new T.CircleGeometry(.044,12),v=Math.tan(26*Math.PI/180)
+function shoot(){
+ if(end||stage||$('help').open)return
+ let now=performance.now();if(!start)start=now;shots++;kick=now;let best=0
+ targets.forEach((g,i)=>{if(mode===2&&turn!==i)return;let a=x*10*v*cam.aspect-g.position.x,b=y*10*v-g.position.y,d=Math.hypot(a,b)
+ if(d<=.91){best=10-Math.floor(d/.091);hits++;points+=best;marks.push(mesh(g,dot,0x701e12,a,b,.074,true));if(marks.length>90)marks.shift().removeFromParent()}})
+ if(mode===2&&best)turn=(turn+1+Math.floor(Math.random()*2))%3
+ $('result').textContent=best?'+'+best:'MISS';clearTimeout(timer);timer=setTimeout(()=>{if(!end)$('result').textContent=''},450)
+}
+function mouse(e){if(!conn){x=e.clientX/innerWidth*2-1;y=1-e.clientY/innerHeight*2}}
+r.domElement.onpointermove=mouse;r.domElement.onpointerdown=e=>{if(!conn){mouse(e);shoot()}}
+function frame(t){
+ let Tm=t/1000
+ targets.forEach((g,i)=>{g.visible=mode!==2||i===turn;g.position.x=(i-1)*3.75+(mode===1?Math.sin(Tm*1.8+i)*.94:0);g.position.y=mode===1?Math.sin(Tm*2.5+i)*.8:0})
+ if(mode===2&&start&&t-start>=30000){end=1;$('result').textContent=points+' PTS  /  R TO REPLAY'}
+ $('score').textContent=points+' PTS   ·   '+hits+'/'+shots+' HITS   ·   '+(shots?Math.round(100*hits/shots):0)+'%'+(mode===2?'   /   '+(start?Math.max(0,Math.ceil(30-(t-start)/1000)):30)+'s':'')
+ let u=stage==='edge'? .985:stage?0:x,w=stage?0:y
+ $('ret').style.left=(1+u)*50+'%';$('ret').style.top=(1-w)*50+'%'
+ let recoil=kick?Math.exp(-(t-kick)/65):0
+ gun.position.set(.105+x*.2+px*.42,-.145+y*.138+py*.42,-.48-pz*.5+recoil*.045)
+ gun.lookAt(2*gun.position.x-x*10*v*cam.aspect,2*gun.position.y-y*10*v,2*gun.position.z+10)
+ gun.rotateZ(-roll);gun.rotateX(.19*recoil);flash.visible=recoil>.62
+ r.render(s,cam);requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame)
+function pair(){
+ let pin=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000),p=new Peer('elsight-'+pin,{debug:0})
+ p.on('open',()=>{if(!conn)$('code').textContent=pin})
+ p.on('error',()=>{if(!conn){$('code').textContent='RETRY';p.destroy();setTimeout(pair,4500)}})
+ p.on('connection',c=>{if(conn){c.close();return}
+ let ping,seen=new Set()
+ c.on('open',()=>{if(conn){c.close();return}conn=c;stage='center';$('status').textContent='LINKED';$('code').textContent='—';$('hint').textContent='Aim at center · tap phone';ping=setInterval(()=>{if(c.open)c.send(String(performance.now()))},1000)})
+ c.on('data',str=>{if(conn!==c)return;let a;try{a=JSON.parse(str)}catch{return}
+ if(a[0]==='pong'){$('code').textContent=Math.round(performance.now()-Number(a[1]))+' ms RTT';return}
+ if(a[0]==='center'||a[0]==='edge'){stage=a[0];$('hint').textContent=stage==='edge'?'Aim at right edge → tap phone':'Aim at center · tap phone';return}
+ if(a[0]!=='p'||a.length!==9||!a.slice(1).every(Number.isFinite)||a[4]<.025)return
+ stage='';$('hint').textContent=''
+ let clamp=(n,m)=>Math.min(m,Math.max(-m,n))
+ x=clamp(Math.tan(clamp(a[1],1.54))/Math.tan(a[4]),1.4);y=clamp(Math.tan(clamp(a[2],1.54))*cam.aspect/Math.tan(a[4]),1.4)
+ roll=a[3];px=clamp(a[5],.62);py=clamp(a[6],.55);pz=clamp(a[7],.45)
+ if(a[8]&&!seen.has(a[8])){seen.add(a[8]);shoot()}
+ })
+ function drop(){if(conn!==c)return;clearInterval(ping);conn=null;stage='';px=py=pz=roll=0;$('status').textContent='PHONE CODE';$('hint').textContent='Phone disconnected · enter new code';$('code').textContent='…';p.destroy();pair()}
+ c.on('close',drop);c.on('error',drop)
+ })
+}
+if(window.Peer)pair();else $('code').textContent='OFFLINE'
+</script></html>
